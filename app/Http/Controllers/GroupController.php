@@ -19,7 +19,6 @@ class GroupController extends Controller
     public function __construct()
     {
         $this->middleware('verified', ['only' => ['create', 'store', 'edit', 'update', 'destroy']]);
-        $this->middleware('auth', ['only' => ['indexOfMyGroups']]);
     }
 
     public function index(Request $request)
@@ -46,26 +45,7 @@ class GroupController extends Controller
             ->with('groups', $groups);
     }
 
-    public function indexOfMyGroups(Request $request)
-    {
-        $groups = $request->user()->groups();
-
-        $groups = $groups->with('tags');
-
-        if (Auth::check()) {
-            $groups = $groups->with('membership');
-        }
-
-        if ($request->has('search')) {
-            $groups = $groups->search($request->input('search'));
-        }
-
-        $groups = $groups->simplePaginate(20)->appends(request()->query());
-
-        return view('dashboard.mygroups')
-            ->with('tab', 'groups')
-            ->with('groups', $groups);
-    }
+   
 
     /**
      * Display the specified resource.
@@ -439,7 +419,7 @@ class GroupController extends Controller
     {
         $this->authorize('import', Group::class);
         if (!Auth::check()) {
-            return redirect()->route('groups.index')
+            return redirect()->route('groups')
                 ->withErrors(trans('You must be logged in to perform this action.'));
         }
         $user_id = Auth::user()->id;
@@ -452,7 +432,7 @@ class GroupController extends Controller
             $file = $request->file('import');
             $mimetype = $file->getMimeType();
             if (!str_ends_with($mimetype, 'zip') && !str_ends_with($mimetype, 'json')) {
-                return redirect()->route('groups.index')
+                return redirect()->route('groups')
                     ->withErrors(trans('Error importing, please check file type (zip or json).'));
             }
             if (str_ends_with($mimetype, 'json')) {
@@ -475,13 +455,13 @@ class GroupController extends Controller
 
         // Process the intermediate form
         if (!$request->has('user_id') || !$request->has('import_basename')) {
-            return redirect()->route('groups.index')
+            return redirect()->route('groups')
                 ->withErrors(trans('Error importing, please check file type (zip or json).'));
         }
 
         // A few checks
         if ($request->input('user_id') <> $user_id) {
-            return redirect()->route('groups.index')
+            return redirect()->route('groups')
                 ->withErrors(trans('This action is unauthorized'));
         }
         $basename = $request->input('import_basename');
@@ -489,7 +469,7 @@ class GroupController extends Controller
         $date_string = implode('-', array_slice(explode('-', pathinfo($basename)['filename']), 2));
         $dt = Carbon::createFromFormat('Y-m-d_H-i-s', $date_string);
         if ($dt->diffInHours(Carbon::now()) > 1) {
-            return redirect()->route('groups.index')
+            return redirect()->route('groups')
                 ->withErrors(trans('A Timeout Occurred'));
         }
         $path = 'groups/new/' . $basename;
@@ -517,7 +497,7 @@ class GroupController extends Controller
                 ->with('existing_usernames', $edited_usernames)
                 ->withErrors(trans('Sorry! These need to be edited a second time because they also exist in database!'));
         } else {
-            return redirect()->route('groups.index')->withErrors("Import error");
+            return redirect()->route('groups')->withErrors("Import error");
         }
     }
 }

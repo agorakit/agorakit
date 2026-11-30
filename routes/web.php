@@ -126,8 +126,7 @@ Route::group(['middleware' => ['web']], function () {
     Route::permanentRedirect('actions/feed', '../calendarevents/feed');
 
     // Group handling
-    Route::get('groups', 'GroupController@index')->name('groups.index');
-    Route::get('groups/my', 'GroupController@indexOfMyGroups')->name('groups.index.my');
+    Route::get('groups', 'GroupController@index')->name('groups');
     Route::get('groups/create', 'GroupController@create')->name('groups.create');
     Route::post('groups/create', 'GroupController@store')->name('groups.store');
     Route::get('groups/import', 'GroupController@import')->name('groups.import');
