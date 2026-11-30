@@ -7,7 +7,7 @@
     z-index: 999;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 15px;
     width: 250px;
     max-width: 85vw;
     margin: 0;
@@ -25,6 +25,11 @@
 
     #sidebar-toggle {
         display: none !important;
+    }
+
+    body
+    {
+        margin: 20px;
     }
 }
 
@@ -55,29 +60,52 @@
 }
 
 
-#sidebar .title 
-{
-    color: gray;
+#sidebar .title {
+    color: var(--light-ink)
 }
 
-#sidebar .title:not(:first-child)
-{
+#sidebar .title:not(:first-child) {
     padding-top: 20px;
 }
 
-#sidebar a
-{
-    color: black;
+#sidebar a {
+    color: var(--ink);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 
 #sidebar-toggle {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  background: rgba(0,0,0,0);
-  cursor: pointer;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0);
+    cursor: pointer;
+}
+
+
+header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+
+nav.title {
+    font-size: 20px;
+}
+
+nav.title,
+nav.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+
 }
 
 
@@ -115,6 +143,8 @@ p {
     --tblr-list-group-item-padding-x: 0;
 
     --background: #f5f4e9;
+    --ink: #1c1c17;
+    --light-ink: #7a7a74;
 
     /*--tblr-border-color: #aaa;*/
 }

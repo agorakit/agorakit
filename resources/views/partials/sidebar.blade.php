@@ -2,8 +2,8 @@
 
     @auth
         <span class="title">{{ trans('My groups') }}</span>
-        @forelse (Auth::user()->groups as $group)
-            <a href="{{ route('groups.show', $group) }}"><i aria-hidden="true" class="fa fa-cube"></i> {{ $group->name }}</a>
+        @forelse (Auth::user()->groups as $my_group)
+            <a href="{{ route('groups.show', $my_group) }}"><i aria-hidden="true" class="fa fa-cube"></i> {{ $my_group->name }}</a>
         @empty
             {{ trans('You are not subscribed to a group yet') }}
         @endforelse
@@ -35,6 +35,15 @@
         <a href="{{ route('map') }}">
             <i class="fa fa-map-marker"></i> {{ trans('Map') }}
         </a>
+
+        <!-- Search -->
+        <span class="title">{{ trans('Search') }}</span>
+        <form action="{{ url('search') }}" class="d-flex" method="get" role="search">
+            <input aria-label="Search" class="form-control me-2 bg-light text-dark" name="query" placeholder="{{ trans('Search') }}"
+                type="search" value="{{ request()->get('query') }}" />
+            <input type="submit" value="{{ trans('search') }}">
+        </form>
+
     @endauth
 
     @auth
