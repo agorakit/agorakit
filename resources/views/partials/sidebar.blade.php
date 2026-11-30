@@ -1,9 +1,9 @@
-<div class="sidebar">
+<nav class="sidebar" id="sidebar">
 
     @auth
         <span class="title">{{ trans('My groups') }}</span>
         @forelse (Auth::user()->groups as $group)
-            <a href="{{ route('groups.show', $group) }}">{{ $group->name }}</a>
+            <a href="{{ route('groups.show', $group) }}"><i aria-hidden="true" class="fa fa-cube"></i> {{ $group->name }}</a>
         @empty
             {{ trans('You are not subscribed to a group yet') }}
         @endforelse
@@ -16,7 +16,7 @@
     </a>
 
     <a href="{{ route('groups') }}">
-         <i class="fa fa-cubes"></i> {{ trans('Groups') }}
+        <i class="fa fa-cubes"></i> {{ trans('Groups') }}
     </a>
 
     <a href="{{ route('discussions') }}">
@@ -33,7 +33,7 @@
         </a>
 
         <a href="{{ route('map') }}">
-             <i class="fa fa-map-marker"></i> {{ trans('Map') }}
+            <i class="fa fa-map-marker"></i> {{ trans('Map') }}
         </a>
     @endauth
 
@@ -66,4 +66,4 @@
         @endif
     @endauth
 
-</div>
+</nav>
