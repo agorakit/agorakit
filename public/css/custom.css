@@ -8,23 +8,34 @@ body {
 }
 
 
+#sidebar-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: rgba(0,0,0,0);
+  cursor: pointer;
+  transition: background-color .15s ease,color .15s ease;
+}
+
 
 @media (min-width: 993px) {
   #main{
     padding-left: 288px;
     padding-right: 28px;
   }
+   
+  .wbit-menu-toggle {
+    display: none;
+  }
 }
 
 @media (max-width: 992px) {
   .sidebar {
-    z-index: 1001;
-    border-right: 1px solid var(--wb-line);
-    background: var(--wb-surface);
-    transform: translateX(-100%);
-    transition: transform .2s ease;
-    visibility: hidden;
+   transform: translateX(-100%);
   }
+
+
 }
 
 
@@ -45,6 +56,13 @@ body {
     box-sizing: border-box;
 }
 
+.sidebar.is-open {
+  transform: translateX(0);
+}
+
+.sidebar.is-closed {
+  transform: translateX(-100%);
+}
 
 .sidebar .title 
 {

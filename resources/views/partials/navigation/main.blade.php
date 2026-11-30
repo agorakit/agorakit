@@ -1,6 +1,9 @@
 <nav class="nav d-flex flex-wrap-reverse align-items-center align-self-center mb-4 fs-1">
 
     <div class="d-flex">
+        <button aria-controls="sidebar" aria-expanded="false" id="sidebar-toggle" type="button">
+            <i aria-hidden="true" class="fa fa-bars"></i>
+        </button>
         <div class="nav-item me-3 flex-shrink-0">
             <a href="{{ route('index') }}">
                 <img alt="" height="40" src="{{ route('icon', 40) }}" width="40" />
@@ -27,8 +30,8 @@
             <!-- Search -->
             <li class="nav-item d-lg-none d-xl-inline">
                 <form action="{{ url('search') }}" class="d-flex" method="get" role="search">
-                    <input aria-label="Search" class="form-control me-2 bg-light text-dark" name="query"
-                        placeholder="{{ trans('Search') }}" type="search" value="{{ request()->get('query') }}" />
+                    <input aria-label="Search" class="form-control me-2 bg-light text-dark" name="query" placeholder="{{ trans('Search') }}"
+                        type="search" value="{{ request()->get('query') }}" />
                 </form>
             </li>
 

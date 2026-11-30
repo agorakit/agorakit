@@ -149,6 +149,45 @@ function loadJquery() {
 
 
 
+up.compiler('#sidebar-toggle', function (button) {
+	const sidebarId = button.getAttribute('aria-controls') || 'sidebar';
+	const sidebar = document.getElementById(sidebarId);
+
+	if (!sidebar) {
+		console.warn(`[sidebar-toggle] No sidebar found with id "${sidebarId}"`);
+		return;
+	}
+
+	function openSidebar(event) {
+		console.log('toggle')
+		event.preventDefault();
+		sidebar.classList.remove('is-closed');
+		sidebar.classList.add('is-open');
+		button.setAttribute('aria-expanded', true);
+	}
+
+	function closeOnEscape(event) {
+		if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
+			sidebar.classList.remove('is-open');
+			sidebar.classList.add('is-closed');
+			button.setAttribute('aria-expanded', 'false');
+		}
+	}
+
+	// add listeners
+	button.addEventListener('click', openSidebar);
+	document.addEventListener('keydown', closeOnEscape);
+
+	// unpoly cleanup
+	return function teardown() {
+		button.removeEventListener('click', openSidebar);
+		document.removeEventListener('keydown', closeOnEscape);
+	};
+});
+
+
+
+
 /*
 To enable a wysiwyg editor, add a .wysiwyg class to a textarea
 
@@ -180,11 +219,11 @@ up.compiler('.wysiwyg', async function (element, data) {
 			['view', ['codeview', 'help']]
 		],
 
-        styleTags: [
-            'p',
-            { title: 'Blockquote', tag: 'blockquote', value: 'blockquote' },
-            'pre', 'h2', 'h3', 'h4'
-        ],
+		styleTags: [
+			'p',
+			{ title: 'Blockquote', tag: 'blockquote', value: 'blockquote' },
+			'pre', 'h2', 'h3', 'h4'
+		],
 
 		// this is the main call back to upload a file (image or anything else with summernote)
 		// multiple files can be uploaded at once
@@ -296,7 +335,7 @@ up.compiler('.js-calendar', async function (element, data) {
 				var start = new Date(info.start.getTime() - (info.start.getTimezoneOffset() * 60000)).toISOString();
 				var stop = new Date(info.end.getTime() - (info.end.getTimezoneOffset() * 60000)).toISOString();
 				url = create_url + '?start=' + start + '&stop=' + stop
-				up.navigate({ url: url, layer: 'new',  size: 'cover' });
+				up.navigate({ url: url, layer: 'new', size: 'cover' });
 			}
 		},
 
