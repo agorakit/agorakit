@@ -10,19 +10,21 @@
 
 <body>
 
-
+    @unless (request()->get('embed'))
         @include('partials.sidebar')
-
-    <main up-main id="main">
+    @endunless
+    <main id="main" up-main>
 
         <div class="sticky-messages">
             @include('partials.errors')
         </div>
 
+        @unless (request()->get('embed'))
+            @include('partials.navigation.main')
+        @endunless
+
         <div class="container mt-md-4 p-md-4 p-2">
-            @unless (request()->get('embed'))
-                @include('partials.navigation.main')
-            @endunless
+
             <main up-main="overlay">
                 @yield('content')
             </main>
