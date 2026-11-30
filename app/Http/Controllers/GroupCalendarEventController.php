@@ -71,13 +71,13 @@ class GroupCalendarEventController extends Controller
                 ->with('title', $group->name . ' - ' . trans('Calendar'))
                 ->with('calendarevents', $calendarevents)
                 ->with('group', $group)
-                ->with('tab', 'calendarevent');
+                ->with('tab', 'calendarevents');
         }
 
         return view('calendarevents.index')
             ->with('type', 'grid')
             ->with('group', $group)
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     public function indexJson(Request $request, Group $group)
@@ -326,7 +326,7 @@ class GroupCalendarEventController extends Controller
             ->with('calendarevent', $calendarevent)
             ->with('model', $calendarevent)
             ->with('group', $group)
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     /**
@@ -356,7 +356,7 @@ class GroupCalendarEventController extends Controller
             ->with('selectedTags', $calendarevent->getSelectedTags())
             ->with('listedLocation', $listed_location)
             ->with('listedLocations', $this->getListedLocations($group))
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     /**

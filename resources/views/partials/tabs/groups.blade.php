@@ -1,4 +1,4 @@
-<div class="mb-4">
+<div class="">
 
     @include('partials.invite')
 

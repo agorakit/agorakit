@@ -1,3 +1,15 @@
+:root {
+    --tblr-border-radius: 8px;
+    --tblr-body-bg: #f5f4e9;
+    --tblr-list-group-item-padding-x: 0;
+
+    --background: #e2e0d0;
+    --ink: #1c1c17;
+    --light-ink: #7a7a74;
+
+    /*--tblr-border-color: #aaa;*/
+}
+
 #sidebar {
     background-color: var(--background);
     position: fixed;
@@ -27,8 +39,7 @@
         display: none !important;
     }
 
-    body
-    {
+    body {
         margin: 20px;
     }
 }
@@ -73,6 +84,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
+    min-height: 1rem;
 }
 
 
@@ -109,6 +121,27 @@ nav.profile {
 }
 
 
+.nav-link.active,
+.nav-underline .nav-link {
+    border-bottom: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.nav-underline .nav-link.active {
+    background-color: white;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 0;
+}
+
+
+main {
+    background-color: white;
+    padding: 20px;
+    border-radius: 0 10px 10px 10px;
+}
+
+
 up-modal-box {
     border-radius: 10px;
     padding: 32px;
@@ -116,6 +149,7 @@ up-modal-box {
 
 body {
     font-family: 'nunito';
+    background-color: var(--background)
 }
 
 
@@ -137,17 +171,7 @@ p {
     overflow-wrap: anywhere;
 }
 
-:root {
-    --tblr-border-radius: 8px;
-    --tblr-body-bg: #f5f4e9;
-    --tblr-list-group-item-padding-x: 0;
 
-    --background: #f5f4e9;
-    --ink: #1c1c17;
-    --light-ink: #7a7a74;
-
-    /*--tblr-border-color: #aaa;*/
-}
 
 
 .alert {
