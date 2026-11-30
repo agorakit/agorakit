@@ -42,6 +42,7 @@ class GroupController extends Controller
 
         return view('dashboard.groups')
             ->with('tab', 'groups')
+            ->with('title', trans('Groups'))
             ->with('groups', $groups);
     }
 

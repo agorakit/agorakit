@@ -56,6 +56,7 @@ class DashboardController extends Controller
 
         return view('dashboard.presentation')
             ->with('groups', $groups)
+            ->with('title', trans('Presentation'))
             ->with('tab', 'homepage');
     }
 }
