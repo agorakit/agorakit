@@ -10,8 +10,9 @@
 
 <body>
 
-    <div up-main>
+    <div up-main id="main">
 
+        @include('partials.sidebar')
         <div class="sticky-messages">
             @include('partials.errors')
         </div>

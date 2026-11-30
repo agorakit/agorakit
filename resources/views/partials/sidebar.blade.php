@@ -1,32 +1,69 @@
-<div class="sidebar visible-lg-block">
+<div class="sidebar">
 
-  <h4>{{ trans('Your groups') }}</h4>
+    @auth
+        <span class="title">{{ trans('My groups') }}</span>
+        @forelse (Auth::user()->groups as $group)
+            <a href="{{ route('groups.show', $group) }}">{{ $group->name }}</a>
+        @empty
+            {{ trans('You are not subscribed to a group yet') }}
+        @endforelse
+    @endauth
 
-  @forelse (Auth::user()->groups as $group)
-    <a  href="{{ route('groups.show', $group)}}">{{$group->name}}</a>
-  @empty
-    <a  href="{{ route('index')}}">{{ trans('You are not subscribed to this group yet') }}</a>
-  @endforelse
-</ul>
+    <span class="title">{{ trans('Overview') }}</span>
 
+    <a href="{{ route('presentation') }}">
+        <i class="fas fa-info-circle"></i> {{ trans('Presentation') }}
+    </a>
 
-<h4>{{ trans('Overview') }}</h4>
+    <a href="{{ route('groups') }}">
+         <i class="fa fa-cubes"></i> {{ trans('Groups') }}
+    </a>
 
-<a  href="{{ route('discussions') }}">
-  {{trans('Discussions')}}
-</a>
+    <a href="{{ route('discussions') }}">
+        <i class="fa fa-comments"> </i> {{ trans('Discussions') }}
+    </a>
 
-<a  href="{{ action('CalendarEventController@index') }}">
-  {{trans('Calendar')}}
-</a>
+    <a href="{{ route('calendar') }}">
+        <i class="fa fa-calendar"></i> {{ trans('Calendar') }}
+    </a>
 
-<a  href="{{ action('UserController@index') }}">
-  {{trans('Users')}}
-</a>
+    @auth
+        <a href="{{ route('users') }}">
+            <i class="fa fa-users"></i> {{ trans('Users') }}
+        </a>
 
-<a  href="{{ action('MapController@index') }}">
-  {{trans('Map')}}
-</a>
+        <a href="{{ route('map') }}">
+             <i class="fa fa-map-marker"></i> {{ trans('Map') }}
+        </a>
+    @endauth
 
+    @auth
+        @if (Auth::user()->isAdmin())
+            <span class="title">{{ trans('Server administration') }}</span>
+            <a href="{{ url('/admin/settings') }}">
+                <i class="fa fa-cog me-2"></i> {{ trans('Settings') }}
+            </a>
+
+            <a href="{{ url('/admin/user') }}">
+                <i class="fa fa-users me-2"></i> {{ trans('Users') }}
+            </a>
+
+            <a href="{{ url('/admin/groupadmins') }}">
+                <i class="fa fa-users me-2"></i> {{ trans('Group admins') }}
+            </a>
+
+            <a href="{{ url('/admin/undo') }}">
+                <i class="fa fa-trash me-2"></i> {{ trans('Recover deleted content') }}
+            </a>
+
+            <a href="{{ action('Admin\InsightsController@index') }}" up-follow="false">
+                <i class="fa fa-line-chart me-2"></i> {{ trans('Insights') }}
+            </a>
+
+            <a href="{{ url('/admin/logs') }}" up-follow="false">
+                <i class="fa fa-keyboard-o me-2"></i> {{ trans('Logs') }}
+            </a>
+        @endif
+    @endauth
 
 </div>
