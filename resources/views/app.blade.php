@@ -11,7 +11,7 @@
 <body>
 
     @unless (request()->get('embed'))
-        @include('partials.sidebar')
+        @include('partials.navigation.sidebar')
     @endunless
     <main id="main" up-main>
 
@@ -23,7 +23,7 @@
             @include('partials.navigation.main')
         @endunless
 
-        <div class="container mt-md-4 p-md-4 p-2">
+        <div class="container">
 
             <main up-main="overlay">
                 @yield('content')

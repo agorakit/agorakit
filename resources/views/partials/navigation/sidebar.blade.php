@@ -39,9 +39,13 @@
         <!-- Search -->
         <span class="title">{{ trans('Search') }}</span>
         <form action="{{ url('search') }}" class="d-flex" method="get" role="search">
-            <input aria-label="Search" class="form-control me-2 bg-light text-dark" name="query" placeholder="{{ trans('Search') }}"
-                type="search" value="{{ request()->get('query') }}" />
-            <input type="submit" value="{{ trans('search') }}">
+            <div class="input-group">
+                <input aria-label="Search" class="form-control" name="query" placeholder="{{ trans('Search') }}"
+                    type="search" value="{{ request()->get('query') }}" />
+                <button type="submit" class="btn btn-secondary" value="{{ trans('search') }}">
+                <span class="fa fa-search"></span>
+                </button>
+            </div>
         </form>
 
     @endauth
