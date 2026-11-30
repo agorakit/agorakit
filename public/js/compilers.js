@@ -147,44 +147,101 @@ function loadJquery() {
 
 /***************  Unpoly Compilers ****************/
 
-
+/** handle a sidebar that is always present on desktop and togglable on mobile */
 
 up.compiler('#sidebar-toggle', function (button) {
-	const sidebarId = button.getAttribute('aria-controls') || 'sidebar';
-	const sidebar = document.getElementById(sidebarId);
+	// Store reference to sidebar
+	const sidebar = document.getElementById('sidebar');
 
-	if (!sidebar) {
-		console.warn(`[sidebar-toggle] No sidebar found with id "${sidebarId}"`);
-		return;
-	}
+	if (!sidebar) return;
 
-	function openSidebar(event) {
-		console.log('toggle')
-		event.preventDefault();
-		sidebar.classList.remove('is-closed');
-		sidebar.classList.add('is-open');
-		button.setAttribute('aria-expanded', true);
-	}
+	// Helper to check if we're on mobile
+	const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
-	function closeOnEscape(event) {
-		if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
-			sidebar.classList.remove('is-open');
-			sidebar.classList.add('is-closed');
-			button.setAttribute('aria-expanded', 'false');
+	// Toggle sidebar visibility
+	const toggleSidebar = () => {
+		// Only allow toggling on mobile
+		if (!isMobile()) return;
+
+		const isOpen = sidebar.classList.contains('sidebar-open');
+
+		if (isOpen) {
+			closeSidebar();
+		} else {
+			openSidebar();
 		}
-	}
+	};
 
-	// add listeners
-	button.addEventListener('click', openSidebar);
-	document.addEventListener('keydown', closeOnEscape);
+	const openSidebar = () => {
+		sidebar.classList.add('sidebar-open');
+		button.setAttribute('aria-expanded', 'true');
+		// Add overlay for click-outside detection
+		document.body.classList.add('sidebar-overlay-active');
+	};
 
-	// unpoly cleanup
+	const closeSidebar = () => {
+		sidebar.classList.remove('sidebar-open');
+		button.setAttribute('aria-expanded', 'false');
+		document.body.classList.remove('sidebar-overlay-active');
+	};
+
+	// Click outside to close (mobile only)
+	const handleOutsideClick = (event) => {
+		if (!isMobile()) return;
+		if (!sidebar.classList.contains('sidebar-open')) return;
+
+		// Ignore clicks inside sidebar or on the toggle button
+		if (sidebar.contains(event.target)) return;
+		if (button.contains(event.target)) return;
+
+		closeSidebar();
+	};
+
+
+	// Close on Escape key (mobile only)
+	const handleKeydown = (event) => {
+		if (event.key !== 'Escape' && event.key !== 'Esc') return;
+		if (!isMobile()) return;
+		if (!sidebar.classList.contains('sidebar-open')) return;
+
+		closeSidebar();
+	};
+
+
+	// Reset state when switching between mobile/desktop
+	const handleResize = () => {
+		if (!isMobile()) {
+			// On desktop: always show sidebar, hide button
+			sidebar.classList.remove('sidebar-open');
+			document.body.classList.remove('sidebar-overlay-active');
+			button.style.display = 'none';
+			sidebar.style.display = ''; // let CSS handle it
+		} else {
+			// On mobile: show button, hide sidebar by default
+			button.style.display = '';
+			if (!sidebar.classList.contains('sidebar-open')) {
+				sidebar.style.display = '';
+			}
+		}
+	};
+
+	// Wire up event listeners
+	button.addEventListener('click', toggleSidebar);
+	document.addEventListener('click', handleOutsideClick);
+	document.addEventListener('keydown', handleKeydown);
+	window.addEventListener('resize', handleResize);
+
+	// Initial state
+	handleResize();
+
+	// Cleanup when element is removed (Unpoly lifecycle)
 	return function teardown() {
-		button.removeEventListener('click', openSidebar);
-		document.removeEventListener('keydown', closeOnEscape);
+		button.removeEventListener('click', toggleSidebar);
+		document.removeEventListener('click', handleOutsideClick);
+		document.removeEventListener('keydown', handleKeydown);
+		window.removeEventListener('resize', handleResize);
 	};
 });
-
 
 
 

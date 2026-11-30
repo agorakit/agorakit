@@ -10,9 +10,11 @@
 
 <body>
 
-    <div up-main id="main">
 
         @include('partials.sidebar')
+
+    <main up-main id="main">
+
         <div class="sticky-messages">
             @include('partials.errors')
         </div>
@@ -25,7 +27,7 @@
                 @yield('content')
             </main>
         </div>
-    </div>
+    </main>
 
     @include('partials.footer')
 
