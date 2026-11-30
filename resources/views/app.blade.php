@@ -13,7 +13,7 @@
     @unless (request()->get('embed'))
         @include('partials.navigation.sidebar')
     @endunless
-    <main id="main" up-main>
+    <div id="main" up-main>
 
         <div class="sticky-messages">
             @include('partials.errors')
@@ -23,13 +23,11 @@
             @include('partials.navigation.main')
         @endunless
 
-        <div class="container">
+        <main up-main="overlay">
+            @yield('content')
+        </main>
 
-            <main up-main="overlay">
-                @yield('content')
-            </main>
-        </div>
-    </main>
+    </div>
 
     @include('partials.footer')
 
