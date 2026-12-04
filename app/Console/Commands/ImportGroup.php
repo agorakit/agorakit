@@ -92,9 +92,9 @@ class ImportGroup extends Command
 
 
         // handle events & participations
-        foreach ($data->calendarevents as $eventData) {
-            if ($this->createCalendarEvent($eventData)) {
-                $this->info('Created event called ' . $eventData->name);
+        foreach ($data->calendarevents as $calendareventData) {
+            if ($this->createCalendarEvent($calendareventData)) {
+                $this->info('Created event called ' . $calendareventData->name);
             }
         }
 
@@ -244,49 +244,49 @@ class ImportGroup extends Command
      */
     protected function createCalendarEvent($data)
     {
-        $event = new CalendarEvent();
+        $calendarevent = new CalendarEvent();
 
         $user = $this->createUser($data->user);
 
 
-        $event->group_id = $this->group->id;
-        $event->user_id = $user->id;
+        $calendarevent->group_id = $this->group->id;
+        $calendarevent->user_id = $user->id;
 
-        $event->created_at = $data->created_at;
-        $event->updated_at = $data->updated_at;
-        $event->deleted_at = $data->deleted_at;
+        $calendarevent->created_at = $data->created_at;
+        $calendarevent->updated_at = $data->updated_at;
+        $calendarevent->deleted_at = $data->deleted_at;
 
-        $event->name = $data->name;
-        $event->body = $data->body;
-        $event->start = $data->start;
-        $event->stop = $data->stop;
-        $event->location = $data->location;
-        $event->latitude = $data->latitude;
-        $event->longitude = $data->longitude;
+        $calendarevent->name = $data->name;
+        $calendarevent->body = $data->body;
+        $calendarevent->start = $data->start;
+        $calendarevent->stop = $data->stop;
+        $calendarevent->location = $data->location;
+        $calendarevent->latitude = $data->latitude;
+        $calendarevent->longitude = $data->longitude;
 
 
-        if ($event->isValid()) {
-            $event->save();
+        if ($calendarevent->isValid()) {
+            $calendarevent->save();
 
             // Now the event is saved, we can handle attending and not attending users
 
             if (is_array($data->attending)) {
                 foreach ($data->attending as $userAttendingData) {
                     $userAttending = $this->createUser($userAttendingData);
-                    $event->attending()->save($userAttending);
+                    $calendarevent->attending()->save($userAttending);
                 }
             }
 
             if (is_array($data->not_attending)) {
                 foreach ($data->not_attending as $userNotAttendingData) {
                     $userNotAttending = $this->createUser($userNotAttendingData);
-                    $event->notAttending()->save($userNotAttending);
+                    $calendarevent->notAttending()->save($userNotAttending);
                 }
             }
 
-            return $event;
+            return $calendarevent;
         } else {
-            $this->error($event->getErrors());
+            $this->error($calendarevent->getErrors());
             return false;
         }
     }

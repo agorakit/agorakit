@@ -90,7 +90,7 @@ class ImportService
         $max = mb_strlen($keyspace, '8bit') - 1;
         $pieces = [];
         for ($i = 0; $i < $length; ++$i) {
-            $pieces [] = $keyspace[random_int(0, $max)];
+            $pieces[] = $keyspace[random_int(0, $max)];
         }
         $temporary_password = implode('', $pieces);
         return User::create([
@@ -134,10 +134,10 @@ class ImportService
         $existing_usernames = $this->existingUsernames($group_std);
         $group_type = trans('Public group');
         if ($group_std->group_type == Group::CLOSED) {
-             $group_type = trans('Closed group');
+            $group_type = trans('Closed group');
         }
         if ($group_std->group_type == Group::SECRET) {
-             $group_type = trans('Secret group');
+            $group_type = trans('Secret group');
         }
         return array(basename($path), $existing_group, $existing_usernames, $group_std->name, $group_type);
     }
@@ -263,33 +263,33 @@ class ImportService
                 DB::rollBack();
             }
         }
-        foreach ($group->calendarevents as $event) {
-            $event_user = User::where('username', $event->user->username)->first();
-            $event_n = CalendarEvent::create([
+        foreach ($group->calendarevents as $calendarevent) {
+            $calendarevent_user = User::where('username', $calendarevent->user->username)->first();
+            $calendarevent_n = CalendarEvent::create([
                 'id' => null,
-                'name' => $event->name,
-                'body' => $event->body,
-                'user_id' => $event_user->id,
+                'name' => $calendarevent->name,
+                'body' => $calendarevent->body,
+                'user_id' => $calendarevent_user->id,
                 'group_id' => $group_n->id,
-                'start' => $event->start,
-                'stop' => $event->stop,
-                'location' => $event->location,
-                'visibility' => $event->visibility,
-                'cover' => $event->cover,
-                'created_at' => $event->created_at,
-                'updated_at' => $event->updated_at,
-                'deleted_at' => $event->deleted_at
+                'start' => $calendarevent->start,
+                'stop' => $calendarevent->stop,
+                'location' => $calendarevent->location,
+                'visibility' => $calendarevent->visibility,
+                'cover' => $calendarevent->cover,
+                'created_at' => $calendarevent->created_at,
+                'updated_at' => $calendarevent->updated_at,
+                'deleted_at' => $calendarevent->deleted_at
             ]);
-            if ($event_n->isValid()) {
-                $event_n->save();
+            if ($calendarevent_n->isValid()) {
+                $calendarevent_n->save();
             } else {
                 dump("Error importing event");
-                dump($event_n->getAttributes());
+                dump($calendarevent_n->getAttributes());
                 Model::reguard();
                 DB::rollBack();
             }
-            foreach ($event->tags as $tag) {
-                $event_n->tag($tag);
+            foreach ($calendarevent->tags as $tag) {
+                $calendarevent_n->tag($tag);
             }
         }
         foreach ($group->discussions as $discussion) {
@@ -364,7 +364,7 @@ class ImportService
                     'type' => $reaction->type,
                     'created_at' => $reaction->created_at,
                     'updated_at' => $reaction->updated_at
-                    ]);
+                ]);
                 if ($reaction_n->isValid()) {
                     $reaction_n->save();
                 } else {

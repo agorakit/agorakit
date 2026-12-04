@@ -116,19 +116,19 @@ class CleanupDatabase extends Command
         }
 
         // Handle events
-        $events = CalendarEvent::onlyTrashed()
+        $calendarevents = CalendarEvent::onlyTrashed()
             ->where('deleted_at', '<', Carbon::today()->subDays(config('agorakit.data_retention')))
             ->limit($this->option('batch'))
             ->get();
 
-        foreach ($events as $event) {
+        foreach ($calendarevents as $calendarevent) {
             // delete cover files from storage
-            $event->deleteCover();
+            $calendarevent->deleteCover();
 
             // ...and from DB
-            $event->forceDelete();
+            $calendarevent->forceDelete();
 
-            $this->info($event->name . ' deleted from db & storage');
+            $this->info($calendarevent->name . ' deleted from db & storage');
         }
 
         // Handle files

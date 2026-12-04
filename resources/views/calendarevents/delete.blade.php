@@ -4,9 +4,12 @@
     <div>
         <h1>{{ trans('Are you sure you want to delete?') }}</h1>
 
-        <p>{{ $event->name }}</p>
+        <p>{{ $calendarevent->name }}</p>
 
-        {!! Form::model($event, ['method' => 'DELETE', 'action' => ['GroupCalendarEventController@destroy', $group, $event]]) !!}
+        {!! Form::model($calendarevent, [
+            'method' => 'DELETE',
+            'action' => ['GroupCalendarEventController@destroy', $group, $calendarevent],
+        ]) !!}
 
         <div class="d-flex justify-content-between">
             <div class="form-group">

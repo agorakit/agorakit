@@ -30,7 +30,7 @@ class CalendarEventController extends Controller
         if ($view == 'list') {
             $groups = Context::getVisibleGroups();
 
-            $events = \App\CalendarEvent::with('group')
+            $calendarevents = \App\CalendarEvent::with('group')
                 ->where('start', '>=', Carbon::now()->subDay())
                 ->whereIn('group_id', $groups)
                 ->orderBy('start')
@@ -39,7 +39,7 @@ class CalendarEventController extends Controller
             return view('dashboard.calendar-list')
                 ->with('title', trans('Calendar'))
                 ->with('tab', 'calendarevents')
-                ->with('events', $events);
+                ->with('calendarevents', $calendarevents);
         }
 
         return view('dashboard.calendar')
@@ -53,21 +53,21 @@ class CalendarEventController extends Controller
 
         // load of events between start and stop provided by calendar js
         if ($request->has('start') && $request->has('end')) {
-            $events = \App\CalendarEvent::with('group', 'attending')
+            $calendarevents = \App\CalendarEvent::with('group', 'attending')
                 ->where('start', '>', Carbon::parse($request->input('start')))
                 ->where('stop', '<', Carbon::parse($request->input('end')))
                 ->whereIn('group_id', $groups)
                 ->orderBy('start', 'asc');
         } else { // return current month
-            $events = \App\CalendarEvent::with('group', 'attending')
+            $calendarevents = \App\CalendarEvent::with('group', 'attending')
                 ->orderBy('start', 'asc')
                 ->where('start', '>', Carbon::now()->subMonth())
                 ->where('stop', '<', Carbon::now()->addMonth())
                 ->whereIn('group_id', $groups);
         }
 
-        $events = $events->get();
+        $calendarevents = $calendarevents->get();
 
-        return CalendarEventService::calendarEventsToFullCallendarJson($events);
+        return CalendarEventService::calendarEventsToFullCallendarJson($calendarevents);
     }
 }

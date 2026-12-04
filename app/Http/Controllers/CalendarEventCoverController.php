@@ -17,11 +17,11 @@ class CalendarEventCoverController extends Controller
         $this->middleware('cache.headers:private,max-age=300;etag');
     }
 
-    public function show(CalendarEvent $event, $size = 'medium')
+    public function show(CalendarEvent $calendarevent, $size = 'medium')
     {
-        $this->authorize('view', $event);
-        if ($event->hasCover()) {
-            return $event->getCover($size);
+        $this->authorize('view', $calendarevent);
+        if ($calendarevent->hasCover()) {
+            return $calendarevent->getCover($size);
         } else {
             abort(404);
         }

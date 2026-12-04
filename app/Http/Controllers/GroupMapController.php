@@ -30,7 +30,7 @@ class GroupMapController extends Controller
     {
         $this->authorize('view-members', $group);
         $users = $group->users()->where('latitude', '<>', 0)->get();
-        $events = $group->calendarevents()->where('stop', '>=', Carbon::now()->subDays(1))->where('latitude', '<>', 0)->get();
+        $calendarevents = $group->calendarevents()->where('stop', '>=', Carbon::now()->subDays(1))->where('latitude', '<>', 0)->get();
 
         // randomize users geolocation by a few meters
         foreach ($users as $user) {
@@ -61,19 +61,19 @@ class GroupMapController extends Controller
             array_push($geojson['features'], $marker);
         }
 
-        foreach ($events as $event) {
+        foreach ($calendarevents as $calendarevent) {
             $marker = [
                 'type'       => 'Feature',
                 'properties' => [
-                    'title'         => '<a href="' . route('groups.calendarevents.show', [$event->group, $event]) . '">' . $event->name . '</a>',
-                    'description'   => summary($event->body),
+                    'title'         => '<a href="' . route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]) . '">' . $calendarevent->name . '</a>',
+                    'description'   => summary($calendarevent->body),
                     'type' => 'calendarevent'
                 ],
                 'geometry' => [
                     'type'        => 'Point',
                     'coordinates' => [
-                        $event->longitude,
-                        $event->latitude,
+                        $calendarevent->longitude,
+                        $calendarevent->latitude,
 
                     ],
                 ],

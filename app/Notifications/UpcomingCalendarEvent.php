@@ -11,16 +11,16 @@ class UpcomingCalendarEvent extends Notification
 {
     use Queueable;
 
-    public CalendarEvent $event;
+    public CalendarEvent $calendarevent;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct(CalendarEvent $event)
+    public function __construct(CalendarEvent $calendarevent)
     {
-        $this->event = $event;
+        $this->event = $calendarevent;
     }
 
     /**
@@ -45,13 +45,13 @@ class UpcomingCalendarEvent extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage())
-                    ->subject('[' . $this->event->group->name . '] ' . trans('You have an upcoming event') .  ': ' . $this->event->name)
-                    ->line(trans('You have an upcoming event') .  ': ' . $this->event->name)
-                    ->line(trans('Starts on : ') . $this->event->start->format('d/m/Y H:i'))
-                    ->line(trans('Ends on : ') . $this->event->stop->format('d/m/Y H:i'))
-                    ->line(trans('Description : ') . strip_tags($this->event->body))
-                    ->action(trans('Show'), route('groups.calendarevents.show', [$this->event->group, $this->event]))
-                    ->line(trans('Thank you for using this application'));
+            ->subject('[' . $this->event->group->name . '] ' . trans('You have an upcoming event') .  ': ' . $this->event->name)
+            ->line(trans('You have an upcoming event') .  ': ' . $this->event->name)
+            ->line(trans('Starts on : ') . $this->event->start->format('d/m/Y H:i'))
+            ->line(trans('Ends on : ') . $this->event->stop->format('d/m/Y H:i'))
+            ->line(trans('Description : ') . strip_tags($this->event->body))
+            ->action(trans('Show'), route('groups.calendarevents.show', [$this->event->group, $this->event]))
+            ->line(trans('Thank you for using this application'));
     }
 
     /**
@@ -64,7 +64,7 @@ class UpcomingCalendarEvent extends Notification
     public function toArray($notifiable)
     {
         return [
-          'event' => $this->event->toArray(),
+            'calendarevent' => $this->event->toArray(),
         ];
     }
 }

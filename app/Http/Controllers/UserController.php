@@ -343,10 +343,10 @@ class UserController extends Controller
                 }
 
                 $message[] = $user->calendarevents->count() . ' events anonymized';
-                foreach ($user->calendarevents as $event) {
-                    $event->timestamps = false;
-                    $event->user()->associate($anonymous);
-                    $event->save();
+                foreach ($user->calendarevents as $calendarevent) {
+                    $calendarevent->timestamps = false;
+                    $calendarevent->user()->associate($anonymous);
+                    $calendarevent->save();
                 }
 
                 $message[] = $user->memberships->count() . ' memberships deleted';
@@ -380,9 +380,9 @@ class UserController extends Controller
                 }
 
                 $message[] = $user->calendarevents->count() . ' events deleted';
-                foreach ($user->calendarevents as $event) {
-                    $event->timestamps = false;
-                    $event->delete();
+                foreach ($user->calendarevents as $calendarevent) {
+                    $calendarevent->timestamps = false;
+                    $calendarevent->delete();
                 }
 
                 $message[] = $user->memberships->count() . ' memberships deleted';

@@ -24,15 +24,15 @@ class NotifyInstantly
     /**
      * Handle the event.
      *
-     * @param ContentCreated $event
+     * @param ContentCreated $calendarevent
      *
      * @return void
      */
-    public function handle(ContentCreated $event)
+    public function handle(ContentCreated $calendarevent)
     {
         // Comments
-        if ($event->model instanceof Comment) {
-            $comment = $event->model;
+        if ($calendarevent->model instanceof Comment) {
+            $comment = $calendarevent->model;
 
             // get a list of users that must be notified instantly
             $users = $comment->discussion->group->users()->where('notification_interval', 1)->get()->except(Auth::id());
@@ -43,9 +43,9 @@ class NotifyInstantly
             }
         }
 
-         // Comments
-        if ($event->model instanceof Discussion) {
-            $discussion = $event->model;
+        // Comments
+        if ($calendarevent->model instanceof Discussion) {
+            $discussion = $calendarevent->model;
 
             // get a list of users that must be notified instantly
             $users = $discussion->group->users()->where('notification_interval', 1)->get()->except(Auth::id());

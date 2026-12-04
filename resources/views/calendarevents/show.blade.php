@@ -4,10 +4,10 @@
 
     <div class="d-flex justify-content-between">
         <h1>
-            <span class="me-2">{{ $event->name }}</span>
-            @if ($event->isPublic())
+            <span class="me-2">{{ $calendarevent->name }}</span>
+            @if ($calendarevent->isPublic())
                 <span class="tag d-inline-block">{{ trans('Public') }}</span>
-            @elseif ($event->isPrivate())
+            @elseif ($calendarevent->isPrivate())
                 <span class="tag d-inline-block">{{ trans('Private') }}</span>
             @endif
         </h1>
@@ -17,9 +17,9 @@
     <div class="row mb-4">
 
 
-        @if ($event->hasCover())
+        @if ($calendarevent->hasCover())
             <div class="col-12 col-sm-5 col-md-4 mb-2 order-sm-2">
-                <img alt="event cover" class="rounded" src="{{ route('calendarevents.cover', [$event, 'large']) }}" />
+                <img alt="event cover" class="rounded" src="{{ route('calendarevents.cover', [$calendarevent, 'large']) }}" />
             </div>
         @endif
 
@@ -28,69 +28,69 @@
             <div class="meta mb-3">
                 {{ trans('Started by') }}
                 <span class="user">
-                    @if ($event->user)
-                        <a href="{{ route('users.show', [$event->user]) }}">{{ $event->user->name }}</a>
+                    @if ($calendarevent->user)
+                        <a href="{{ route('users.show', [$calendarevent->user]) }}">{{ $calendarevent->user->name }}</a>
                     @endif
                 </span>
                 {{ trans('in') }}
                 <strong>
-                    <a href="{{ route('groups.show', [$event->group]) }}">{{ $event->group->name }}</a>
+                    <a href="{{ route('groups.show', [$calendarevent->group]) }}">{{ $calendarevent->group->name }}</a>
                 </strong>
-                {{ dateForHumans($event->created_at) }}
+                {{ dateForHumans($calendarevent->created_at) }}
             </div>
 
             <div class="tags mb-3">
 
             </div>
             <div class="tags mb-3">
-                @if ($event->getSelectedTags()->count() > 0)
-                    @foreach ($event->getSelectedTags() as $tag)
+                @if ($calendarevent->getSelectedTags()->count() > 0)
+                    @foreach ($calendarevent->getSelectedTags() as $tag)
                         @include('tags.tag')
                     @endforeach
                 @endif
             </div>
 
-            <h3>{{ trans('Begins') }} : {{ $event->start->isoFormat('LLLL') }}</h3>
+            <h3>{{ trans('Begins') }} : {{ $calendarevent->start->isoFormat('LLLL') }}</h3>
 
-            @if ($event->stop > $event->start) <h3>{{ trans('Ends') }} : {{ $event->stop->isoFormat('LLLL') }}</h3>
+            @if ($calendarevent->stop > $calendarevent->start) <h3>{{ trans('Ends') }} : {{ $calendarevent->stop->isoFormat('LLLL') }}</h3>
             @endif
 
-            @if ($event->hasRegistrationClosesAt())
+            @if ($calendarevent->hasRegistrationClosesAt())
                 <div class="fw-bold">
                     {{ trans('Registration closes at :date')]) }}
                 </div>
             @endif
 
-            @if ($event->hasLocation())
+            @if ($calendarevent->hasLocation())
                 <div class="fw-bold">{{ trans('Location') }}</div>
-                {{ $event->locationDisplay("long") }}
+                {{ $calendarevent->locationDisplay("long") }}
             @endif
 
             <div>
-                {!! filter($event->body) !!}
+                {!! filter($calendarevent->body) !!}
             </div>
-            <div id="participate-{{ $event->id }}">
+            <div id="participate-{{ $calendarevent->id }}">
                 <div class="mt-3">
                     @include('participation.dropdown')
                 </div>
 
-                @if ($event->attending->count() > 0)
-                    <h3 class="mt-3 mb-1">{{ trans('Users attending') }} ({{ $event->attending->count() }})</h3>
+                @if ($calendarevent->attending->count() > 0)
+                    <h3 class="mt-3 mb-1">{{ trans('Users attending') }} ({{ $calendarevent->attending->count() }})</h3>
 
                     <div class="btn-list">
-                        @foreach ($event->attending as $user)
+                        @foreach ($calendarevent->attending as $user)
                             @include('users.user-card')
                         @endforeach
                     </div>
                 @endif
 
-                @if ($event->notAttending->count() > 0)
+                @if ($calendarevent->notAttending->count() > 0)
                     <h3 class="mt-3 mb-1">{{ trans('Users not attending') }}
-                        ({{ $event->notAttending->count() }})
+                        ({{ $calendarevent->notAttending->count() }})
                     </h3>
 
                     <div class="btn-list">
-                        @foreach ($event->notAttending as $user)
+                        @foreach ($calendarevent->notAttending as $user)
                             @include('users.user-card')
                         @endforeach
                     </div>

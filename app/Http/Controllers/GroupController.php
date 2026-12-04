@@ -79,7 +79,7 @@ class GroupController extends Controller
         $this->authorize('view', $group);
 
         $discussions = false;
-        $events = false;
+        $calendarevents = false;
         $files = false;
         $activities = false;
         $group_inbox = false;
@@ -108,7 +108,7 @@ class GroupController extends Controller
             }
 
             if (Gate::allows('viewCalendarEvents', $group)) {
-                $events = $group->calendarevents()
+                $calendarevents = $group->calendarevents()
                     ->with('user', 'tags', 'group')
                     ->where('stop', '>=', Carbon::now()->subDay())
                     ->orderBy('start', 'asc')
@@ -139,7 +139,7 @@ class GroupController extends Controller
                     ->limit(5)
                     ->get();
 
-                $events = $group->calendarevents()
+                $calendarevents = $group->calendarevents()
                     ->with('user', 'tags', 'group')
                     ->where('start', '>=', Carbon::now())
                     ->orderBy('start', 'asc')
@@ -152,7 +152,7 @@ class GroupController extends Controller
             ->with('title', $group->name)
             ->with('group', $group)
             ->with('discussions', $discussions)
-            ->with('events', $events)
+            ->with('calendarevents', $calendarevents)
             ->with('files', $files)
             ->with('admins', $group->admins()->get())
             ->with('group_inbox', $group_inbox)

@@ -1,7 +1,8 @@
-<div class="card card-sm h-100" id="event-{{ $event->id }}" up-expand>
+<div class="card card-sm h-100" id="event-{{ $calendarevent->id }}" up-expand>
 
-    @if ($event->hasCover())
-        <img alt="event cover" class="card-img-top" src="{{ route('calendarevents.cover', [$event, 'medium']) }}" />
+    @if ($calendarevent->hasCover())
+        <img alt="event cover" class="card-img-top"
+            src="{{ route('calendarevents.cover', [$calendarevent, 'medium']) }}" />
     @else
         <img alt="" class="card-img-top" src="/images/group.svg" />
     @endif
@@ -9,66 +10,66 @@
 
     <div class="card-body d-flex flex-column">
         <h5 class="card-title d-flex justify-content-between">
-            <a href="{{ route('groups.calendarevents.show', [$event->group, $event]) }}">
-                {{ $event->name }}
+            <a href="{{ route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]) }}">
+                {{ $calendarevent->name }}
             </a>
             @include('calendarevents.dropdown')
 
         </h5>
         <h6 class="card-subtitle mb-2 text-body-secondary">
-            {{ $event->start->isoFormat('ll') }}
-            @if ($event->start->format('d') != $event->stop->format('d'))
+            {{ $calendarevent->start->isoFormat('ll') }}
+            @if ($calendarevent->start->format('d') != $calendarevent->stop->format('d'))
                 -
-                {{ $event->stop->isoFormat('ll') }}
+                {{ $calendarevent->stop->isoFormat('ll') }}
             @endif
         </h6>
 
 
 
         <div class="mb-2">
-            {{ summary($event->body) }}
+            {{ summary($calendarevent->body) }}
         </div>
 
         <div class="text-meta text-truncate mb-2">
             <div>
-                @if ($event->isPublic())
+                @if ($calendarevent->isPublic())
                     <i class="fa fa-eye me-1"></i>{{ trans('Public') }}
-                @elseif ($event->isPrivate())
+                @elseif ($calendarevent->isPrivate())
                     <i class="fa fa-eye me-1"></i>{{ trans('Private') }}
                 @endif
             </div>
             <div>
                 <i class="fa fa-clock-o me-1"></i>
-                {{ $event->start->isoFormat('LT') }}
-                @if ($event->stop > $event->start)
-                    - {{ $event->stop->isoFormat('LT') }}
+                {{ $calendarevent->start->isoFormat('LT') }}
+                @if ($calendarevent->stop > $calendarevent->start)
+                    - {{ $calendarevent->stop->isoFormat('LT') }}
                 @endif
             </div>
 
-            @if ($event->hasLocation())
+            @if ($calendarevent->hasLocation())
                 <div>
-                    <i class="fa fa-map-marker me-1"></i> {{ $event->locationDisplay("long") }}
+                    <i class="fa fa-map-marker me-1"></i> {{ $calendarevent->locationDisplay('long') }}
                 </div>
             @endif
 
-            @if ($event->attending->count() > 0)
+            @if ($calendarevent->attending->count() > 0)
                 <div>
-                    <i class="fa fa-users me-1"></i> {{ $event->attending->count() }}
+                    <i class="fa fa-users me-1"></i> {{ $calendarevent->attending->count() }}
                     {{ trans('participants') }}
                 </div>
             @endif
         </div>
 
 
-        <div class="mt-auto" id="participate-{{ $event->id }}">
-            @if ($event->attending->count() > 0)
+        <div class="mt-auto" id="participate-{{ $calendarevent->id }}">
+            @if ($calendarevent->attending->count() > 0)
                 <div class="avatar-list avatar-list-stacked">
-                    @foreach ($event->attending as $user)
+                    @foreach ($calendarevent->attending as $user)
                         @include('users.avatar')
                     @endforeach
                 </div>
             @endif
-            @can('participate', $event)
+            @can('participate', $calendarevent)
                 <div class="mt-3">
                     @include('participation.dropdown')
                 </div>

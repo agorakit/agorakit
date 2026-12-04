@@ -57,7 +57,7 @@ class GroupCalendarEventController extends Controller
         }
 
         if ($view == 'list') {
-            $events = $group->calendarevents()
+            $calendarevents = $group->calendarevents()
                 ->with('user', 'group', 'tags')
                 ->orderBy('start', 'asc')
                 ->where(function ($query) {
@@ -69,7 +69,7 @@ class GroupCalendarEventController extends Controller
             return view('calendarevents.index')
                 ->with('type', 'list')
                 ->with('title', $group->name . ' - ' . trans('Calendar'))
-                ->with('events', $events)
+                ->with('calendarevents', $calendarevents)
                 ->with('group', $group)
                 ->with('tab', 'calendarevent');
         }
@@ -86,16 +86,16 @@ class GroupCalendarEventController extends Controller
 
         // load of events between start and stop provided by calendar js
         if ($request->has('start') && $request->has('end')) {
-            $events = $group->calendarevents()
+            $calendarevents = $group->calendarevents()
                 ->with('user', 'group', 'tags')
                 ->where('start', '>', Carbon::parse($request->input('start'))->subMonth())
                 ->where('stop', '<', Carbon::parse($request->input('end'))->addMonth())
                 ->orderBy('start', 'asc')->get();
         } else {
-            $events = $group->calendarevents()->orderBy('start', 'asc')->get();
+            $calendarevents = $group->calendarevents()->orderBy('start', 'asc')->get();
         }
 
-        return CalendarEventService::calendarEventsToFullCallendarJson($events);
+        return CalendarEventService::calendarEventsToFullCallendarJson($calendarevents);
     }
 
 
@@ -133,46 +133,46 @@ class GroupCalendarEventController extends Controller
 
         // preload the event to duplicate if present in url to allow easy duplication of an existing event
         if ($request->has('duplicate')) {
-            $event = CalendarEvent::findOrFail($request->input('duplicate'));
-            $this->authorize('view', $event);
+            $calendarevent = CalendarEvent::findOrFail($request->input('duplicate'));
+            $this->authorize('view', $calendarevent);
         } else {
-            $event = new CalendarEvent();
+            $calendarevent = new CalendarEvent();
 
             if ($request->input('start')) {
-                $event->start = Carbon::parse($request->input('start'));
+                $calendarevent->start = Carbon::parse($request->input('start'));
             } else {
-                $event->start = Carbon::now();
+                $calendarevent->start = Carbon::now();
             }
 
             if ($request->input('stop')) {
-                $event->stop = Carbon::parse($request->input('stop'));
+                $calendarevent->stop = Carbon::parse($request->input('stop'));
             }
 
             // handle the case where the event is exactly one (ore more) day duration : it's a full day event, remove one second
 
-            if ($event->start->hour == 0 && $event->start->minute == 0 && $event->stop->hour == 0 && $event->stop->minute == 0) {
-                $event->stop = Carbon::parse($request->input('stop'))->subSecond();
+            if ($calendarevent->start->hour == 0 && $calendarevent->start->minute == 0 && $calendarevent->stop->hour == 0 && $calendarevent->stop->minute == 0) {
+                $calendarevent->stop = Carbon::parse($request->input('stop'))->subSecond();
             }
         }
 
         if ($request->input('title')) {
-            $event->name = $request->input('title');
+            $calendarevent->name = $request->input('title');
         }
 
         if ($request->has('location')) {
-            $event->location = $request->input('location');
+            $calendarevent->location = $request->input('location');
         }
 
-        $event->group()->associate($group);
+        $calendarevent->group()->associate($group);
 
         return view('calendarevents.create')
-            ->with('event', $event)
-            ->with('model', $event)
+            ->with('calendarevent', $calendarevent)
+            ->with('model', $calendarevent)
             ->with('group', $group)
-            ->with('allowedTags', $event->getTagsInUse())
-            ->with('newTagsAllowed', $event->areNewTagsAllowed())
+            ->with('allowedTags', $calendarevent->getTagsInUse())
+            ->with('newTagsAllowed', $calendarevent->areNewTagsAllowed())
             ->with('listedLocation', null)
-            ->with('listedLocations', $this->getListedLocations($event->group))
+            ->with('listedLocations', $this->getListedLocations($calendarevent->group))
             ->with('tab', 'calendarevent');
     }
 
@@ -190,13 +190,13 @@ class GroupCalendarEventController extends Controller
 
         $this->authorize('create-calendarevent', $group);
 
-        $event = new CalendarEvent();
+        $calendarevent = new CalendarEvent();
 
-        $event->name = $request->input('name');
-        $event->body = $request->input('body');
+        $calendarevent->name = $request->input('name');
+        $calendarevent->body = $request->input('body');
 
         try {
-            $event->start = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('start_time'));
+            $calendarevent->start = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('start_time'));
         } catch (\Exception $e) {
             return redirect()->route('groups.calendarevents.create', $group)
                 ->withErrors($e->getMessage() . '. Incorrect format in the start date, use yyyy-mm-dd hh:mm')
@@ -206,15 +206,15 @@ class GroupCalendarEventController extends Controller
         try {
             if ($request->input('stop_date')) {
                 if ($request->input('stop_time')) {
-                    $event->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('stop_date') . ' ' . $request->input('stop_time'));
+                    $calendarevent->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('stop_date') . ' ' . $request->input('stop_time'));
                 } else { // asssume event will stop on stop_date and start_time
-                    $event->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('stop_date') . ' ' . $request->input('start_time'));
+                    $calendarevent->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('stop_date') . ' ' . $request->input('start_time'));
                 }
             } else {
                 if ($request->input('stop_time')) { // asssume event will stop on start_date and stop_time
-                    $event->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('stop_time'));
+                    $calendarevent->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('stop_time'));
                 } else { // asssume event has unknown duration and store start_date and start_time
-                    $event->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('start_time'));
+                    $calendarevent->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('start_time'));
                 }
             }
         } catch (\Exception $e) {
@@ -224,14 +224,14 @@ class GroupCalendarEventController extends Controller
         }
 
         try {
-            $event->registration_closes_at = $request->date('registration_closes_at');
+            $calendarevent->registration_closes_at = $request->date('registration_closes_at');
         } catch (\Exception $e) {
             return redirect()->route('groups.calendarevents.create', $group)
                 ->withErrors($e->getMessage() . '. Incorrect format in the registration closes at date, use date only')
                 ->withInput();
         }
 
-        if ($event->start > $event->stop) {
+        if ($calendarevent->start > $calendarevent->stop) {
             return redirect()->route('groups.calendarevents.create', $group)
                 ->withErrors(trans('Start date cannot be after end date'))
                 ->withInput();
@@ -240,13 +240,13 @@ class GroupCalendarEventController extends Controller
         if ($request->has('listed_location')) {
             foreach ($this->getListedLocations($group) as $key => $location) {
                 if ($key == $request->input('listed_location')) {
-                    $event->location = $group->getNamedLocations()[$key];
+                    $calendarevent->location = $group->getNamedLocations()[$key];
                 }
             }
         } elseif ($request->has('location')) {
             // Validate input
             try {
-                $event->location = $request->input('location');
+                $calendarevent->location = $request->input('location');
             } catch (\Exception $e) {
                 return redirect()->route('groups.calendarevents.create', $group)
                     ->withErrors($e->getMessage() . '. Incorrect location')
@@ -254,38 +254,38 @@ class GroupCalendarEventController extends Controller
             }
 
             // Geocode
-            if (!$event->geocode()) {
+            if (!$calendarevent->geocode()) {
                 flash(trans('Location cannot be geocoded'));
             } else {
                 flash(trans('Resource geocoded successfully'));
             }
         }
 
-        $event->user()->associate($request->user());
+        $calendarevent->user()->associate($request->user());
 
         // handle visibility
         if ($request->has('visibility')) {
-            $event->makePublic();
+            $calendarevent->makePublic();
         } else {
-            $event->makePrivate();
+            $calendarevent->makePrivate();
         }
 
-        if (!$group->calendarevents()->save($event)) {
+        if (!$group->calendarevents()->save($calendarevent)) {
             // Oops.
             return redirect()->route('groups.calendarevents.create', $group)
-                ->withErrors($event->getErrors())
+                ->withErrors($calendarevent->getErrors())
                 ->withInput();
         }
 
         // handle tags
         if ($request->input('tags')) {
-            $event->tag($request->input('tags'));
+            $calendarevent->tag($request->input('tags'));
         }
 
 
         // handle cover
         if ($request->hasFile('cover')) {
-            if ($event->setCoverFromRequest($request)) {
+            if ($calendarevent->setCoverFromRequest($request)) {
                 flash(trans('Cover added successfully'));
             } else {
                 warning(trans('Could not handle cover image. Is it an image file (png, jpeg,...  ?)'));
@@ -317,14 +317,14 @@ class GroupCalendarEventController extends Controller
      *
      * @return Response
      */
-    public function show(Group $group, CalendarEvent $event)
+    public function show(Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('view', $event);
+        $this->authorize('view', $calendarevent);
 
         return view('calendarevents.show')
-            ->with('title', $group->name . ' - ' . $event->name)
-            ->with('event', $event)
-            ->with('model', $event)
+            ->with('title', $group->name . ' - ' . $calendarevent->name)
+            ->with('calendarevent', $calendarevent)
+            ->with('model', $calendarevent)
             ->with('group', $group)
             ->with('tab', 'calendarevent');
     }
@@ -336,24 +336,24 @@ class GroupCalendarEventController extends Controller
      *
      * @return Response
      */
-    public function edit(Request $request, Group $group, CalendarEvent $event)
+    public function edit(Request $request, Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('update', $event);
+        $this->authorize('update', $calendarevent);
 
         $listed_location = "other";
         foreach ($group->getNamedLocations() as $key => $location) {
-            if ($event->location == $location) {
+            if ($calendarevent->location == $location) {
                 $listed_location = $key;
             }
         }
 
         return view('calendarevents.edit')
-            ->with('event', $event)
-            ->with('model', $event)
+            ->with('calendarevent', $calendarevent)
+            ->with('model', $calendarevent)
             ->with('group', $group)
-            ->with('allowedTags', $event->getAllowedTags())
-            ->with('newTagsAllowed', $event->areNewTagsAllowed())
-            ->with('selectedTags', $event->getSelectedTags())
+            ->with('allowedTags', $calendarevent->getAllowedTags())
+            ->with('newTagsAllowed', $calendarevent->areNewTagsAllowed())
+            ->with('selectedTags', $calendarevent->getSelectedTags())
             ->with('listedLocation', $listed_location)
             ->with('listedLocations', $this->getListedLocations($group))
             ->with('tab', 'calendarevent');
@@ -366,24 +366,24 @@ class GroupCalendarEventController extends Controller
      *
      * @return Response
      */
-    public function update(Request $request, Group $group, CalendarEvent $event)
+    public function update(Request $request, Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('update', $event);
+        $this->authorize('update', $calendarevent);
 
-        $event->name = $request->input('name');
-        $event->body = $request->input('body');
+        $calendarevent->name = $request->input('name');
+        $calendarevent->body = $request->input('body');
 
-        $event->start = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('start_time'));
+        $calendarevent->start = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('start_time'));
 
         if ($request->has('stop_date') && $request->input('stop_date') != '') {
-            $event->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('stop_date') . ' ' . $request->input('stop_time'));
+            $calendarevent->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('stop_date') . ' ' . $request->input('stop_time'));
         } else {
-            $event->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('stop_time'));
+            $calendarevent->stop = Carbon::createFromFormat('Y-m-d H:i', $request->input('start_date') . ' ' . $request->input('stop_time'));
         }
 
 
         try {
-            $event->registration_closes_at = $request->date('registration_closes_at');
+            $calendarevent->registration_closes_at = $request->date('registration_closes_at');
         } catch (\Exception $e) {
             return redirect()->route('groups.calendarevents.create', $group)
                 ->withErrors($e->getMessage() . '. Incorrect format in the registration closes at date, use yyyy-mm-dd hh:mm')
@@ -391,7 +391,7 @@ class GroupCalendarEventController extends Controller
         }
 
         // handle location
-        $old_location = $event->location;
+        $old_location = $calendarevent->location;
         $listed_location = $request->input('listed_location');
         if ($listed_location == 'other') {
             $listed_location = "";
@@ -399,23 +399,23 @@ class GroupCalendarEventController extends Controller
         if ($listed_location) {
             foreach ($this->getListedLocations($group) as $key => $location) {
                 if ($key == $listed_location) {
-                    $event->location = $group->getNamedLocations()[$key];
+                    $calendarevent->location = $group->getNamedLocations()[$key];
                 }
             }
         } elseif ($request->has('location')) {
             // Validate input
             try {
-                $event->location = $request->input('location');
+                $calendarevent->location = $request->input('location');
             } catch (\Exception $e) {
-                return redirect()->route('groups.calendarevents.create', $event)
+                return redirect()->route('groups.calendarevents.create', $calendarevent)
                     ->withErrors($e->getMessage() . '. Incorrect location')
                     ->withInput();
             }
         }
 
         // Geocode
-        if ($event->location <> $old_location) {
-            if (!$event->geocode()) {
+        if ($calendarevent->location <> $old_location) {
+            if (!$calendarevent->geocode()) {
                 flash(trans('Location cannot be geocoded'));
             } else {
                 flash(trans('Resource geocoded successfully'));
@@ -424,21 +424,21 @@ class GroupCalendarEventController extends Controller
 
         // handle tags
         if ($request->input('tags')) {
-            $event->tag($request->input('tags'));
+            $calendarevent->tag($request->input('tags'));
         } else {
-            $event->detag();
+            $calendarevent->detag();
         }
 
         // handle visibility
         if ($request->has('visibility')) {
-            $event->makePublic();
+            $calendarevent->makePublic();
         } else {
-            $event->makePrivate();
+            $calendarevent->makePrivate();
         }
 
         // handle cover
         if ($request->hasFile('cover')) {
-            if ($event->setCoverFromRequest($request)) {
+            if ($calendarevent->setCoverFromRequest($request)) {
                 flash(trans('Cover image has been updated, please reload to see the new cover'));
             } else {
                 flash(trans('Error adding a new cover'));
@@ -447,16 +447,16 @@ class GroupCalendarEventController extends Controller
             flash('no cover');
         }
 
-        if ($event->isInvalid()) {
+        if ($calendarevent->isInvalid()) {
             // Oops.
             return redirect()->route('groups.calendarevents.create', $group)
-                ->withErrors($event->getErrors())
+                ->withErrors($calendarevent->getErrors())
                 ->withInput();
         }
 
-        $event->save();
+        $calendarevent->save();
 
-        return redirect()->route('groups.calendarevents.show', [$event->group, $event]);
+        return redirect()->route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]);
     }
 
     /**
@@ -466,13 +466,13 @@ class GroupCalendarEventController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function destroyConfirm(Request $request, Group $group, CalendarEvent $event)
+    public function destroyConfirm(Request $request, Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('delete', $event);
+        $this->authorize('delete', $calendarevent);
 
-        if (Gate::allows('delete', $event)) {
+        if (Gate::allows('delete', $calendarevent)) {
             return view('calendarevents.delete')
-                ->with('event', $event)
+                ->with('calendarevent', $calendarevent)
                 ->with('group', $group)
                 ->with('tab', 'discussions');
         } else {
@@ -487,10 +487,10 @@ class GroupCalendarEventController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Request $request, Group $group, CalendarEvent $event)
+    public function destroy(Request $request, Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('delete', $event);
-        $event->delete();
+        $this->authorize('delete', $calendarevent);
+        $calendarevent->delete();
         flash(trans('Resource deleted successfully'));
 
         return redirect()->route('groups.calendarevents.index', $group);
@@ -499,13 +499,13 @@ class GroupCalendarEventController extends Controller
     /**
      * Show the revision history of the discussion.
      */
-    public function history(Group $group, CalendarEvent $event)
+    public function history(Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('history', $event);
+        $this->authorize('history', $calendarevent);
 
         return view('calendarevents.history')
             ->with('group', $group)
-            ->with('event', $event)
-            ->with('tab', 'event');
+            ->with('calendarevent', $calendarevent)
+            ->with('tab', 'calendarevent');
     }
 }
