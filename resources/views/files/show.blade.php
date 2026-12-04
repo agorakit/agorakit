@@ -15,7 +15,7 @@
                     @foreach ($breadcrumb as $my_parent)
                         <i class="fa fa-angle-right"></i>
                         <a up-target=".files" class=""
-                            href="{{ route('groups.files.index', ['group' => $group, 'parent' => $my_parent->id]) }}">
+                            href="{{ route('groups.files.index', ['group' => $group, 'parent_id' => $my_parent->id]) }}">
                             {{ $my_parent->name }}
                         </a>
                     @endforeach

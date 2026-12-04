@@ -277,12 +277,12 @@ Route::group(['middleware' => ['web']], function () {
 
         // Files
         Route::get('files', 'GroupFileController@index')->name('files.index');
-        Route::get('files/create/{parent?}', 'GroupFileController@create')->name('files.create');
-        Route::post('files/create/{parent?}', 'GroupFileController@store')->name('files.store');
-        Route::get('files/createlink/{parent?}', 'GroupFileController@createLink')->name('files.createlink');
-        Route::post('files/createlink/{parent?}', 'GroupFileController@storeLink')->name('files.storelink');
-        Route::get('files/createfolder/{parent?}', 'GroupFileController@createFolder')->name('files.createfolder');
-        Route::post('files/createfolder/{parent?}', 'GroupFileController@storeFolder')->name('files.storefolder');
+        Route::get('files/{file?}/create', 'GroupFileController@create')->name('files.create');
+        Route::post('files/{file?}/create', 'GroupFileController@store')->name('files.store');
+        Route::get('files/{file?}/createlink', 'GroupFileController@createLink')->name('files.createlink');
+        Route::post('files/{file?}/createlink', 'GroupFileController@storeLink')->name('files.storelink');
+        Route::get('files/{file?}/createfolder', 'GroupFileController@createFolder')->name('files.createfolder');
+        Route::post('files/{file?}/createfolder', 'GroupFileController@storeFolder')->name('files.storefolder');
 
         Route::get('files/{file}', 'GroupFileController@show')->name('files.show');
         Route::get('files/{file}/edit', 'GroupFileController@edit')->name('files.edit');
