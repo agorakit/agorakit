@@ -24,11 +24,11 @@
         </div>
     @endif
 
-    @if ($events->count() > 0)
+    @if ($calendarevents->count() > 0)
         <div class="mb-5">
             <h2>@lang('Events')</h2>
             <div class="events items">
-                @include('calendarevents.list', ['events' => $events])
+                @include('calendarevents.list', ['calendarevents' => $calendarevents])
             </div>
         </div>
     @endif

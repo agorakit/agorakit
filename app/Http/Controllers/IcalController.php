@@ -10,9 +10,7 @@ use Spatie\IcalendarGenerator\Components\Event;
 
 class IcalController extends Controller
 {
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     /**
      * Display a listing of the resource.
@@ -26,25 +24,25 @@ class IcalController extends Controller
 
         $groups = Context::getVisibleGroups();
 
-         // returns the 500 most recent Agorakit events
-        $events = \App\CalendarEvent::with('group')
+        // returns the 500 most recent Agorakit events
+        $calendarevents = \App\CalendarEvent::with('group')
             ->whereIn('group_id', $groups)
             ->orderBy('start', 'desc')
             ->take(500)
             ->get();
 
-        foreach ($events as $event) {
+        foreach ($calendarevents as $calendarevent) {
             // Create an Icalendar event
-            $event = Event::create()
-                ->name($event->name)
-                ->description(summary($event->body), 1000)
-                ->uniqueIdentifier($event->group->name . '-' . $event->id)
-                ->createdAt($event->created_at)
-                ->startsAt($event->start)
-                ->endsAt($event->stop)
-                ->address($event->locationDisplay());
+            $calendarevent = Event::create()
+                ->name($calendarevent->name)
+                ->description(summary($calendarevent->body), 1000)
+                ->uniqueIdentifier($calendarevent->group->name . '-' . $calendarevent->id)
+                ->createdAt($calendarevent->created_at)
+                ->startsAt($calendarevent->start)
+                ->endsAt($calendarevent->stop)
+                ->address($calendarevent->locationDisplay());
 
-            $calendar->event($event);
+            $calendar->event($calendarevent);
         }
 
         return response($calendar->get())

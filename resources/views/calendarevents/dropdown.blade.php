@@ -5,24 +5,26 @@
      </a>
      <div aria-labelledby="dropdownMenuButton" class="dropdown-menu dropdown-menu-end">
 
-         @can('update', $event)
-             <a class="dropdown-item" href="{{ route('groups.calendarevents.edit', [$event->group, $event]) }}" up-layer="root">
+         @can('update', $calendarevent)
+             <a class="dropdown-item"
+                 href="{{ route('groups.calendarevents.edit', [$calendarevent->group, $calendarevent]) }}" up-layer="root">
                  <i class="fa fa-pencil me-2"></i>
                  {{ trans('Edit') }}
              </a>
          @endcan
 
-         @can('create-calendarevent', $event->group)
+         @can('create-calendarevent', $calendarevent->group)
              <a class="dropdown-item"
-                 href="{{ route('groups.calendarevents.create', [$event->group]) }}?duplicate={{ $event->id }}"
+                 href="{{ route('groups.calendarevents.create', [$calendarevent->group]) }}?duplicate={{ $calendarevent->id }}"
                  up-layer="root">
                  <i class="far fa-copy me-2"></i>
                  {{ trans('Duplicate') }}
              </a>
          @endcan
 
-         @can('delete', $event)
-             <a class="dropdown-item" href="{{ route('groups.calendarevents.deleteconfirm', [$event->group, $event]) }}"
+         @can('delete', $calendarevent)
+             <a class="dropdown-item"
+                 href="{{ route('groups.calendarevents.deleteconfirm', [$calendarevent->group, $calendarevent]) }}"
                  up-layer="new">
                  <i class="fa fa-trash me-2"></i>
                  {{ trans('Delete') }}
@@ -30,7 +32,8 @@
          @endcan
 
          @auth
-             <a class="dropdown-item" href="{{ route('groups.calendarevents.history', [$event->group, $event]) }}"
+             <a class="dropdown-item"
+                 href="{{ route('groups.calendarevents.history', [$calendarevent->group, $calendarevent]) }}"
                  up-layer="root"><i class="fa fa-history me-2"></i>
                  {{ trans('Show history') }}</a>
          @endauth

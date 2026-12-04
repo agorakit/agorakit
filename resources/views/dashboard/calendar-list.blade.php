@@ -12,11 +12,11 @@
 
 
 
-    @if ($events->count() > 0)
+    @if ($calendarevents->count() > 0)
         <div class="actions mb-4">
-            @include('calendarevents.list', ['events' => $events])
+            @include('calendarevents.list', ['calendarevents' => $calendarevents])
         </div>
-        {{ $events->render() }}
+        {{ $calendarevents->render() }}
     @else
         <div class="alert mt-4">
             {{ trans('There is nothing here...yet!') }}

@@ -307,9 +307,9 @@ class User extends Authenticatable
 
 
 
-    public function isAttending(CalendarEvent $event)
+    public function isAttending(CalendarEvent $calendarevent)
     {
-        $participation = Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $event->id]);
+        $participation = Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $calendarevent->id]);
         if ($participation->status == Participation::PARTICIPATE && $participation->exists) {
             return true;
         } else {
@@ -318,9 +318,9 @@ class User extends Authenticatable
     }
 
 
-    public function isNotAttending(CalendarEvent $event)
+    public function isNotAttending(CalendarEvent $calendarevent)
     {
-        $participation = Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $event->id]);
+        $participation = Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $calendarevent->id]);
         if ($participation->status == Participation::WONT_PARTICIPATE) {
             return true;
         } else {
@@ -328,9 +328,9 @@ class User extends Authenticatable
         }
     }
 
-    public function isMaybeAttending(CalendarEvent $event)
+    public function isMaybeAttending(CalendarEvent $calendarevent)
     {
-        $participation = Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $event->id]);
+        $participation = Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $calendarevent->id]);
         if ($participation->status == Participation::UNDECIDED) {
             return true;
         } else {
@@ -339,9 +339,9 @@ class User extends Authenticatable
     }
 
 
-    public function participation(CalendarEvent $event)
+    public function participation(CalendarEvent $calendarevent)
     {
-        return Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $event->id]);
+        return Participation::firstOrNew(['user_id' => $this->id, 'calendar_event_id' => $calendarevent->id]);
     }
 
     /**

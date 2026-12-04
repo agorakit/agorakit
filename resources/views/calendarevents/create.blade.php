@@ -19,6 +19,7 @@
         @include('calendarevents.form')
     @else
         <form action="{{ route('groups.calendarevents.store', $group) }}" enctype="multipart/form-data" method="post">
+            @csrf
             @include('calendarevents.form')
     @endif
 
@@ -26,7 +27,7 @@
         {!! Form::submit(trans('Create'), ['class' => 'btn btn-primary']) !!}
     </div>
 
-    @unless ($event->exists)
+    @unless ($calendarevent->exists)
         {{ Form::hidden('context', Context::get()) }}
     @endunless
 

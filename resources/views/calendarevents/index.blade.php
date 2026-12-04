@@ -35,8 +35,8 @@
     @endif
 
     @if ($type == 'list')
-        @include('calendarevents.list', ['events' => $events])
-        {{ $events->render() }}
+        @include('calendarevents.list', ['calendarevents' => $calendarevents])
+        {{ $calendarevents->render() }}
     @endif
 
     @include('calendarevents.ical')

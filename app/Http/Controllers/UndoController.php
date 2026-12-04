@@ -16,34 +16,34 @@ class UndoController extends Controller
     {
         // list all instances that have been deleted
         $groups = \App\Group::onlyTrashed()
-        ->orderBy('deleted_at', 'desc')
-        ->get();
+            ->orderBy('deleted_at', 'desc')
+            ->get();
 
         $discussions = \App\Discussion::onlyTrashed()
-        ->orderBy('deleted_at', 'desc')
-        ->with('group', 'user')
-        ->get();
+            ->orderBy('deleted_at', 'desc')
+            ->with('group', 'user')
+            ->get();
 
         $comments = \App\Comment::onlyTrashed()
-        ->orderBy('deleted_at', 'desc')
-        ->get();
+            ->orderBy('deleted_at', 'desc')
+            ->get();
 
         $files = \App\File::onlyTrashed()
-        ->orderBy('deleted_at', 'desc')
-        ->with('group', 'user')
-        ->get();
+            ->orderBy('deleted_at', 'desc')
+            ->with('group', 'user')
+            ->get();
 
-        $events = \App\CalendarEvent::onlyTrashed()
-        ->orderBy('deleted_at', 'desc')
-        ->with('group', 'user')
-        ->get();
+        $calendarevents = \App\CalendarEvent::onlyTrashed()
+            ->orderBy('deleted_at', 'desc')
+            ->with('group', 'user')
+            ->get();
 
         return view('admin.undo.index')
-        ->with('groups', $groups)
-        ->with('discussions', $discussions)
-        ->with('comments', $comments)
-        ->with('files', $files)
-        ->with('events', $events);
+            ->with('groups', $groups)
+            ->with('discussions', $discussions)
+            ->with('comments', $comments)
+            ->with('files', $files)
+            ->with('calendarevents', $calendarevents);
     }
 
     public function restore($type, $id)
@@ -106,18 +106,18 @@ class UndoController extends Controller
         }
 
         if ($type == 'calendarevent') {
-            $event = \App\CalendarEvent::withTrashed()->find($id);
-            if ($event->trashed()) {
-                $group = $event->group()->withTrashed()->first();
+            $calendarevent = \App\CalendarEvent::withTrashed()->find($id);
+            if ($calendarevent->trashed()) {
+                $group = $calendarevent->group()->withTrashed()->first();
                 // if the group the discussion belongs to is trashed, warn the user
                 if ($group->trashed()) {
                     $group->restore();
                 }
 
-                $event->timestamps = false;
-                $event->restore();
+                $calendarevent->timestamps = false;
+                $calendarevent->restore();
 
-                return redirect()->route('groups.calendarevents.show', [$event->group, $event]);
+                return redirect()->route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]);
             } else {
                 abort(404, 'event is not trashed, cannot restore');
             }

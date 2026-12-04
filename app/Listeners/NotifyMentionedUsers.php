@@ -23,17 +23,17 @@ class NotifyMentionedUsers
     /**
      * Handle the event.
      *
-     * @param ContentCreated $event
+     * @param ContentCreated $calendarevent
      *
      * @return void
      */
-    public function handle(ContentCreated $event)
+    public function handle(ContentCreated $calendarevent)
     {
 
 
         // Comments
-        if ($event->model instanceof Comment) {
-            $comment = $event->model;
+        if ($calendarevent->model instanceof Comment) {
+            $comment = $calendarevent->model;
 
             $users = $this->findUsers($comment->body);
 

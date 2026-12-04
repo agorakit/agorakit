@@ -389,10 +389,10 @@ class Group extends Model
         if ($this->location->name) {
             $arr[$this->location->name] = $this->location;
         }
-        foreach ($this->calendarevents()->get() as $event) {
-            if ($event->location->name) {
-                $key = $event->location->name . $event->location->city;
-                $arr[$key] = $event->location;
+        foreach ($this->calendarevents()->get() as $calendarevent) {
+            if ($calendarevent->location->name) {
+                $key = $calendarevent->location->name . $calendarevent->location->city;
+                $arr[$key] = $calendarevent->location;
             }
         }
         ksort($arr);

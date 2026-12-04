@@ -70,7 +70,7 @@ class TagController extends Controller
             })
             ->get();
 
-        $events = CalendarEvent::whereHas('group', function ($q) use ($groups) {
+        $calendarevents = CalendarEvent::whereHas('group', function ($q) use ($groups) {
             $q->whereIn('group_id', $groups);
         })
             ->whereHas('tags', function ($q) use ($tag) {
@@ -96,7 +96,7 @@ class TagController extends Controller
             ->with('discussions', $discussions)
             ->with('files', $files)
             ->with('users', $users)
-            ->with('events', $events)
+            ->with('calendarevents', $calendarevents)
             ->with('groups', $groups)
             ->with('tag', $tag)
             ->with('title', $tag->name);

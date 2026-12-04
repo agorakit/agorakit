@@ -17,7 +17,7 @@ class Notification extends Mailable
     public $discussions;
     public $files;
     public $users;
-    public $events;
+    public $calendarevents;
     public $last_notification;
 
     /**

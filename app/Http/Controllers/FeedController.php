@@ -59,21 +59,21 @@ class FeedController extends Controller
             ->ttl(60)
             ->appendTo($feed);
 
-        $events = CalendarEvent::with('group')
+        $calendarevents = CalendarEvent::with('group')
             ->with('user')
             ->whereIn('group_id', Group::public()->pluck('id'))
             ->orderBy('start', 'desc')->take(50)->get();
 
-        foreach ($events as $event) {
+        foreach ($calendarevents as $calendarevent) {
             $item = new \Suin\RSSWriter\Item();
             $item
-                ->title($event->name)
-                ->description($event->body)
-                ->contentEncoded($event->body)
-                ->url(route('groups.calendarevents.show', [$event->group, $event]))
-                ->author($event->user->name)
-                ->pubDate($event->start->timestamp)
-                ->guid(route('groups.calendarevents.show', [$event->group, $event]), true)
+                ->title($calendarevent->name)
+                ->description($calendarevent->body)
+                ->contentEncoded($calendarevent->body)
+                ->url(route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]))
+                ->author($calendarevent->user->name)
+                ->pubDate($calendarevent->start->timestamp)
+                ->guid(route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]), true)
                 ->preferCdata(true) // By this, title and description become CDATA wrapped HTML.
                 ->appendTo($channel);
         }

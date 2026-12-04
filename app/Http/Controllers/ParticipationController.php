@@ -14,47 +14,47 @@ use URL;
  */
 class ParticipationController extends Controller
 {
-    public function edit(Request $request, Group $group, CalendarEvent $event)
+    public function edit(Request $request, Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('participate', $event);
+        $this->authorize('participate', $calendarevent);
 
         session()->put('url.intended', URL::previous());
 
-        $participation = Participation::firstOrNew(['user_id' => $request->user()->id, 'calendar_event_id' => $event->id]);
+        $participation = Participation::firstOrNew(['user_id' => $request->user()->id, 'calendar_event_id' => $calendarevent->id]);
 
         return view('participation.edit')
             ->with('participation', $participation);
     }
 
-    public function update(Request $request, Group $group, CalendarEvent $event)
+    public function update(Request $request, Group $group, CalendarEvent $calendarevent)
     {
-        $this->authorize('participate', $event);
+        $this->authorize('participate', $calendarevent);
 
-        if ($event->isRegistrationClosed(Carbon::now())) {
+        if ($calendarevent->isRegistrationClosed(Carbon::now())) {
             abort(404, trans('Registration closed'));
         }
 
-        $rsvp = Participation::firstOrNew(['user_id' => $request->user()->id, 'calendar_event_id' => $event->id]);
+        $rsvp = Participation::firstOrNew(['user_id' => $request->user()->id, 'calendar_event_id' => $calendarevent->id]);
         $rsvp->notification = $request->input('notification');
         $rsvp->status = $request->input('participation');
         $rsvp->save();
         flash(trans('Resource updated successfully'));
 
-        return redirect()->intended(route('groups.calendarevents.show', [$group, $event]));
+        return redirect()->intended(route('groups.calendarevents.show', [$group, $calendarevent]));
     }
 
     /**
      * This one is called as get to quickly change partipation status
      */
-    public function set(Request $request, Group $group, CalendarEvent $event, $status)
+    public function set(Request $request, Group $group, CalendarEvent $calendarevent, $status)
     {
-        $this->authorize('participate', $event);
+        $this->authorize('participate', $calendarevent);
 
-        if ($event->isRegistrationClosed(Carbon::now())) {
+        if ($calendarevent->isRegistrationClosed(Carbon::now())) {
             abort(400, trans('Registration closed'));
         }
 
-        $rsvp = Participation::firstOrNew(['user_id' => $request->user()->id, 'calendar_event_id' => $event->id]);
+        $rsvp = Participation::firstOrNew(['user_id' => $request->user()->id, 'calendar_event_id' => $calendarevent->id]);
         //$rsvp->notification = $request->input('notification');
 
         if ($status == 'yes') {

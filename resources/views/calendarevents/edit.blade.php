@@ -1,9 +1,12 @@
 @extends('app')
 
 @section('content')
-    <h1>{{ trans('Modify') }} <strong>"{{ $event->name }}"</strong></h1>
+    <h1>{{ trans('Modify') }} <strong>"{{ $calendarevent->name }}"</strong></h1>
 
-    {!! Form::model($event, ['action' => ['GroupCalendarEventController@update', $event->group, $event], 'files' => true]) !!}
+    {!! Form::model($calendarevent, [
+        'action' => ['GroupCalendarEventController@update', $calendarevent->group, $calendarevent],
+        'files' => true,
+    ]) !!}
 
     @include('calendarevents.form')
 

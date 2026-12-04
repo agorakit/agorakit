@@ -9,9 +9,7 @@ use Spatie\IcalendarGenerator\Components\Event;
 
 class GroupIcalController extends Controller
 {
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     /**
      * Renders an ical file for a specific group.
@@ -27,20 +25,20 @@ class GroupIcalController extends Controller
 
 
         // returns the 500 most recent events
-        $events = $group->calendarevents()->orderBy('start', 'desc')->take(500)->get();
+        $calendarevents = $group->calendarevents()->orderBy('start', 'desc')->take(500)->get();
 
-        foreach ($events as $event) {
+        foreach ($calendarevents as $calendarevent) {
             // Create an event
-            $event = Event::create()
-                ->name($event->name)
-                ->description(summary($event->body), 1000)
-                ->uniqueIdentifier($group->name . '-' . $event->id)
-                ->createdAt($event->created_at)
-                ->startsAt($event->start)
-                ->endsAt($event->stop)
-                ->address($event->locationDisplay());
+            $calendarevent = Event::create()
+                ->name($calendarevent->name)
+                ->description(summary($calendarevent->body), 1000)
+                ->uniqueIdentifier($group->name . '-' . $calendarevent->id)
+                ->createdAt($calendarevent->created_at)
+                ->startsAt($calendarevent->start)
+                ->endsAt($calendarevent->stop)
+                ->address($calendarevent->locationDisplay());
 
-            $calendar->event($event);
+            $calendar->event($calendarevent);
         }
 
         return response($calendar->get())
