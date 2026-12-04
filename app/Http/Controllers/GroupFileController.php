@@ -32,10 +32,10 @@ class GroupFileController extends Controller
 
             if ($file->isFolder()) {
                 // first case, we have a file and it's a folder : 
-                return $this->showFolder($request, $file);
+                return $this->showFolder($request, $group, $file);
             } else {
                 // second case, we have a file and it's... a file : 
-                return $this->showFile($request, $file);
+                return $this->showFile($request, $group, $file);
             }
         } else {
             // third case, we have no file, show root of group : 
@@ -43,7 +43,7 @@ class GroupFileController extends Controller
         }
     }
 
-    private function showFile(Request $request, File $file)
+    private function showFile(Request $request, Group $group, File $file)
     {
         if ($file->parents()) {
             // load the current parent and it's parents in a single "parents" collection
@@ -63,7 +63,7 @@ class GroupFileController extends Controller
             ->with('tab', 'files');
     }
 
-    private function showFolder(Request $request, File $file)
+    private function showFolder(Request $request, Group $group, File $file)
     {
         // Validate query string, I feel it's better for sql injection prevention  :-)
         if (!in_array($request->input('dir'), ['asc', 'desc', null])) {
@@ -242,7 +242,7 @@ class GroupFileController extends Controller
 
         return view('files.createfolder')
             ->with('group', $group)
-            ->with('parent_id', $parent)
+            ->with('parent_id', $parent->id)
             ->with('tab', 'files');
     }
 
