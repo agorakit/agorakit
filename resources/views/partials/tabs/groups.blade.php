@@ -36,7 +36,7 @@
         @if ($group->getSetting('module_file', true) == true)
             @can('viewFiles', $group)
                 <li class="nav-item">
-                    <a class="nav-link @if (isset($tab) && $tab == 'files') active @endif" href="{{ route('groups.files.index', $group) }}">
+                    <a class="nav-link @if (isset($tab) && $tab == 'files') active @endif" href="{{ route('groups.files.show', $group) }}">
                         <i class="fa fa-files-o  me-2"></i>
                         <span class="d-none d-sm-inline">{{ trans('Files') }}</span>
                     </a>

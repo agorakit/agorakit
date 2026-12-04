@@ -13,7 +13,7 @@
     </h2>
 
     <p>
-        <a class="btn btn-primary btn-xs" href="{{ route('groups.files.index', $group) }}">
+        <a class="btn btn-primary btn-xs" href="{{ route('groups.files.show', $group) }}">
             <i class="fa fa-list "></i>
             {{ trans('Show file list') }}</a>
     </p>

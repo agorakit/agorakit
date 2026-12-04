@@ -45,12 +45,12 @@
 
         <div class="files">
 
-            <a href="{{ route('groups.files.index', $group) }}" up-target=".files" up-history=true>
+            <a href="{{ route('groups.files.show', $group) }}" up-target=".files" up-history=true>
                 <i class="fa fa-folder-open-o"></i>
                 <span class="">{{ trans('Root') }}</span>
             </a>
 
-                <a href="{{ route('groups.files.index', $group) }}" up-history=true up-target=".files">
+                <a href="{{ route('groups.files.show', $group) }}" up-history=true up-target=".files">
                     <i class="fa fa-folder-open-o"></i>
                     <span class="">{{ trans('messages.root') }}</span>
                 </a>
@@ -59,7 +59,7 @@
                     @foreach ($breadcrumb as $my_parent)
                         <i class="fa fa-angle-right fill-current text-secondary"></i>
                         <a class=""
-                            href="{{ route('groups.files.index', ['group' => $group, 'parent_id' => $my_parent->id]) }}"
+                            href="{{ route('groups.files.show', ['group' => $group, 'parent_id' => $my_parent->id]) }}"
                             up-history=true up-target=".files">
                             {{ $my_parent->name }}
                         </a>
