@@ -7,7 +7,7 @@
 
             <h3>
                 <i class="fa fa-folder-open-o"></i>
-                <a up-target=".files" href="{{ route('groups.files.index', $group) }}">
+                <a up-target=".files" href="{{ route('groups.files.show', $group) }}">
                     <span class="">{{ trans('Root') }}</span>
                 </a>
 
@@ -15,7 +15,7 @@
                     @foreach ($breadcrumb as $my_parent)
                         <i class="fa fa-angle-right"></i>
                         <a up-target=".files" class=""
-                            href="{{ route('groups.files.index', ['group' => $group, 'parent_id' => $my_parent->id]) }}">
+                            href="{{ route('groups.files.show', ['group' => $group, 'parent_id' => $my_parent->id]) }}">
                             {{ $my_parent->name }}
                         </a>
                     @endforeach

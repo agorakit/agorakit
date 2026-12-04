@@ -6,7 +6,7 @@
                 <img alt="{{ $file->name }}" class="avatar" src="{{ route('groups.files.thumbnail', [$file->group, $file]) }}" />
             </a>
         @elseif ($file->isFolder())
-            <a class="" href="{{ route('groups.files.index', ['group' => $file->group, 'parent_id' => $file]) }}"
+            <a class="" href="{{ route('groups.files.show', ['group' => $file->group, 'parent_id' => $file]) }}"
                 up-target=".files" up-history=true>
                 <img alt="{{ $file->name }}" class="avatar" src="{{ route('groups.files.thumbnail', [$file->group, $file]) }}" />
             </a>
@@ -25,7 +25,7 @@
                     {{ $file->name }}
                 </a>
             @elseif ($file->isFolder())
-                <a href="{{ route('groups.files.index', ['group' => $file->group, 'parent_id' => $file]) }}">
+                <a href="{{ route('groups.files.show', ['group' => $file->group, 'parent_id' => $file]) }}">
                     {{ $file->name }}
                 </a>
             @else

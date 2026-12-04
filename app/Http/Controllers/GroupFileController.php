@@ -18,15 +18,53 @@ class GroupFileController extends Controller
         $this->middleware('cache', ['only' => ['download', 'thumbnail', 'preview']]);
     }
 
-    /**
-     * Display a listing of the resource.
+/**
+     * Display a single file or the content of a folder or the root folder. 
      *
      * @return Response
      */
-    public function index(Request $request, Group $group)
+    public function show(Request $request, Group $group, ?File $file = null)
     {
         $this->authorize('view-files', $group);
 
+        if ($file) {
+            $this->authorize('view', $file);
+
+            if ($file->isFolder()) {
+                // first case, we have a file and it's a folder : 
+                return $this->showFolder($request, $file);
+            } else {
+                // second case, we have a file and it's... a file : 
+                return $this->showFile($request, $file);
+            }
+        } else {
+            // third case, we have no file, show root of group : 
+            return $this->showRootFolder($request, $group);
+        }
+    }
+
+    private function showFile(Request $request, File $file)
+    {
+        if ($file->parents()) {
+            // load the current parent and it's parents in a single "parents" collection
+            $parents = $file->parents();
+            $breadcrumb = $parents->reverse();
+        } else {
+            $parents = false;
+            $breadcrumb = false;
+        }
+
+
+        return view('files.show')
+            ->with('title', $group->name . ' - ' . $file->name)
+            ->with('file', $file)
+            ->with('breadcrumb', $breadcrumb)
+            ->with('group', $group)
+            ->with('tab', 'files');
+    }
+
+    private function showFolder(Request $request, File $file)
+    {
         // Validate query string, I feel it's better for sql injection prevention  :-)
         if (!in_array($request->input('dir'), ['asc', 'desc', null])) {
             abort(404, 'invalid sort order');
@@ -37,30 +75,15 @@ class GroupFileController extends Controller
         }
 
 
-        $file = new File();
-        $file->group()->associate($group);
-
-
         // for the tag filter frop down
         $tags = $file->getTagsInUse();
         $tag = $request->input('tag');
 
-        $parent_id = $request->input('parent_id');
-
-
-
-        if ($parent_id) {
-            // load the current parent and it's parents in a single "parents" collection
-            $parent = $group->files->findOrFail($parent_id);
-            $parents = $file->parents(true);
-            $breadcrumb = $parents->reverse();
-            $parent_id = $parent->id;
-        } else {
-            $parent = false;
-            $parents = false;
-            $breadcrumb = false;
-            $parent_id = false;
-        }
+        // load the current parent and it's parents in a single "parents" collection
+        $parent = $file;
+        $parents = $file->parents(true);
+        $breadcrumb = $parents->reverse();
+        $parent_id = $parent->id;
 
 
         $folders = $group->files()
@@ -106,38 +129,74 @@ class GroupFileController extends Controller
             ->with('tab', 'files');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param int $id
-     *
-     * @return Response
-     */
-    public function show(Group $group, File $file)
+    private function showRootFolder(Request $request, Group $group)
     {
-        $this->authorize('view', $file);
-
-        if ($file->isFolder()) {
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $file]);
+        // Validate query string, I feel it's better for sql injection prevention  :-)
+        if (!in_array($request->input('dir'), ['asc', 'desc', null])) {
+            abort(404, 'invalid sort order');
         }
 
-        if ($file->parents()) {
-            // load the current parent and it's parents in a single "parents" collection
-            $parents = $file->parents();
-            $breadcrumb = $parents->reverse();
-        } else {
-            $parents = false;
-            $breadcrumb = false;
+        if (!in_array($request->input('sort'), ['created_at', 'name', 'filesize', null])) {
+            abort(404, 'invalid sort type');
         }
 
+        $file = new File();
+        $file->group()->associate($group);
 
-        return view('files.show')
-            ->with('title', $group->name . ' - ' . $file->name)
-            ->with('file', $file)
+        // for the tag filter frop down
+        $tags = $file->getTagsInUse();
+        $tag = $request->input('tag');
+
+
+        $parent = false;
+        $parents = false;
+        $breadcrumb = false;
+        $parent_id = false;
+
+        $folders = $group->files()
+            ->with('user', 'group', 'tags')
+            ->where('item_type', File::FOLDER)
+            ->orderBy('status', 'desc')
+            ->orderBy('name', 'asc')
+            ->when($parent, function ($query) use ($parent) {
+                return $query->where('parent_id', $parent->id);
+            })
+            ->when(!$parent, function ($query) {
+                return $query->whereNull('parent_id');
+            })
+            ->get();
+
+        $files = $group->files()
+            ->with('user', 'group', 'tags')
+            ->where('item_type', '<>', File::FOLDER)
+            ->orderBy('status', 'desc')
+            ->orderBy($request->input('sort', 'created_at'), $request->input('dir', 'desc'))
+            ->when($tag, function ($query) use ($tag) {
+                return $query->withAnyTags($tag);
+            })
+            ->when($parent, function ($query) use ($parent) {
+                return $query->where('parent_id', $parent->id);
+            })
+            ->when(!$parent, function ($query) {
+                return $query->whereNull('parent_id');
+            })
+            ->paginate(20);
+
+
+        return view('files.index')
+            ->with('title', $group->name . ' - ' . trans('Files'))
+            ->with('folders', $folders)
+            ->with('files', $files)
+            ->with('parent_id', $parent_id)
+            ->with('parent', $parent)
+            ->with('parents', $parents)
             ->with('breadcrumb', $breadcrumb)
             ->with('group', $group)
+            ->with('tags', $tags)
             ->with('tab', 'files');
     }
+
+
 
     /**
      * Show the form for creating a new resource.
@@ -254,7 +313,7 @@ class GroupFileController extends Controller
 
 
 
-                return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
+                return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
             } else {
                 abort(400, trans('No file selected'));
             }
@@ -316,7 +375,7 @@ class GroupFileController extends Controller
             \Auth::user()->touch();
 
             flash(trans('Resource created successfully'));
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
+            return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
         } else {
             flash(trans('Resource Not Created Successfully'));
 
@@ -364,7 +423,7 @@ class GroupFileController extends Controller
             $group->touch();
             \Auth::user()->touch();
             flash(trans('Resource created successfully'));
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
+            return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
         } else {
             flash(trans('Resource Not Created Successfully'));
 
@@ -433,7 +492,7 @@ class GroupFileController extends Controller
         if ($file->save()) {
             flash(trans('Resource updated successfully'));
 
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
+            return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
         } else {
             flash(trans('Resource Not Updated Successfully'));
 
@@ -465,7 +524,7 @@ class GroupFileController extends Controller
         $file->delete();
         flash(trans('Resource deleted successfully'));
 
-        return redirect()->route('groups.files.index', [$group]);
+        return redirect()->route('groups.files.show', [$group]);
     }
 
 

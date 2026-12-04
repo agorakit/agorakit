@@ -276,7 +276,8 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('calendarevents/{calendarevent}/participation', 'ParticipationController@update')->name('calendarevents.participation.update');
 
         // Files
-        Route::get('files', 'GroupFileController@index')->name('files.index');
+        Route::get('files/{file?}', 'GroupFileController@show')->name('files.show');
+        //Route::get('files', 'GroupFileController@index')->name('files.index');
         Route::get('files/{file?}/create', 'GroupFileController@create')->name('files.create');
         Route::post('files/{file?}/create', 'GroupFileController@store')->name('files.store');
         Route::get('files/{file?}/createlink', 'GroupFileController@createLink')->name('files.createlink');
