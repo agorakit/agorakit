@@ -57,7 +57,7 @@
 
             @if ($calendarevent->hasRegistrationClosesAt())
                 <div class="fw-bold">
-                    {{ trans('Registration closes at :date')]) }}
+                    {{ trans('Registration closes at :date')}}
                 </div>
             @endif
 
