@@ -5,7 +5,7 @@
 
     <p>{{ trans('Enter the name of the folder') }}</p>
 
-    {!! Form::open(['url' => route('groups.files.createfolder', ['group' => $group, 'parent' => $parent])]) !!}
+    {!! Form::open(['url' => route('groups.files.createfolder', ['group' => $group, 'file' => $parent_id])]) !!}
 
     <div class="form-group">
         <label for="name">{{ trans('Name') }}</label>

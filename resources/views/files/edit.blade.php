@@ -18,7 +18,7 @@
 
     @if ($folders->count() > 0)
         <div class="form-group">
-            {!! Form::label('parent', trans('Folder')) !!}
+            {!! Form::label('parent_id', trans('Folder')) !!}
             <select class="form-control" name="parent">
                 <option value="root" @if ($file->parent_id == null) selected="selected" @endif>{{ trans('Root') }}</option>
                 @foreach ($folders as $folder)

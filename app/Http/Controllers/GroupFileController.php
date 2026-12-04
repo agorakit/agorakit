@@ -45,7 +45,7 @@ class GroupFileController extends Controller
         $tags = $file->getTagsInUse();
         $tag = $request->input('tag');
 
-        $parent_id = $request->input('parent');
+        $parent_id = $request->input('parent_id');
 
 
 
@@ -98,6 +98,7 @@ class GroupFileController extends Controller
             ->with('folders', $folders)
             ->with('files', $files)
             ->with('parent_id', $parent_id)
+            ->with('parent', $parent)
             ->with('parents', $parents)
             ->with('breadcrumb', $breadcrumb)
             ->with('group', $group)
@@ -117,7 +118,7 @@ class GroupFileController extends Controller
         $this->authorize('view', $file);
 
         if ($file->isFolder()) {
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent' => $file]);
+            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $file]);
         }
 
         if ($file->parents()) {
@@ -156,7 +157,7 @@ class GroupFileController extends Controller
             ->with('allowedTags', $file->getTagsInUse())
             ->with('newTagsAllowed', $file->areNewTagsAllowed())
             ->with('group', $group)
-            ->with('parent', $parent)
+            ->with('parent_id', $parent)
             ->with('tab', 'files');
     }
 
@@ -172,7 +173,7 @@ class GroupFileController extends Controller
             ->with('allowedTags', $file->getTagsInUse())
             ->with('newTagsAllowed', $file->areNewTagsAllowed())
             ->with('group', $group)
-            ->with('parent', $parent)
+            ->with('parent_id', $parent)
             ->with('tab', 'files');
     }
 
@@ -182,7 +183,7 @@ class GroupFileController extends Controller
 
         return view('files.createfolder')
             ->with('group', $group)
-            ->with('parent', $parent)
+            ->with('parent_id', $parent)
             ->with('tab', 'files');
     }
 
@@ -253,7 +254,7 @@ class GroupFileController extends Controller
 
 
 
-                return redirect()->route('groups.files.index', ['group' => $group, 'parent' => $parent]);
+                return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
             } else {
                 abort(400, trans('No file selected'));
             }
@@ -315,7 +316,7 @@ class GroupFileController extends Controller
             \Auth::user()->touch();
 
             flash(trans('Resource created successfully'));
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent' => $parent]);
+            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
         } else {
             flash(trans('Resource Not Created Successfully'));
 
@@ -363,7 +364,7 @@ class GroupFileController extends Controller
             $group->touch();
             \Auth::user()->touch();
             flash(trans('Resource created successfully'));
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent' => $parent]);
+            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
         } else {
             flash(trans('Resource Not Created Successfully'));
 
@@ -414,13 +415,13 @@ class GroupFileController extends Controller
             $file->name = $request->input('name');
         }
 
-        if ($request->has('parent')) {
+        if ($request->has('parent_id')) {
             // handle null case (aka root)
-            if ($request->input('parent') == 'root') {
+            if ($request->input('parent_id') == 'root') {
                 $parent = null;
                 $file->setParent(null);
             } else {
-                $parent = File::find($request->input('parent'));
+                $parent = File::find($request->input('parent_id'));
                 $file->setParent($parent);
             }
         }
@@ -432,7 +433,7 @@ class GroupFileController extends Controller
         if ($file->save()) {
             flash(trans('Resource updated successfully'));
 
-            return redirect()->route('groups.files.index', ['group' => $group, 'parent' => $parent]);
+            return redirect()->route('groups.files.index', ['group' => $group, 'parent_id' => $parent]);
         } else {
             flash(trans('Resource Not Updated Successfully'));
 

@@ -9,7 +9,7 @@
                 @include('partials.sort_dropdown')
 
             @can('create-file', $group)
-                <a class="btn btn-primary" href="{{ route('groups.files.create', ['group' => $group, 'parent' => $parent_id]) }}"
+                <a class="btn btn-primary" href="{{ route('groups.files.create', ['group' => $group, 'file' => $parent]) }}"
                     up-layer="new">
                     <i class="fa fa-file me-2"></i>
                     {{ trans('Upload file') }}
@@ -17,7 +17,7 @@
             @endcan
 
             @can('create-file', $group)
-                <a class="btn btn-primary" href="{{ route('groups.files.createlink', ['group' => $group, 'parent' => $parent_id]) }}"
+                <a class="btn btn-primary" href="{{ route('groups.files.createlink', ['group' => $group, 'file' => $parent]) }}"
                     up-layer="new">
                     <i class="fa fa-link me-2"></i>
                     {{ trans('Create Link') }}
@@ -25,7 +25,7 @@
             @endcan
 
             @can('create-folder', $group)
-                <a class="btn btn-primary" href="{{ route('groups.files.createfolder', ['group' => $group, 'parent' => $parent_id]) }}"
+                <a class="btn btn-primary" href="{{ route('groups.files.createfolder', ['group' => $group, 'file' => $parent]) }}"
                     up-layer="new">
                     <i class="fa fa-folder me-2"></i>
                     {{ trans('Create a folder') }}
@@ -34,7 +34,7 @@
 
                 @can('create-folder', $group)
                     <a class="btn btn-primary"
-                        href="{{ route('groups.files.createfolder', ['group' => $group, 'parent' => $parent_id]) }}" up-layer="new">
+                        href="{{ route('groups.files.createfolder', ['group' => $group, 'file' => $parent]) }}" up-layer="new">
                         <i class="fa fa-folder me-2"></i>
                         {{ trans('messages.create_folder_button') }}
                     </a>
@@ -59,7 +59,7 @@
                     @foreach ($breadcrumb as $my_parent)
                         <i class="fa fa-angle-right fill-current text-secondary"></i>
                         <a class=""
-                            href="{{ route('groups.files.index', ['group' => $group, 'parent' => $my_parent->id]) }}"
+                            href="{{ route('groups.files.index', ['group' => $group, 'parent_id' => $my_parent->id]) }}"
                             up-history=true up-target=".files">
                             {{ $my_parent->name }}
                         </a>
