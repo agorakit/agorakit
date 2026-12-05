@@ -157,10 +157,9 @@ class SendNotifications extends Command
                 $notification->group = $group;
                 $notification->membership = $membership;
                 $notification->discussions = $discussions;
-
                 $notification->files = $files;
                 $notification->users = $users;
-                $notification->events = $calendarevents;
+                $notification->calendarevents = $calendarevents;
                 $notification->last_notification = $last_notification;
 
                 Mail::to($user)->send($notification);
