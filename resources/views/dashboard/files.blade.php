@@ -1,6 +1,11 @@
 @extends('app')
 
 @section('content')
+
+    @if (Context::isOverview())
+        @include('partials.navigation.visibility')
+    @endif
+
     <div class="d-flex flex-wrap gap-2">
         @include('partials.tags_filter')
     </div>
