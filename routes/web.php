@@ -276,19 +276,19 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('calendarevents/{calendarevent}/participation', 'ParticipationController@update')->name('calendarevents.participation.update');
 
         // Files
-        
-        //Route::get('files', 'GroupFileController@index')->name('files.index');
-        //
-        Route::get('files/create/{file?}', 'GroupFileController@create')->name('files.create');
-        Route::post('files/create/{file?}', 'GroupFileController@store')->name('files.store');
-        Route::get('files/createlink/{file?}', 'GroupFileController@createLink')->name('files.createlink');
-        Route::post('files/createlink/{file?}', 'GroupFileController@storeLink')->name('files.storelink');
-        Route::get('files/createfolder/{file?}', 'GroupFileController@createFolder')->name('files.createfolder');
-        Route::post('files/createfolder/{file?}', 'GroupFileController@storeFolder')->name('files.storefolder');
-        Route::get('files/{file?}', 'GroupFileController@show')->name('files.show');
+        Route::get('files/create', 'GroupFileController@create')->name('files.create');
+        Route::post('files/create', 'GroupFileController@store')->name('files.store');
+        Route::get('files/createlink', 'GroupFileController@createLink')->name('files.createlink');
+        Route::post('files/createlink', 'GroupFileController@storeLink')->name('files.storelink');
+        Route::get('files/createfolder', 'GroupFileController@createFolder')->name('files.createfolder');
+        Route::post('files/createfolder', 'GroupFileController@storeFolder')->name('files.storefolder');
 
         
-        //Route::get('files/{file}', 'GroupFileController@show')->name('files.show');
+        
+        Route::get('files/{file?}', 'GroupFileController@show')->name('files.show');
+        
+        
+
         Route::get('files/{file}/edit', 'GroupFileController@edit')->name('files.edit');
         Route::post('files/{file}', 'GroupFileController@update')->name('files.update');
         Route::get('files/{file}/delete', 'GroupFileController@destroyConfirm')->name('files.deleteconfirm');

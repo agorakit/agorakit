@@ -6,7 +6,7 @@
     <p>{{ trans('Here you can add a link (URL). For example link to videos, shared documents, etc...
   Enter a correct URL starting with http:// and set a title for this link. You can also add tags.') }}</p>
 
-    {!! Form::open(['url' => route('groups.files.createlink', ['group' => $group, 'parent_id' => $parent_id])]) !!}
+    {!! Form::open(['url' => route('groups.files.createlink', [$group, 'parent_id' => $parent])]) !!}
 
     <div class="form-group">
 

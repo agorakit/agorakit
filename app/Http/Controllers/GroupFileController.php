@@ -18,7 +18,7 @@ class GroupFileController extends Controller
         $this->middleware('cache', ['only' => ['download', 'thumbnail', 'preview']]);
     }
 
-/**
+    /**
      * Display a single file or the content of a folder or the root folder. 
      *
      * @return Response
@@ -120,6 +120,7 @@ class GroupFileController extends Controller
             ->with('title', $group->name . ' - ' . trans('Files'))
             ->with('folders', $folders)
             ->with('files', $files)
+            ->with('file', $file)
             ->with('parent_id', $parent_id)
             ->with('parent', $parent)
             ->with('parents', $parents)
@@ -188,6 +189,7 @@ class GroupFileController extends Controller
             ->with('folders', $folders)
             ->with('files', $files)
             ->with('parent_id', $parent_id)
+            ->with('file', false)
             ->with('parent', $parent)
             ->with('parents', $parents)
             ->with('breadcrumb', $breadcrumb)
@@ -197,52 +199,74 @@ class GroupFileController extends Controller
     }
 
 
+    /**
+     * Get the parent file specified in the request, if present.
+     *
+     * @param Request $request
+     * @return File|null
+     */
+    private function getParent(Request $request)
+    {
+        $parent_id = $request->input('parent_id');
+        if ($parent_id) {
+            $parent = File::find($request->input('parent_id'));
+            $this->authorize('view', $parent);
+        } else {
+            $parent = null;
+        }
+
+        return $parent;
+    }
+
 
     /**
      * Show the form for creating a new resource.
      *
      * @return Response
      */
-    public function create(Request $request, Group $group, ?File $parent = null)
+    public function create(Request $request, Group $group)
     {
         $this->authorize('create-file', $group);
 
+        $parent = $this->getParent($request);
+
         $file = new File();
         $file->group()->associate($group);
-
-
 
         return view('files.create')
             ->with('allowedTags', $file->getTagsInUse())
             ->with('newTagsAllowed', $file->areNewTagsAllowed())
             ->with('group', $group)
-            ->with('parent_id', $parent)
+            ->with('parent', $parent)
             ->with('tab', 'files');
     }
 
-    public function createLink(Request $request, Group $group, ?File $parent = null)
+    public function createLink(Request $request, Group $group)
     {
         $this->authorize('create-link', $group);
 
-        $file = new File();
-        $file->group()->associate($group);
+        $tmp_file = new File();
+        $tmp_file->group()->associate($group);
 
+        $parent = $this->getParent($request);
 
         return view('files.createlink')
-            ->with('allowedTags', $file->getTagsInUse())
-            ->with('newTagsAllowed', $file->areNewTagsAllowed())
+            ->with('allowedTags', $tmp_file->getTagsInUse())
+            ->with('newTagsAllowed', $tmp_file->areNewTagsAllowed())
             ->with('group', $group)
-            ->with('parent_id', $parent)
+            ->with('parent', $parent)
             ->with('tab', 'files');
     }
 
-    public function createFolder(Request $request, Group $group, ?File $parent = null)
+    public function createFolder(Request $request, Group $group)
     {
         $this->authorize('create-folder', $group);
 
+        $parent = $this->getParent($request);
+
         return view('files.createfolder')
             ->with('group', $group)
-            ->with('parent_id', $parent->id)
+            ->with('parent', $parent)
             ->with('tab', 'files');
     }
 
@@ -251,9 +275,10 @@ class GroupFileController extends Controller
      *
      * @return Response
      */
-    public function store(Request $request, Group $group, ?File $parent = null)
+    public function store(Request $request, Group $group)
     {
         $this->authorize('create-file', $group);
+
 
         // handle the case of a summernote upaload (via ajax)
         if ($request->ajax()) {
@@ -267,6 +292,10 @@ class GroupFileController extends Controller
                 $file->forceSave();
                 $file->group()->associate($group);
                 $file->user()->associate(Auth::user());
+                $parent = $this->getParent($request);
+                if ($parent) {
+                    $file->setParent($parent);
+                }
                 $file->addToStorage($request->file('file'));
                 $group->touch();
                 \Auth::user()->touch();
@@ -297,7 +326,7 @@ class GroupFileController extends Controller
                     $file->tag($request->input('tags'));
                 }
 
-
+                $parent = $this->getParent($request);
                 if ($parent) {
                     $file->setParent($parent);
                 }
@@ -311,9 +340,7 @@ class GroupFileController extends Controller
 
                 flash(trans('Resource created successfully'));
 
-
-
-                return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
+                return redirect()->route('groups.files.show', ['group' => $group, 'file' => $parent]);
             } else {
                 abort(400, trans('No file selected'));
             }
@@ -333,9 +360,11 @@ class GroupFileController extends Controller
      *
      * @return Response
      */
-    public function storeLink(Request $request, Group $group, ?File $parent = null)
+    public function storeLink(Request $request, Group $group)
     {
         $this->authorize('create-file', $group);
+
+
 
         $validator = Validator::make($request->all(), [
             'title' => 'required',
@@ -359,7 +388,9 @@ class GroupFileController extends Controller
         // add user
         $file->user()->associate(Auth::user());
 
+
         // set parent
+        $parent = $this->getParent($request);
         if ($parent) {
             $file->setParent($parent);
         }
@@ -375,7 +406,7 @@ class GroupFileController extends Controller
             \Auth::user()->touch();
 
             flash(trans('Resource created successfully'));
-            return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
+            return redirect()->route('groups.files.show', ['group' => $group, 'file' => $parent]);
         } else {
             flash(trans('Resource Not Created Successfully'));
 
@@ -388,7 +419,7 @@ class GroupFileController extends Controller
      *
      * @return Response
      */
-    public function storeFolder(Request $request, Group $group, ?File $parent = null)
+    public function storeFolder(Request $request, Group $group)
     {
         $this->authorize('create-file', $group);
 
@@ -414,6 +445,7 @@ class GroupFileController extends Controller
         $file->user()->associate(Auth::user());
 
         // set parent
+        $parent = $this->getParent($request);
         if ($parent) {
             $file->setParent($parent);
         }
@@ -423,7 +455,7 @@ class GroupFileController extends Controller
             $group->touch();
             \Auth::user()->touch();
             flash(trans('Resource created successfully'));
-            return redirect()->route('groups.files.show', ['group' => $group, 'parent_id' => $parent]);
+            return redirect()->route('groups.files.show', ['group' => $group, 'file' => $parent]);
         } else {
             flash(trans('Resource Not Created Successfully'));
 
