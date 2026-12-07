@@ -20,7 +20,7 @@ class UpcomingCalendarEvent extends Notification
      */
     public function __construct(CalendarEvent $calendarevent)
     {
-        $this->event = $calendarevent;
+        $this->calendarevent = $calendarevent;
     }
 
     /**
@@ -45,12 +45,12 @@ class UpcomingCalendarEvent extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage())
-            ->subject('[' . $this->event->group->name . '] ' . trans('You have an upcoming event') .  ': ' . $this->event->name)
-            ->line(trans('You have an upcoming event') .  ': ' . $this->event->name)
-            ->line(trans('Starts on : ') . $this->event->start->format('d/m/Y H:i'))
-            ->line(trans('Ends on : ') . $this->event->stop->format('d/m/Y H:i'))
-            ->line(trans('Description : ') . strip_tags($this->event->body))
-            ->action(trans('Show'), route('groups.calendarevents.show', [$this->event->group, $this->event]))
+            ->subject('[' . $this->calendarevent->group->name . '] ' . trans('You have an upcoming event') .  ': ' . $this->calendarevent->name)
+            ->line(trans('You have an upcoming event') .  ': ' . $this->calendarevent->name)
+            ->line(trans('Starts on : ') . $this->calendarevent->start->format('d/m/Y H:i'))
+            ->line(trans('Ends on : ') . $this->calendarevent->stop->format('d/m/Y H:i'))
+            ->line(trans('Description : ') . strip_tags($this->calendarevent->body))
+            ->action(trans('Show'), route('groups.calendarevents.show', [$this->calendarevent->group, $this->calendarevent]))
             ->line(trans('Thank you for using this application'));
     }
 
@@ -64,7 +64,7 @@ class UpcomingCalendarEvent extends Notification
     public function toArray($notifiable)
     {
         return [
-            'calendarevent' => $this->event->toArray(),
+            'calendarevent' => $this->calendarevent->toArray(),
         ];
     }
 }
