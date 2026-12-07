@@ -1,12 +1,16 @@
 @extends('app')
 
 @section('content')
+    @if (Context::isOverview())
+        @include('partials.navigation.visibility')
+    @endif
+
     <div class="d-flex justify-content-between mb-4 gap-2 flex-wrap">
-        <form action="{{ route('groups.index') }}" class="form-inline" method="GET" role="search" up-autosubmit
-            up-scroll="false" up-target=".groups" up-watch-delay="500">
+        <form action="{{ route('groups.index') }}" class="form-inline" method="GET" role="search" up-autosubmit up-scroll="false"
+            up-target=".groups" up-watch-delay="500">
             <div class="input-group">
-                <input aria-label="Search" class="form-control" name="search" placeholder="{{ trans('Filter') }}..."
-                    type="text" value="{{ Request::get('search') }}">
+                <input aria-label="Search" class="form-control" name="search" placeholder="{{ trans('Filter') }}..." type="text"
+                    value="{{ Request::get('search') }}">
 
                 <button class="btn btn-secondary" type="submit"><span class="fa fa-search"></span></button>
 

@@ -13,16 +13,8 @@
             </small>
         @endif
 
-        @if (Context::is('joined'))
-            {{ trans('My groups') }}
-        @endif
-
-        @if (Context::is('public'))
-            {{ trans('Public groups') }}
-        @endif
-
-        @if (Context::is('all'))
-            {{ trans('All groups (admin)') }}
+        @if (Context::isOverview())
+            {{ trans('Overview') }}
         @endif
 
     </div>
@@ -45,27 +37,10 @@
                 </li>
             @endif
 
-            <li>
-                <h6 class="dropdown-header">{{trans('Overview')}}</h6>
-            </li>
-
-            <a class="dropdown-item @if (Context::is('joined')) active @endif"
-                href="{{ url()->query(url()->current(), ['set_preference' => 'show', 'value' => 'joined']) }}">
-                {{ trans('My groups') }}
+            <a class="dropdown-item @if (Context::isOverview()) active @endif" href="{{ route('index') }}">
+                {{ trans('Overview') }}
             </a>
 
-            <a class="dropdown-item
-            @if (Context::is('public')) active @endif"
-                href="{{ url()->query(url()->current(), ['set_preference' => 'show', 'value' => 'public']) }}">
-                {{ trans('Public groups') }}
-            </a>
-
-            @if (Auth::check() && Auth::user()->isAdmin())
-                <a class="dropdown-item @if (Context::is('all')) active @endif"
-                    href="{{ url()->query(url()->current(), ['set_preference' => 'show', 'value' => 'all']) }}">
-                    {{ trans('All groups (admin)') }}
-                </a>
-            @endif
         </ul>
     @endauth
 </div>
