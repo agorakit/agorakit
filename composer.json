@@ -22,7 +22,9 @@
         "consoletvs/charts": "^6.7",
         "cviebrock/eloquent-sluggable": "^12.0",
         "cviebrock/eloquent-taggable": "^12.0",
+        "ddeboer/imap": "^1.19",
         "doctrine/dbal": "^3.9",
+        "fain182/ext-imap-polyfill": "^0.6.1",
         "geocoder-php/nominatim-provider": "^5.7",
         "guzzlehttp/guzzle": "^7.9",
         "intervention/image": "^3.9",
@@ -50,10 +52,7 @@
         "willdurand/email-reply-parser": "^2.10",
         "zbateson/mail-mime-parser": "^3.0"
     },
-    "suggest": {
-        "ddeboer/imap": "^1.19"
-    },
-    "require-dev": {
+     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.14",
         "fakerphp/faker": "^1.23",
         "larastan/larastan": "^3.2",
