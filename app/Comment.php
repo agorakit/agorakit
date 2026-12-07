@@ -58,7 +58,7 @@ class Comment extends Model
         return $this->belongsTo(\App\User::class)->withTrashed();
     }
 
-    public function reactions()
+    public function reactions() : \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(Reaction::class, 'reactable');
     }

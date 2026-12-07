@@ -13,7 +13,7 @@ class SocialProfile extends Model
     /**
      * The user linked to this social profile.
      */
-    public function user()
+    public function user() : \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\User::class);
     }
