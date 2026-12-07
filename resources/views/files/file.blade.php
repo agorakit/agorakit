@@ -55,7 +55,7 @@
                 @endif
                 {{ $file->group->name }}
             </div>
-f' => $fi
+
             <div class="me-2">
                 <i class="fa fa-user-circle"></i>
                 @if (isset($file->user))
