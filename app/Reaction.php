@@ -55,7 +55,7 @@ class Reaction extends Model
     /**
      * Returns the model this reaction is related to
      */
-    public function reactable()
+    public function reactable(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
         return $this->morphTo()->withTrashed();
     }
@@ -64,7 +64,7 @@ class Reaction extends Model
      * Returns the model this reaction is related to
      * Alias of the reactable() function
      */
-    public function model()
+    public function model(): \Illuminate\Database\Eloquent\Relations\MorphTo
     {
         return $this->morphTo(__FUNCTION__, 'reactable_type', 'reactable_id')->withTrashed();
     }
@@ -73,7 +73,7 @@ class Reaction extends Model
     /**
      * Returns the user who reacted
      */
-    public function user()
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\User::class)->withTrashed();
     }

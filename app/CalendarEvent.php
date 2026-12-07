@@ -12,6 +12,8 @@ use App\Casts\LocationFromJson;
 use App\Casts\PlainText;
 use Cviebrock\EloquentTaggable\Taggable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use \Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Nicolaslopezj\Searchable\SearchableTrait;
 use Venturecraft\Revisionable\RevisionableTrait;
@@ -86,12 +88,12 @@ class CalendarEvent extends Model
         return 'calendarevent';
     }
 
-    public function group(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class)->withTrashed();
     }
 
-    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class)->withTrashed();
     }
@@ -104,7 +106,7 @@ class CalendarEvent extends Model
     /**
      * The users attending (or not) this event.
      */
-    public function participation()
+    public function participation(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->withPivot('status', 'notification');
     }
@@ -113,7 +115,7 @@ class CalendarEvent extends Model
     /**
      * The users attending this event.
      */
-    public function attending()
+    public function attending(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->wherePivot('status', '10');
     }
@@ -121,7 +123,7 @@ class CalendarEvent extends Model
     /**
      * The users NOT attending this event.
      */
-    public function notAttending()
+    public function notAttending(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->wherePivot('status', '-10');
     }
@@ -129,7 +131,7 @@ class CalendarEvent extends Model
     /**
      * The users MAYBE attending this event.
      */
-    public function maybeAttending()
+    public function maybeAttending(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->wherePivot('status', '0');
     }

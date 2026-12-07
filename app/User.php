@@ -130,7 +130,7 @@ class User extends Authenticatable
     }
 
     // Name of user should be set by user, but if we don't have it, we can just extract it from email
-    public function getNameAttribute($value)
+    public function getNameAttribute(string $value)
     {
         if ($value) {
             return strip_tags($value);
@@ -143,7 +143,7 @@ class User extends Authenticatable
     /**
      * Force sluggification of username
      */
-    public function setUsernameAttribute($value)
+    public function setUsernameAttribute(string $value)
     {
         $this->attributes['username'] = Str::slug($value);
     }
@@ -347,7 +347,7 @@ class User extends Authenticatable
     /**
      * Returns all memberships
      */
-    public function memberships()
+    public function memberships(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Membership::class);
     }
@@ -355,14 +355,14 @@ class User extends Authenticatable
     /**
      * Returns only invites membership
      */
-    public function invites()
+    public function invites(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Membership::class)->where('membership.membership', Membership::INVITED);
     }
 
 
 
-    public function discussionsSubscribed()
+    public function discussionsSubscribed(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
     {
         return $this->hasManyThrough(\App\Discussion::class, \App\Group::class);
     }
@@ -370,7 +370,7 @@ class User extends Authenticatable
     /**
      * Discussions by this user.
      */
-    public function discussions()
+    public function discussions(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Discussion::class);
     }
@@ -378,7 +378,7 @@ class User extends Authenticatable
     /**
      * Discussions by this user.
      */
-    public function comments()
+    public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Comment::class);
     }
@@ -386,7 +386,7 @@ class User extends Authenticatable
     /**
      * Discussions by this user.
      */
-    public function files()
+    public function files(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\File::class);
     }
@@ -394,7 +394,7 @@ class User extends Authenticatable
     /**
      * Activities by this user.
      */
-    public function activities()
+    public function activities(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Activity::class)->orderBy('created_at', 'desc');
     }
@@ -424,7 +424,7 @@ class User extends Authenticatable
     /**
      * Returns the current preference $key for the user, $default if not set.
      */
-    public function getPreference($key, $default = false)
+    public function getPreference(string $key, $default = false)
     {
         $preferences = $this->preferences;
         if (isset($preferences[$key])) {
@@ -438,7 +438,7 @@ class User extends Authenticatable
      * Set the preference $key to $value for the user
      * No validation is made on this layer, preferences are stored in the json text field of the DB.
      */
-    public function setPreference($key, $value)
+    public function setPreference(string $key, string $value)
     {
         $preferences = $this->preferences;
         $preferences[$key] = $value;

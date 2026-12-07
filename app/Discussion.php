@@ -36,8 +36,8 @@ class Discussion extends Model
     protected $keepRevisionOf = ['name', 'body', 'status'];
     protected $table = 'discussions';
     public $timestamps = true;
-    public $unreadcounter;
-    public $read_comments;
+    public int $unreadcounter;
+    public int $read_comments;
 
     protected $casts = [
         'user_id' => 'integer',
@@ -109,7 +109,7 @@ class Discussion extends Model
         return $this->belongsTo(\App\User::class)->withTrashed();
     }
 
-    public function comments()
+    public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Comment::class);
     }

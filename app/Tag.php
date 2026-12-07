@@ -16,7 +16,7 @@ class Tag extends \Cviebrock\EloquentTaggable\Models\Tag
     /**
     * Generates a random color if none is set, and saves the tag.
     */
-    public function getColorAttribute($value)
+    public function getColorAttribute(string $value)
     {
         if ($value) {
             return $value;

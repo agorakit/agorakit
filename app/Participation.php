@@ -35,12 +35,12 @@ class Participation extends Model
     protected $table = 'calendar_event_user';
     public $timestamps = true;
 
-    public function calendarevent()
+    public function calendarevent(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\CalendarEvent::class);
     }
 
-    public function user()
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\User::class)->withTrashed();
     }
