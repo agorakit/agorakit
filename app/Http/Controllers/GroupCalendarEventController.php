@@ -174,6 +174,7 @@ class GroupCalendarEventController extends Controller
             ->with('listedLocation', null)
             ->with('listedLocations', $this->getListedLocations($calendarevent->group))
             ->with('tab', 'calendarevent');
+
     }
 
     /**
