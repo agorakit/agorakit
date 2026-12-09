@@ -81,7 +81,6 @@ class GroupController extends Controller
         $discussions = false;
         $calendarevents = false;
         $files = false;
-        $activities = false;
         $group_inbox = false;
 
         // User is logged
