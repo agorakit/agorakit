@@ -130,7 +130,7 @@ class User extends Authenticatable
     }
 
     // Name of user should be set by user, but if we don't have it, we can just extract it from email
-    public function getNameAttribute(string $value)
+    public function getNameAttribute($value)
     {
         if ($value) {
             return strip_tags($value);
@@ -143,7 +143,7 @@ class User extends Authenticatable
     /**
      * Force sluggification of username
      */
-    public function setUsernameAttribute(string $value)
+    public function setUsernameAttribute($value)
     {
         $this->attributes['username'] = Str::slug($value);
     }
@@ -424,7 +424,7 @@ class User extends Authenticatable
     /**
      * Returns the current preference $key for the user, $default if not set.
      */
-    public function getPreference(string $key, $default = false)
+    public function getPreference($key, $default = false)
     {
         $preferences = $this->preferences;
         if (isset($preferences[$key])) {
@@ -438,7 +438,7 @@ class User extends Authenticatable
      * Set the preference $key to $value for the user
      * No validation is made on this layer, preferences are stored in the json text field of the DB.
      */
-    public function setPreference(string $key, string $value)
+    public function setPreference($key, $value)
     {
         $preferences = $this->preferences;
         $preferences[$key] = $value;
