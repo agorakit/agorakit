@@ -391,13 +391,6 @@ class User extends Authenticatable
         return $this->hasMany(\App\File::class);
     }
 
-    /**
-     * Activities by this user.
-     */
-    public function activities(): \Illuminate\Database\Eloquent\Relations\HasMany
-    {
-        return $this->hasMany(\App\Activity::class)->orderBy('created_at', 'desc');
-    }
 
     public function link()
     {

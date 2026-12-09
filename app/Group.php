@@ -19,7 +19,7 @@ use Carbon\Carbon;
 use App\File;
 use App\CalendarEvent;
 use App\Invite;
-use App\Activity;
+
 
 class Group extends Model
 {
@@ -209,11 +209,6 @@ class Group extends Model
     public function invites(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Invite::class);
-    }
-
-    public function activities(): \Illuminate\Database\Eloquent\Relations\HasMany
-    {
-        return $this->hasMany(Activity::class)->orderBy('created_at', 'desc');
     }
 
     /**
