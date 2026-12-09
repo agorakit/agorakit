@@ -38,7 +38,7 @@ class LoginByEmail extends Mailable
             now()->addMinutes(30),
             ['username' => $this->user->username]
         );
-        return $this->markdown('emails.loginbyemail')
+        return $this->view('emails.loginbyemail')
             ->subject('[' . setting('name') . '] ' . trans('Your login link'))
             ->with('login_url', $login_url);
     }
