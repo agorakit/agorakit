@@ -19,10 +19,10 @@ class ContactUser extends Mailable
     public $reveal_email;
 
     /**
-    * Create a new message instance.
-    *
-    * @return void
-    */
+     * Create a new message instance.
+     *
+     * @return void
+     */
     public function __construct(User $from_user, User $to_user, $body, $reveal_email = false)
     {
         $this->body = $body;
@@ -35,13 +35,13 @@ class ContactUser extends Mailable
     }
 
     /**
-    * Build the message.
-    *
-    * @return $this
-    */
+     * Build the message.
+     *
+     * @return $this
+     */
     public function build()
     {
-            return $this->markdown('emails.contact')
+        return $this->view('emails.contact')
             ->from(config('mail.noreply'), config('mail.from.name'))
             ->subject('[' . setting('name') . '] ' . trans('A message for you'));
     }
