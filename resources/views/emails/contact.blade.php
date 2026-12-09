@@ -1,19 +1,23 @@
-@component('mail::message')
+@extends('emails.template')
 
-<strong>{{trans('Hello')}} {{$to_user->name}},</strong>
+@section('content')
+    <strong>{{ trans('Hello') }} {{ $to_user->name }},</strong>
 
-<p>
-<a  href="{{route('users.show', $from_user)}}">{{$from_user->name}}</a> {{trans('sent you a message')}} :
-</p>
+    <p>
+        <a href="{{ route('users.show', $from_user) }}">{{ $from_user->name }}</a> {{ trans('sent you a message') }} :
+    </p>
 
-<p>
-{!! nl2br(e($body)) !!}
-</p>
+    <p>
+        {!! filter(nl2br($body)) !!}
+    </p>
 
-@component('mail::button', ['url' => route('users.contactform', $from_user)])
-{{trans('Reply')}}
-@endcomponent
-<small>{{trans('Don\'t reply to this email, use the reply button(s) instead')}}</small>
+    <p>
+        <a class="button" href="{{ route('users.contactform', $from_user) }}">
+            {{ trans('Reply') }}
+        </a>
+    </p>
 
-
-@endcomponent
+    @unless ($reveal_email)
+        <small>{{ trans('Don\'t reply to this email, use the reply button(s) instead') }}</small>
+    @endunless
+@endsection
