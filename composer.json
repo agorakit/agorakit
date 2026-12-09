@@ -52,7 +52,7 @@
         "willdurand/email-reply-parser": "^2.10",
         "zbateson/mail-mime-parser": "^3.0"
     },
-     "require-dev": {
+    "require-dev": {
         "barryvdh/laravel-debugbar": "^3.14",
         "fakerphp/faker": "^1.23",
         "larastan/larastan": "^3.2",
@@ -63,7 +63,6 @@
         "phpunit/phpunit": "^11.0",
         "squizlabs/php_codesniffer": "^3.13",
         "vemcogroup/laravel-translation": "^3.1"
-
     },
     "config": {
         "optimize-autoloader": true,
@@ -107,7 +106,7 @@
         "test-unit": "vendor/bin/phpunit --testsuite Unit",
         "test-int": "vendor/bin/phpunit --testsuite Integration",
         "test-e2e": "vendor/bin/phpunit --testsuite E2E",
-        "scan": "vendor/bin/phpstan analyse app tests --level 0 --memory-limit 1G",
+        "scan": "vendor/bin/phpstan analyse app tests --memory-limit 1G",
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"

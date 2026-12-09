@@ -8,6 +8,7 @@ parameters:
 
     paths:
         - app
+        - ressources
 
     # Options are 0 (lax) to 9 (strict).
-    level: 0
+    level: 1
