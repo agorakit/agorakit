@@ -1,7 +1,9 @@
-@component('mail::message')
+@extends('emails.template')
+
+@section('content')
     <strong>{{ trans('Hello') }} {{ $user->name }},</strong>
     <p>
-        {{ trans('Here is the latest news from') }} "<a href="{{ route('groups.show', $group) }}">{{ $group->name }}</a>"
+        {{ trans('Here are the latest news from') }} "<a href="{{ route('groups.show', $group) }}">{{ $group->name }}</a>"
     </p>
 
 
@@ -15,7 +17,8 @@
                     @if ($discussion->comments->count() == 0)
                         <a
                             href="{{ route('groups.discussions.show', [$group, $discussion]) }}#unread">{{ $discussion->user->name }}</a>
-                        ({{ $discussion->created_at->diffForHumans() }}):
+                        ({{ $discussion->created_at->diffForHumans() }})
+                        :
                         {!! filter($discussion->body) !!}
                     @endif
                 </p>
@@ -27,16 +30,17 @@
                             <p>
                                 <a
                                     href="{{ route('groups.discussions.show', [$group, $discussion]) }}#comment_{{ $comment->id }}">{{ $comment->user->name }}</a>
-                                ({{ $comment->created_at->diffForHumans() }}):
+                                ({{ $comment->created_at->diffForHumans() }})
+                                :
                                 {!! filter($comment->body) !!}
                             </p>
                         </div>
                     @endif
                 @endforeach
 
-                @component('mail::button', ['url' => route('groups.discussions.show', [$group, $discussion]) . '#unread'])
+                <a class="button" href="{{ route('groups.discussions.show', [$group, $discussion]) }}">
                     {{ trans('Reply') }}
-                @endcomponent
+                </a>
 
             </div>
         @endforeach
@@ -44,7 +48,7 @@
 
 
     @if ($calendarevents->count() > 0)
-        <h1>{{ trans('Next events') }}</h1>
+        <h1>{{ trans('Upcoming events') }}</h1>
         @foreach ($calendarevents as $calendarevent)
             <div style="border-bottom: 1px solid #aaa; margin-bottom: 20px; padding-bottom: 20px">
                 <strong><a
@@ -86,9 +90,6 @@
     @endif
 
 
-    <div style="margin-top: 20px; text-align: center">
-        <img alt="" height="128" src="{{ route('icon', 128) }}" width="128" />
-    </div>
 
 
     <p style="margin-top: 20px; font-size: 0.8em">
@@ -98,4 +99,4 @@
         <a href="{{ action('GroupMembershipController@edit', $group) }}">
             {{ trans('Click here to change your notification preferences or to unsubscribe completely') }}</a>.
     </p>
-@endcomponent
+@endsection
