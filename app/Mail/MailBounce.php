@@ -37,11 +37,11 @@ class MailBounce extends Mailable
      */
     public function build()
     {
-        return $this->markdown('emails.bounce')
-        ->subject('[' . setting('name') . '] ' . trans('Mail not delivered'))
-        ->with('reason', $this->reason)
-        ->with('subject', $this->message->getSubject())
-        ->with('body', $this->message->getBodyHtml())
-        ->from(config('mail.noreply'));
+        return $this->view('emails.bounce')
+            ->subject('[' . setting('name') . '] ' . trans('Mail not delivered'))
+            ->with('reason', $this->reason)
+            ->with('subject', $this->message->getSubject())
+            ->with('body', $this->message->getBodyHtml())
+            ->from(config('mail.noreply'));
     }
 }

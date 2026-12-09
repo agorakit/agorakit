@@ -43,7 +43,7 @@ class Notification extends Mailable
             \App::setLocale(config('app.locale'));
         }
 
-        $message = $this->markdown('emails.notification')
+        $message = $this->view('emails.notification')
             ->subject('[' . setting('name') . '] ' . trans('News from the group') . ' "' . $this->group->name . '"');
 
         if ($this->group->inbox()) {

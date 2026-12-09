@@ -31,8 +31,8 @@ class UserConfirmation extends Mailable
      */
     public function build()
     {
-        return $this->markdown('emails.confirm')
-        ->subject('[' . setting('name') . '] ' . trans('Confirm your email'))
-        ->from(config('mail.noreply'));
+        return $this->view('emails.confirm')
+            ->subject('[' . setting('name') . '] ' . trans('Confirm your email'))
+            ->from(config('mail.noreply'));
     }
 }
