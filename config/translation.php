@@ -1,85 +1,45 @@
 <?php
 
 return [
+    'key' => env('TRANSLATIONIO_KEY'),
+
+    'source_locale' => 'en',
+
+    'target_locales' => ['nl', 'eo', 'fr', 'de', 'it', 'ru', 'es'],
 
     /*
     |--------------------------------------------------------------------------
-    | Base Language
+    | # Ignored PHP key prefixes.
     |--------------------------------------------------------------------------
     |
-    | Here you may specify which of language is your base language.
-    | The base language select will be created as json file when scanning.
-    | It will also be the file it reads and uploads to POEditor.
+    | Ex: * 'validation':        ignore the whole validation.php file.
+    |     * 'validation.custom': ignore the "custom" subtree in validation.php file.
+    |     * 'subfolder/more':    ignore the whole subfolder/more.php file.
     |
     */
-
-    'base_language' => 'en',
+    'ignored_key_prefixes' => [],
 
     /*
     |--------------------------------------------------------------------------
-    | Functions
+    | Directories to scan for Gettext strings.
     |--------------------------------------------------------------------------
     |
-    | Here you define an array describing all the function names to scan files for.
-    |
     */
-
-    'functions' => ['__', 'trans'],
+    'gettext_parse_paths' => ['app', 'resources'],
 
     /*
     |--------------------------------------------------------------------------
-    | Excluded directories
+    | Where the Gettext translations are stored.
     |--------------------------------------------------------------------------
     |
-    | Here you define which directories are excluded from scan.
+    | PO file is here: $gettext_locales_path/xx_XX/app.po
+    | MO file is here: $gettext_locales_path/xx_XX/LC_MESSAGES/app.mo
+    |
+    | If not specified, $this->application['path.lang'] . '/gettext' will be used
+    |
+    | For Laravel < 9,  path.lang is `resources/lang/gettext`
+    | For Laravel >= 9, path.lang is `lang/gettext`.
     |
     */
-
-    'excluded_directories' => ['vendor', 'storage', 'public', 'node_modules'],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Output directory
-    |--------------------------------------------------------------------------
-    |
-    | Here you define which directory to write the created JSON files into.
-    |
-    */
-
-    'output_directory' => public_path(env('TRANSLATION_OUTPUT_DIRECTORY', 'build/lang')),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Extensions
-    |--------------------------------------------------------------------------
-    |
-    | Here you define an array describing all the file extensions to scan through.
-    |
-    */
-
-    'extensions' => ['*.php', '*.vue'],
-
-    /*
-    |--------------------------------------------------------------------------
-    | API Key
-    |--------------------------------------------------------------------------
-    |
-    | Here you define your API Key for POEditor.
-    |
-    | More info: https://poeditor.com/account/api
-    |
-    */
-
-    'api_key' => env('POEDITOR_API_KEY'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Project Id
-    |--------------------------------------------------------------------------
-    |
-    | Here you define the project Id to upload / download from.
-    |
-    */
-
-    'project_id' => env('POEDITOR_PROJECT_ID'),
+    // 'gettext_locales_path' => 'lang/gettext'
 ];
