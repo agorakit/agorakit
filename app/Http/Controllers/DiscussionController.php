@@ -35,7 +35,7 @@ class DiscussionController extends Controller
         $tags = \App\Discussion::allTags();
         natcasesort($tags);
 
-        return view('dashboard.discussions')
+        return view('discussions.index')
             ->with('title', trans('Discussions'))
             ->with('tab', 'discussions')
             ->with('discussions', $discussions)
