@@ -3,14 +3,14 @@
 @section('content')
     <div class="d-flex gap-2 flex-wrap mb-2">
         @can('invite', $group)
-            <a class="btn btn-primary" href="{{ action('InviteController@invite', $group) }}">
+            <a class="btn btn-primary" href="{{ route('groups.invite.form', $group) }}">
                 {{ trans('Invite people by email') }}
             </a>
         @endcan
 
         @can('manage-membership', $group)
             <div>
-                <a class="btn btn-secondary" href="{{ action('GroupMassMembershipController@create', $group) }}">
+                <a class="btn btn-secondary" href="{{ route('groups.membership.create', $group) }}">
                     {{ trans('Directly add users') }}
                 </a>
             </div>
@@ -115,7 +115,7 @@
 
                             <td>
                                 <a class="rounded-full hover:bg-gray-400 w-10 h-10 d-flex align-items-center justify-center no-underline"
-                                    href="{{ action('GroupMembershipAdminController@edit', [$group, $membership]) }}">
+                                    href="{{ route('groups.membership.edit', [$group, $membership]) }}">
                                     <i class="fas fa-ellipsis-h"></i>
                                 </a>
 

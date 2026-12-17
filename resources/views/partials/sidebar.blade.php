@@ -16,15 +16,15 @@
   {{trans('Discussions')}}
 </a>
 
-<a  href="{{ action('CalendarEventController@index') }}">
+<a  href="{{ route('calendar') }}">
   {{trans('Calendar')}}
 </a>
 
-<a  href="{{ action('UserController@index') }}">
+<a  href="{{ route('users') }}">
   {{trans('Users')}}
 </a>
 
-<a  href="{{ action('MapController@index') }}">
+<a  href="{{ route('map') }}">
   {{trans('Map')}}
 </a>
 
