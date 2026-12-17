@@ -1079,5 +1079,6 @@
     "{$t}": "{$t}",
     "Here are the latest news from": "Ecco le ultime novità da",
     "Upcoming events": "Prossimi eventi",
-    "You cannot remove you as admin since you are the unique admin. Promote someone else as admin first.": "Non puoi rimuovere te stesso come amministratore, dato che sei l'unico amministratore. Nomina prima qualcun altro come amministratore."
+    "You cannot remove you as admin since you are the unique admin. Promote someone else as admin first.": "Non puoi rimuovere te stesso come amministratore, dato che sei l'unico amministratore. Nomina prima qualcun altro come amministratore.",
+    "If you want to join this group, click here": "Se vuoi unirti a questo gruppo, clicca qui"
 }

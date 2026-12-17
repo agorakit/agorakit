@@ -1079,5 +1079,6 @@
     "{$t}": "{$t}",
     "Here are the latest news from": "Hier is het laatste nieuws van",
     "Upcoming events": "Aankomende gebeurtenissen",
-    "You cannot remove you as admin since you are the unique admin. Promote someone else as admin first.": "Je kunt jezelf niet als beheerder verwijderen, want je bent de enige beheerder. Promoveer eerst iemand anders tot beheerder."
+    "You cannot remove you as admin since you are the unique admin. Promote someone else as admin first.": "Je kunt jezelf niet als beheerder verwijderen, want je bent de enige beheerder. Promoveer eerst iemand anders tot beheerder.",
+    "If you want to join this group, click here": "Als je je bij deze groep wilt aansluiten, klik dan hier."
 }
