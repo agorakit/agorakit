@@ -34,7 +34,7 @@
 
                             @can('update', $comment)
                                 <a class="dropdown-item"
-                                    href="{{ action('CommentController@edit', [$comment->discussion->group, $comment->discussion, $comment]) }}">
+                                    href="{{ route('groups.discussions.comments.edit', [$comment->discussion->group, $comment->discussion, $comment]) }}">
                                     <i class="fa fa-pencil me-2"></i>
                                     {{ trans('Edit') }}
                                 </a>
@@ -42,14 +42,14 @@
 
                             @can('delete', $comment)
                                 <a class="dropdown-item"
-                                    href="{{ action('CommentController@destroyConfirm', [$comment->discussion->group, $comment->discussion, $comment]) }}"
+                                    href="{{ route('groups.discussions.comments.deleteconfirm', [$comment->discussion->group, $comment->discussion, $comment]) }}"
                                     up-layer="new">
                                     <i class="fa fa-trash me-2"></i>
                                     {{ trans('Delete') }}
                                 </a>
                             @endcan
                             <a class="dropdown-item"
-                                href="{{ action('CommentController@history', [$comment->discussion->group, $comment->discussion, $comment]) }}">
+                                href="{{ route('groups.discussions.comments.history', [$comment->discussion->group, $comment->discussion, $comment]) }}">
                                 <i class="fa fa-history me-2"></i> {{ trans('Show history') }}</a>
                         </div>
                     </div>

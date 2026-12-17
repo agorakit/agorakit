@@ -13,7 +13,7 @@
             </div>
         @endif
 
-        <a class="position-relative" href="{{ action('GroupController@show', $group) }}">
+        <a class="position-relative" href="{{ route('groups.show', $group) }}">
             @if ($group->hasCover())
                 <img alt="" class="card-img-top" src="{{ route('groups.cover', [$group, 'medium']) }}" />
             @else

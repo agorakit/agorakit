@@ -1,5 +1,5 @@
 <div class="mt-6 d-flex gap-3 flex-wrap">
-    <a href="{{ action('IcalController@index') }}" target="_blank">
+    <a href="{{ route('calendar.ical') }}" target="_blank">
         <i class="far fa-calendar-alt me-2"></i>
         {{ trans('Public iCal link') }}
     </a>

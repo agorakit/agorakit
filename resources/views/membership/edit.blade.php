@@ -36,7 +36,7 @@
         </div>
 
         <div>
-            <a href="{{ action('GroupMembershipController@destroyConfirm', $group) }}">
+            <a href="{{ route('groups.users.deleteconfirm', $group) }}">
                 {{ trans('If you want to leave this group') }}
             </a>
         </div>

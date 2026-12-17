@@ -7,7 +7,7 @@
         {{ trans('We need to confirm your account') }}
     </p>
 
-    <a class="button" href="{{ action('Auth\RegisterController@confirmEmail', [$user->getToken()]) }}">
+    <a class="button" href="{{ route('confirm', [$user->getToken()]) }}">
         {{ trans('Click to confirm') }}
     </a>
 

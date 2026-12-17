@@ -96,7 +96,7 @@
         {{ trans('You receive this email from the group') }} "{{ $group->name }}",
         {{ trans('Because you asked for it') }}.
         <br />
-        <a href="{{ action('GroupMembershipController@edit', $group) }}">
+        <a href="{{ route('groups.users.edit', $group) }}">
             {{ trans('Click here to change your notification preferences or to unsubscribe completely') }}</a>.
     </p>
 @endsection
