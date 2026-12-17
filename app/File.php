@@ -172,7 +172,7 @@ class File extends Model
 
     public function hasChildren()
     {
-        if ($this->children->count() > 0) {
+        if ($this->children()->count() > 0) {
             return true;
         }
 

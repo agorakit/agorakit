@@ -111,6 +111,7 @@ class ImportService
      */
     public function import($path)
     {
+        $group_std = null;
         // unzip if relevant
         if (pathinfo($path)['extension'] == 'zip') {
             $unzip_path = substr($path, 0, -4);
@@ -129,6 +130,7 @@ class ImportService
         } else { // JSON format
             $group_std = json_decode(Storage::get($path), false);
         }
+
         // Compare with existing data in database
         $existing_group = $this->existingGroup($group_std);
         $existing_usernames = $this->existingUsernames($group_std);
@@ -147,6 +149,7 @@ class ImportService
      */
     public function import2($path, $edited_usernames)
     {
+        $json_file = null;
         // Retrieve group data (JSON file)
         if (pathinfo($path)['extension'] == 'zip') {
             $unzip_path = substr($path, 0, -4);
@@ -158,6 +161,7 @@ class ImportService
             }
         } else {
             $json_file = $path;
+            $unzip_path = false;
         }
         $group = json_decode(Storage::get($json_file), false);
         // Proceed to username replacements if any, create users in that case

@@ -126,7 +126,6 @@ class UserController extends Controller
             $title = $user->username . ' ' . trans('User profile');
 
             return view('users.show')
-                ->with('activities', $user->activities()->whereIn('group_id', Group::public()->pluck('id'))->paginate(10))
                 ->with('user', $user)
                 ->with('model', $user)
                 ->with('tab', 'profile')
