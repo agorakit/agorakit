@@ -59,7 +59,7 @@
             @can('viewMembers', $group)
                 <li class="nav-item">
                     <a class="nav-link @if (isset($tab) && $tab == 'map') active @endif"
-                        href="{{ action('GroupMapController@index', $group) }}">
+                        href="{{ route('groups.map', $group) }}">
                         <i class="fa fa-map-marker me-2"></i>
                         <span class="d-none d-sm-inline">{{ trans('Map') }}</span>
                     </a>
@@ -71,7 +71,7 @@
             @if ($group->isMember())
                 <li class="nav-item">
                     <a class="nav-link @if (isset($tab) && $tab == 'custom') active @endif"
-                        href="{{ action('ModuleController@show', $group) }}">
+                        href="{{ route('groups.modules.show', $group) }}">
                         <i class="fa {{ $group->getSetting('module_custom_icon') }} sm:hidden"></i class="hidden me-2">
                         <span class="d-none d-sm-inline">{{ $group->getSetting('module_custom_name') }}</span>
                     </a>
@@ -82,7 +82,7 @@
         @if ($group->isMember())
             <li class="nav-item">
                 <a class="nav-link @if (isset($tab) && $tab == 'preferences') active @endif"
-                    href="{{ action('GroupMembershipController@edit', $group) }}">
+                    href="{{ route('groups.users.edit', $group) }}">
                     <i class="fa fa-bell-o me-2"></i>
                     <span class="d-none d-sm-inline">{{ trans('Preferences') }}</span>
                 </a>
@@ -90,7 +90,7 @@
         @else
             <li class="nav-item">
                 <a class="nav-link @if (isset($tab) && $tab == 'settings') active @endif"
-                    href="{{ action('GroupMembershipController@create', $group) }}" up-layer="new">
+                    href="{{ route('groups.users.create', $group) }}" up-layer="new">
                     <i class="fa fa-sign-in me-2"></i>
                     <span class="d-none d-sm-inline">{{ trans('Join') }}</span>
                 </a>
@@ -114,19 +114,19 @@
                         <i class="fa fa-tags me-2"></i> {{ trans('Tags') }}
                     </a>
 
-                    <a class="dropdown-item" href="{{ action('ModuleController@update', $group) }}">
+                    <a class="dropdown-item" href="{{ route('groups.modules.edit', $group) }}">
                         <i class="fa fa-toggle-on me-2"></i> {{ trans('Features') }}
                     </a>
 
-                    <a class="dropdown-item" href="{{ action('GroupPermissionController@index', $group) }}">
+                    <a class="dropdown-item" href="{{ route('groups.permissions.index', $group) }}">
                         <i class="fa fa-crown me-2"></i> {{ trans('Permissions') }}
                     </a>
 
-                    <a class="dropdown-item" href="{{ action('GroupInsightsController@index', $group) }}">
+                    <a class="dropdown-item" href="{{ route('groups.insights', $group) }}">
                         <i class="fa fa-line-chart me-2"></i> {{ trans('Insights') }}
                     </a>
 
-                    <a class="dropdown-item" href="{{ action('GroupController@export', $group) }}" up-follow="false">
+                    <a class="dropdown-item" href="{{ route('groups.export', $group) }}" up-follow="false">
                         <i class="fa fa-keyboard-o me-2"></i> {{ trans('Export Group Data') }}
                     </a>
                     <div class="dropdown-divider"></div>
