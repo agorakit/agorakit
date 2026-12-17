@@ -261,7 +261,7 @@ class GroupController extends Controller
 
         flash(trans('Resource created successfully'));
 
-        return redirect()->action('GroupMembershipController@update', [$group]);
+        return redirect()->route('groups.users.update', [$group]);
     }
 
     /**
@@ -398,7 +398,7 @@ class GroupController extends Controller
         $group->delete();
         flash(trans('Resource deleted successfully'));
 
-        return redirect()->action('DashboardController@index');
+        return redirect()->route('index');
     }
 
     /**
