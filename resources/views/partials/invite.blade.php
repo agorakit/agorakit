@@ -16,9 +16,9 @@
         @elseif (!Auth::user()->isMemberOf($group))
             <div class="alert alert-info" role="alert">
                 <i class="fa fa-info-circle" aria-hidden="true"></i>
-                {{ trans('If you want to participate in this group') }}
-                <a href="{{ action('GroupMembershipController@store', $group) }}">
-                    {{ trans('Join this group') }}</a>
+                
+                <a href="{{ route('groups.users.create', $group) }}">
+                   {{ trans('If you want to join this group, click here') }}</a>
             </div>
         @endif
     @endauth

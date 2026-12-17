@@ -45,7 +45,7 @@ class SettingsController extends Controller
     {
         if (!Auth::user()->isAdmin()) {
             flash(trans('Not allowed'));
-            return redirect()->action('DashboardController@index');
+            return redirect()->route('index');
         }
 
         setting()->set('name', $request->input('name'));

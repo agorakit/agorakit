@@ -168,7 +168,7 @@ class GroupMembershipController extends Controller
         $membership->membership = Membership::UNREGISTERED;
         $membership->save();
 
-        return redirect()->action('DashboardController@index');
+        return redirect()->route('index');
     }
 
     /**

@@ -14,7 +14,7 @@
         </a>
     </div>
  
-    <div class="mt-5 js-calendar" data-create-url="/calendarevents/create" data-json="{{ action('CalendarEventController@indexJson') }}"
+    <div class="mt-5 js-calendar" data-create-url="/calendarevents/create" data-json="{{ route('calendar.json') }}"
         data-locale="{{ App::getLocale() }}" id="calendar"></div>
 
     @include('dashboard.ical')

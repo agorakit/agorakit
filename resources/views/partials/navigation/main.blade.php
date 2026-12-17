@@ -58,7 +58,7 @@
                             <i class="fa fa-trash me-2"></i> {{ trans('Recover deleted content') }}
                         </a>
 
-                        <a class="dropdown-item" href="{{ action('Admin\InsightsController@index') }}" up-follow="false">
+                        <a class="dropdown-item" href="{{ route('admin.insights') }}" up-follow="false">
                             <i class="fa fa-line-chart me-2"></i> {{ trans('Insights') }}
                         </a>
 
