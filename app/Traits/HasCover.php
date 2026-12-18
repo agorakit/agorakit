@@ -6,6 +6,11 @@ use Intervention\Image\Laravel\Facades\Image;
 use Storage;
 use Illuminate\Http\Request;
 use Throwable;
+use App\File;
+use App\Group;
+use App\User;
+use App\CalendarEvent;
+
 
 /**
  * This trait allows any model to have an image cover
@@ -31,17 +36,16 @@ trait HasCover
      */
     public function getCoverPath()
     {
-        if ($this->getType() == "group") {
+        if ($this instanceof Group) {
             $path =  'groups/' . $this->id . '/';
-        }
-        if ($this->getType() == "user") {
+        } elseif ($this instanceof User) {
             $path =  'users/' . $this->id  . '/';
-        }
-        if ($this->getType() == "file") {
+        } elseif ($this instanceof File) {
             $path =  'groups/' . $this->group->id . '/files/' . $this->id . '/';
-        }
-        if ($this->getType() == "calendarevent") {
+        } elseif ($this instanceof CalendarEvent) {
             $path =  'groups/' . $this->group->id . '/calendarevents/' . $this->id . '/';
+        } else {
+            $path = false;
         }
 
         return $path;
@@ -99,10 +103,8 @@ trait HasCover
     public function generateThumbnails()
     {
         // if the model is a file, we take directly the uploaded file as a base to generate the thumbnail
-        if ($this->getType() == "file") {
-            if ($this->isImage()) {
-                $image = Image::read(Storage::path($this->path));
-            }
+        if ($this instanceof File && $this->isImage()) {
+            $image = Image::read(Storage::path($this->path));
         } else {
             $image = Image::read(Storage::path($this->getCoverPath() . 'cover.jpg'));
         }
