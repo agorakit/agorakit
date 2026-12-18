@@ -105,7 +105,7 @@ class GroupCalendarEventController extends Controller
     public function getListedLocations(Group $group)
     {
         $listed_locations = [];
-        foreach (Auth::user()->groups as $user_group) {
+        foreach (Auth::user()->groups() as $user_group) {
             foreach ($user_group->getNamedLocations() as $key => $location) {
                 if (!array_key_exists($key, $listed_locations)) {
                     if ($location->city) {
