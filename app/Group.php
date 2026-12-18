@@ -339,20 +339,6 @@ class Group extends Model
         return false;
     }
 
-    /**
-     * Returns membership info for curently logged user
-     * Returns false if no membership found.
-     */
-    public function getMembership()
-    {
-        if (\Auth::check()) {
-            return $this->memberships()
-                ->where('user_id', \Auth::id())
-                ->value('membership') ?? false;
-        }
-
-        return false;
-    }
 
     /** constructs a links to the group **/
     public function link()
