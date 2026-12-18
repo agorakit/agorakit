@@ -22,9 +22,6 @@ class InviteController extends Controller
     /**
     * Shows an invitation form for the specific group.
     *
-    * @param [type] $group_id [description]
-    *
-    * @return [type] [description]
     */
     public function invite(Request $request, Group $group)
     {
@@ -40,9 +37,6 @@ class InviteController extends Controller
     * Create user accounts already for those users.
     * Set membership status to "invited"
     *
-    * @param int $group_id [description]
-    *
-    * @return [type] [description]
     */
     public function sendInvites(Request $request, Group $group)
     {

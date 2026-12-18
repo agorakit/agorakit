@@ -12,10 +12,10 @@
 /**
  * Returns a text only summary of the provided text.
  *
- * @param [type] $text   $text to be summarized
- * @param int    $length lenght in chars to keep
+ * @param string $text   Text to be summarized
+ * @param int    $length Length in characters to keep
  *
- * @return [type] summarized text
+ * @return string
  */
 function summary($text, $length = 200)
 {

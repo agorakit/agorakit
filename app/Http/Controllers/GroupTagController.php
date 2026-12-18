@@ -17,9 +17,6 @@ class GroupTagController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param int $id
-     *
-     * @return Response
      */
     public function edit(Request $request, Group $group, Tag $tag)
     {
@@ -68,9 +65,6 @@ class GroupTagController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param int $id
-     *
-     * @return Response
      */
     public function update(Request $request, Group $group)
     {

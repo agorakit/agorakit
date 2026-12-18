@@ -33,7 +33,6 @@ class DashboardController extends Controller
     /**
      * Main HOMEPAGE.
      *
-     * @return Response
      */
     public function presentation(Request $request)
     {

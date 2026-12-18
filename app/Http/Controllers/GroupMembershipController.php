@@ -20,7 +20,6 @@ class GroupMembershipController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return Response
      */
     public function index(Group $group)
     {
@@ -73,10 +72,7 @@ class GroupMembershipController extends Controller
     /**
      * Store the membership. It means: add a user to a group and store his/her notification settings.
      *
-     * @param Request $request  [description]
-     * @param [type]  $group_id [description]
-     *
-     * @return [type] [description]
+     * @param Request $request
      */
     public function store(Request $request, Group $group)
     {
@@ -153,9 +149,6 @@ class GroupMembershipController extends Controller
     /**
      * Remove the specified user from the group.
      *
-     * @param int $id
-     *
-     * @return Response
      */
     public function destroy(Request $request, Group $group)
     {

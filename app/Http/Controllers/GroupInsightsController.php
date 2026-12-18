@@ -32,7 +32,7 @@ class GroupInsightsController extends Controller
 
 
         // Discussions
-        $results = \App\Discussion::selectRaw('year(created_at) year,
+        $results = DB::table('discussions')->selectRaw('year(created_at) year,
             extract(YEAR_MONTH FROM created_at) AS yearmonth,
             monthname(created_at) month, count(*) data')
             ->groupBy('yearmonth')
@@ -56,7 +56,7 @@ class GroupInsightsController extends Controller
 
 
         // Events
-        $results = \App\CalendarEvent::selectRaw('year(created_at) year,
+        $results = DB::table('calendar_events')->selectRaw('year(created_at) year,
             extract(YEAR_MONTH FROM created_at) AS yearmonth,
             monthname(created_at) month, count(*) data')
             ->groupBy('yearmonth')
@@ -79,7 +79,7 @@ class GroupInsightsController extends Controller
 
 
         // Members
-        $results = \App\Membership::selectRaw('year(created_at) year,
+        $results = DB::table('membership')->selectRaw('year(created_at) year,
             extract(YEAR_MONTH FROM created_at) AS yearmonth,
             monthname(created_at) month, count(*) data')
             ->groupBy('yearmonth')
@@ -103,7 +103,7 @@ class GroupInsightsController extends Controller
 
 
         // Files
-        $results = \App\File::selectRaw('year(created_at) year,
+        $results = DB::table('files')->selectRaw('year(created_at) year,
             extract(YEAR_MONTH FROM created_at) AS yearmonth,
             monthname(created_at) month, count(*) data')
             ->groupBy('yearmonth')
@@ -128,7 +128,7 @@ class GroupInsightsController extends Controller
 
 
         // Evolution of storage use
-        $results = \App\File::selectRaw('year(created_at) year,
+        $results = DB::table('files')->selectRaw('year(created_at) year,
             extract(YEAR_MONTH FROM created_at) AS yearmonth,
             monthname(created_at) month, sum(filesize) as data')
             ->groupBy('yearmonth')

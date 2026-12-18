@@ -154,7 +154,7 @@ function linkTo($model)
     }
 
     if ($model instanceof App\Comment) {
-        return route('groups.discussions.show', [$model->group, $model->discussion]);
+        return route('groups.discussions.show', [$model->discussion->group, $model->discussion]);
     }
 }
 

@@ -10,7 +10,6 @@ class GroupPermissionController extends Controller
     /**
      * Display a listing of permissions in the specified group + admin ui to edit permissions.
      *
-     * @return Response
      */
     public function index(Request $request, Group $group)
     {
