@@ -261,6 +261,9 @@ class Group extends Model
         }
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Membership, $this>
+     */
     public function memberships(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Membership::class);
@@ -276,6 +279,8 @@ class Group extends Model
 
     /**
      * Returns all the events belonging to this group.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<CalendarEvent, $this>
      */
     public function calendarevents(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -303,10 +308,11 @@ class Group extends Model
     public function isMember()
     {
         if (\Auth::check()) {
-            $member = $this->membership->first();
-            if ($member && $member->pivot->membership >= \App\Membership::MEMBER) {
-                return true;
-            }
+            $membership = $this->memberships()
+                ->where('user_id', \Auth::id())
+                ->first();
+
+            return $membership !== null && $membership->membership >= \App\Membership::MEMBER;
         }
 
         return false;
@@ -319,11 +325,9 @@ class Group extends Model
     public function getMembership()
     {
         if (\Auth::check()) {
-            $member = $this->membership->first();
-
-            if ($member) {
-                return $member->pivot->membership;
-            }
+            return $this->memberships()
+                ->where('user_id', \Auth::id())
+                ->value('membership') ?? false;
         }
 
         return false;
