@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class LocationFromJson implements CastsAttributes
 {
+    public const LOCATION_KEYS = ['name', 'street', 'city', 'county', 'country'];
+
     /**
      * Cast the given value.
      *
@@ -26,7 +28,7 @@ class LocationFromJson implements CastsAttributes
             $decoded = new \stdClass();
             $decoded->street = strval($value);
         }
-        foreach ($model->location_keys as $k) {
+        foreach (self::LOCATION_KEYS as $k) {
             if (!property_exists($decoded, $k)) {
                 $decoded->$k = "";
             }

@@ -11,6 +11,7 @@ use App\File;
 use App\CalendarEvent;
 use App\Tag;
 use Exception;
+use Illuminate\Support\Collection;
 
 /**
  * This trait allows any model to have "controlled" tags
@@ -69,7 +70,7 @@ trait HasControlledTags
      * Depends on the global settings for groups and users
      * Depends on the group settings for others
      *
-     * @return collection of App\Tag
+     * @return Collection<int, Tag>
      */
     public function getAllowedTags()
     {
@@ -107,7 +108,7 @@ trait HasControlledTags
      * Enforce admin policies regarding tags :
      * Will not return tags that are not allowed per admin settings even if they are attached to the model
      *
-     * @return collection of App\Tag
+     * @return Collection<int, Tag>
      */
     public function getSelectedTags()
     {
@@ -123,10 +124,11 @@ trait HasControlledTags
         return $selectedTags->unique('normalized')->sortBy('normalized');
     }
 
-
     /**
      * Returns a collection of tags used by the content of the same type,
      * in the same group, or the allowed tags if the tags are limited in this context.
+     *
+     * @return Collection<int, Tag>|false
      */
     public function getTagsInUse()
     {
@@ -205,7 +207,7 @@ trait HasControlledTags
      * Convert an array of strings to a collection of tags
      * Tags are created in the DB if needed
      *
-     * @return collection of App\Tag
+     * @return Collection<int, Tag>
      */
     private function arrayToTags($tagList)
     {

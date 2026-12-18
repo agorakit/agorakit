@@ -209,6 +209,8 @@ class Group extends Model
 
     /**
      * Returns all the users of this group.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<User, $this>
      */
     public function users(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
@@ -220,6 +222,8 @@ class Group extends Model
 
     /**
      * Returns all the admins of this group.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<User, $this>
      */
     public function admins(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
@@ -231,6 +235,8 @@ class Group extends Model
 
     /**
      * Returns all the candidates of this group.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Membership, $this>
      */
     public function candidates(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -240,6 +246,8 @@ class Group extends Model
 
     /**
      * The user who created or updated this group title and description.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this>
      */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -248,6 +256,8 @@ class Group extends Model
 
     /**
      * return membership for the current user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<User, $this>
      */
     public function membership(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
@@ -271,6 +281,8 @@ class Group extends Model
 
     /**
      * Returns all the discussions belonging to this group.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Discussion, $this>
      */
     public function discussions(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -287,16 +299,25 @@ class Group extends Model
         return $this->hasMany(CalendarEvent::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<File, $this>
+     */
     public function files(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(File::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<File, $this>
+     */
     public function folders(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(File::class)->where('item_type', File::FOLDER);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Invite, $this>
+     */
     public function invites(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Invite::class);

@@ -152,21 +152,33 @@ class Discussion extends Model
         return $userReadDiscussion->save();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Group, $this>
+     */
     public function group(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\Group::class)->withTrashed();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this>
+     */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\User::class)->withTrashed();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Comment, $this>
+     */
     public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Comment::class);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<UserReadDiscussion, $this>
+     */
     public function userReadDiscussion(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         // guests have no read status, the relation stays empty for them
@@ -192,7 +204,10 @@ class Discussion extends Model
         }
     }
 
-    public function reactions()
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<Reaction, $this>
+     */
+    public function reactions(): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(Reaction::class, 'reactable');
     }
