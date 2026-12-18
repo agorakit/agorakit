@@ -69,16 +69,101 @@
                     </a>
             </div>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-          </li>
+                <a class="menu-item" href="{{ route('pages.help') }}">
+                    {{trans('Help')}}
+                </a>
+            </li>
+        
+            
+ <!-- locales -->
+            @if(\Config::has('app.locales'))
+                <li class="nav-item">
+                    <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              {{ strtoupper(app()->getLocale()) }}
+            </button>
+                   <div class="menu">
+                    
+                        @foreach(\Config::get('app.locales') as $locale)
+                            @if($locale !== app()->getLocale())
+                                <a class="menu-item" href="{{Request::url()}}?force_locale={{$locale}}">
+                                    {{ strtoupper($locale) }}
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
+                </li>
+            @endif
+
+
+
+
+            <!-- User profile -->
+            <li class="nav-item">
+               <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                    <span class="avatar"><img src="{{route('users.cover', [Auth::user(), 'small'])}}" class="rounded-circle" style="width:24px; height:24px"/></span> {{ Auth::user()->name }} <span class="caret"></span>
+               </button>
+
+                <div class="menu" role="menu">
+                    <a class="menu-item" href="{{route('users.show', Auth::user())}}"><i class="fa fa-btn fa-user"></i> {{ trans('messages.profile') }}</a>
+                    <a class="menu-item" href="{{route('users.edit', Auth::user())}}"><i class="fa fa-btn fa-edit"></i> {{ trans('messages.edit_my_profile') }}</a>
+
+                    <a class="menu-item" href="{{ url('/logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();">
+                        <i class="fa fa-btn fa-sign-out"></i> {{ trans('messages.logout') }}
+                    </a>
+
+                    <form id="logout-form" action="{{ url('/logout') }}" method="POST" style="display: none;">
+                        @csrf
+                        @honeypot
+                    </form>
+
+
+                    <!-- Admin -->
+                    @if (Auth::user()->isAdmin())
+                        <div class="menu-divider"></div>
+                        <h6 class="menu-header">Admin</h6>
+
+                        <a class="menu-item" href="{{ url('/admin/settings') }}">
+                            <i class="fa fa-cog"></i> Settings
+                        </a>
+
+                        <a class="menu-item" href="{{ url('/admin/user') }}">
+                            <i class="fa fa-users"></i> Users
+                        </a>
+
+                        <a class="menu-item" href="{{ url('/admin/groupadmins') }}">
+                            <i class="fa fa-users"></i> Group admins
+                        </a>
+
+                        <a class="menu-item" href="{{ url('/admin/undo') }}">
+                            <i class="fa fa-trash"></i> Recover content
+                        </a>
+
+                        <a class="menu-item" href="{{ action('Admin\InsightsController@index') }}">
+                            <i class="fa fa-line-chart"></i> {{ trans('messages.insights') }}
+                        </a>
+
+                        <a class="menu-item" href="{{ url('/admin/logs') }}">
+                            <i class="fa fa-keyboard-o"></i> Logs
+                        </a>
+                    @endif
+
+                </div>
+
+            </li>
+
+
         </ul>
-        <form class="hstack gap-2" role="search">
-          <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+        <form class="hstack gap-2" role="search" action="{{route('search')}}">
+          <input class="form-control" type="search" placeholder="{{trans('Search')}}" aria-label="Search" name="query"/>
           <button class="btn-solid btn-icon theme-secondary" type="submit">
-            <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+            <span class="fa fa-search"></span>
           </button>
         </form>
+
+
+
       </div>
     </dialog>
   </div>

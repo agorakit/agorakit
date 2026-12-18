@@ -336,7 +336,7 @@ Route::group(['middleware' => ['web']], function () {
     });
 
     // Search
-    Route::get('search', 'SearchController@index');
+    Route::get('search', 'SearchController@index')->name('search');
 
 
 
