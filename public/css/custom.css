@@ -3,10 +3,6 @@ up-modal-box {
     padding: 32px;
 }
 
-body {
-    font-family: 'nunito';
-}
-
 
 /* bigger font on larger screen*/
 /**
@@ -21,6 +17,11 @@ body {
 }
 **/
 
+body {
+    background-color: #f5f4e9;
+    ;
+}
+
 a,
 p {
     overflow-wrap: anywhere;
@@ -30,13 +31,12 @@ p {
     --tblr-border-radius: 8px;
     --tblr-body-bg: #f5f4e9;
     --tblr-list-group-item-padding-x: 0;
-   
+
     /*--tblr-border-color: #aaa;*/
 }
 
 
-.alert
-{
+.alert {
     --tblr-alert-margin-bottom: 0;
 }
 
