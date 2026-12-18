@@ -215,7 +215,7 @@ class ImportService
             'name' => $group->name . ' (imported)',
             'body' => $group->body,
             'slug' => SlugService::createSlug(Group::class, 'slug', $group->slug),
-            'user_id' => Auth::user()->id,
+            'user_id' => Auth::id(),
             'color' => $group->color,
             'location' => $group->location,
             'settings' => $group->settings,
@@ -427,7 +427,7 @@ class ImportService
         }
         if ($group_n) {
             foreach ($found_users as $id) {
-                if ($id <> Auth::user()->id) {
+                if ($id <> Auth::id()) {
                     $res = User::find($id)->notify(new AddedToGroup($group_n, false));
                 }
             }

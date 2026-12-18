@@ -146,7 +146,7 @@ class Discussion extends Model
      */
     public function markAsRead()
     {
-        $userReadDiscussion = UserReadDiscussion::firstOrNew(['user_id' => Auth::user()->id, 'discussion_id' => $this->id]);
+        $userReadDiscussion = UserReadDiscussion::firstOrNew(['user_id' => Auth::id(), 'discussion_id' => $this->id]);
         $userReadDiscussion->read_comments = $this->comments->count() + 1;
         $userReadDiscussion->read_at = Carbon::now();
         return $userReadDiscussion->save();

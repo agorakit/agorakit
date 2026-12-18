@@ -253,7 +253,7 @@ class Group extends Model
     {
         if (\Auth::check()) {
             return $this->belongsToMany(\App\User::class, 'membership')
-                ->where('user_id', '=', \Auth::user()->id)
+                ->where('user_id', '=', \Auth::id())
                 ->withPivot('membership');
         } else {
             return $this->belongsToMany(\App\User::class, 'membership')
