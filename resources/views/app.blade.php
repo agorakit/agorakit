@@ -18,6 +18,8 @@
 
 
         @include('partials.navigation.main')
+
+
         <div class="container md:mt-4 md:p-4 p-2">
 
             <h1 class="mb-8">
