@@ -371,6 +371,8 @@ class User extends Authenticatable
 
     /**
      * The groups this user is part of.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Group, $this>
      */
     public function groups(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
@@ -383,6 +385,8 @@ class User extends Authenticatable
 
     /**
      * The events this user attends to.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<CalendarEvent, $this>
      */
     public function calendarevents(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
@@ -430,6 +434,8 @@ class User extends Authenticatable
 
     /**
      * Returns all memberships
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Membership, $this>
      */
     public function memberships(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -438,6 +444,8 @@ class User extends Authenticatable
 
     /**
      * Returns only invites membership
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Membership, $this>
      */
     public function invites(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -446,6 +454,9 @@ class User extends Authenticatable
 
 
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<Discussion, Group, $this>
+     */
     public function discussionsSubscribed(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
     {
         return $this->hasManyThrough(\App\Discussion::class, \App\Group::class);
@@ -453,6 +464,8 @@ class User extends Authenticatable
 
     /**
      * Discussions by this user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Discussion, $this>
      */
     public function discussions(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -461,6 +474,8 @@ class User extends Authenticatable
 
     /**
      * Discussions by this user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Comment, $this>
      */
     public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -469,6 +484,8 @@ class User extends Authenticatable
 
     /**
      * Discussions by this user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<File, $this>
      */
     public function files(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

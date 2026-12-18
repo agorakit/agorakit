@@ -157,11 +157,17 @@ class CalendarEvent extends Model
         return 'calendarevent';
     }
 
+    /**
+     * @return BelongsTo<Group, $this>
+     */
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class)->withTrashed();
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class)->withTrashed();
@@ -174,6 +180,8 @@ class CalendarEvent extends Model
 
     /**
      * The users attending (or not) this event.
+     *
+     * @return BelongsToMany<User, $this>
      */
     public function participation(): BelongsToMany
     {
@@ -183,6 +191,8 @@ class CalendarEvent extends Model
 
     /**
      * The users attending this event.
+     *
+     * @return BelongsToMany<User, $this>
      */
     public function attending(): BelongsToMany
     {
@@ -191,6 +201,8 @@ class CalendarEvent extends Model
 
     /**
      * The users NOT attending this event.
+     *
+     * @return BelongsToMany<User, $this>
      */
     public function notAttending(): BelongsToMany
     {
@@ -199,6 +211,8 @@ class CalendarEvent extends Model
 
     /**
      * The users MAYBE attending this event.
+     *
+     * @return BelongsToMany<User, $this>
      */
     public function maybeAttending(): BelongsToMany
     {

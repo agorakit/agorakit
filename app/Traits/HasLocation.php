@@ -16,7 +16,7 @@ use App\Casts\LocationFromJson;
  */
 trait HasLocation
 {
-    public $location_keys = ["name", "street", "city", "county", "country"];
+    public $location_keys = LocationFromJson::LOCATION_KEYS;
 
     /**
      * Cast location from database JSON field

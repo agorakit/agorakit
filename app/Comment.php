@@ -84,16 +84,25 @@ class Comment extends Model
         return 'comment';
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this>
+     */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\User::class)->withTrashed();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany<Reaction, $this>
+     */
     public function reactions() : \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(Reaction::class, 'reactable');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Discussion, $this>
+     */
     public function discussion(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\Discussion::class);

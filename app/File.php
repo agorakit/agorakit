@@ -132,11 +132,17 @@ class File extends Model
         return 'file';
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this>
+     */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\User::class)->withTrashed();
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Group, $this>
+     */
     public function group(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(\App\Group::class)->withTrashed();
@@ -149,6 +155,8 @@ class File extends Model
 
     /**
      * Returns the parent if it exists
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<File, $this>
      */
     public function parent(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
