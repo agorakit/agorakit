@@ -41,7 +41,7 @@ class ContextService
 
         $group = Route::getCurrentRoute()->parameter('group');
 
-        if ($group && $group->exists) {
+        if ($group instanceof Group && $group->exists) {
             return 'group';
         } else { // If not we need to show some kind of overview
             if (Auth::check()) {
@@ -67,7 +67,7 @@ class ContextService
     {
         if ($context instanceof Group) {
             $group = Route::getCurrentRoute()->parameter('group');
-            return $group && $context->id === $group->id;
+            return $group instanceof Group && $context->id === $group->id;
         }
         return $this->get() === $context;
     }
@@ -118,7 +118,7 @@ class ContextService
     {
         if ($this->is('group')) {
             $group = Route::getCurrentRoute()->parameter('group');
-            if ($group && $group->exists) {
+            if ($group instanceof Group && $group->exists) {
                 return $group;
             }
         }
@@ -133,7 +133,7 @@ class ContextService
         $groups = collect();
 
         $group = Route::getCurrentRoute()->parameter('group');
-        if ($group && $group->exists) {
+        if ($group instanceof Group && $group->exists) {
             $groups[] = $group->id;
         } else { // If not we need to show some kind of overview
             if (Auth::check()) {

@@ -208,7 +208,9 @@ class CheckMailbox extends Command
             $folder = $this->connection->createMailbox($folder);
         }
 
-        return $message->move($folder);
+        $message->move($folder);
+
+        return true;
     }
 
     /**

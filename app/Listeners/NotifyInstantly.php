@@ -35,7 +35,12 @@ class NotifyInstantly
             $comment = $calendarevent->model;
 
             // get a list of users that must be notified instantly
-            $users = $comment->discussion->group->users()->where('notification_interval', 1)->get()->except(Auth::id());
+            $users = $comment->discussion->group->users()
+                ->where('notification_interval', 1)
+                ->when(Auth::id(), function ($query, $userId) {
+                    return $query->where('users.id', '<>', $userId);
+                })
+                ->get();
 
 
             foreach ($users as $user) {
@@ -48,7 +53,12 @@ class NotifyInstantly
             $discussion = $calendarevent->model;
 
             // get a list of users that must be notified instantly
-            $users = $discussion->group->users()->where('notification_interval', 1)->get()->except(Auth::id());
+            $users = $discussion->group->users()
+                ->where('notification_interval', 1)
+                ->when(Auth::id(), function ($query, $userId) {
+                    return $query->where('users.id', '<>', $userId);
+                })
+                ->get();
 
             foreach ($users as $user) {
                 Notification::send($user, new \App\Notifications\DiscussionCreated($discussion, Auth::user()));
