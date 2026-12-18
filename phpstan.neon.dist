@@ -11,4 +11,4 @@ parameters:
         - ressources
 
     # Options are 0 (lax) to 9 (strict).
-    level: 1
+    level: 2
