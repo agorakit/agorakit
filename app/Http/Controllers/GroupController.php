@@ -246,7 +246,7 @@ class GroupController extends Controller
 
 
         // make the current user an admin of the group
-        $membership = \App\Membership::firstOrNew(['user_id' => Auth::user()->id, 'group_id' => $group->id]);
+        $membership = \App\Membership::firstOrNew(['user_id' => Auth::id(), 'group_id' => $group->id]);
         $membership->notification_interval = 60 * 24; // default to daily interval
         $membership->membership = \App\Membership::ADMIN;
         $membership->save();
@@ -441,7 +441,7 @@ class GroupController extends Controller
             return redirect()->route('groups.index')
                 ->withErrors(trans('You must be logged in to perform this action.'));
         }
-        $user_id = Auth::user()->id;
+        $user_id = Auth::id();
 
         if ($request->method() == 'GET') { // Display form
             return view('groups.import');

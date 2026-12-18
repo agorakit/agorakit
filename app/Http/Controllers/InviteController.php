@@ -108,7 +108,7 @@ class InviteController extends Controller
             abort(403, 'Your user account must be verified first');
         }
 
-        if (Auth::user()->id == $membership->user_id) {
+        if (Auth::id() == $membership->user_id) {
             $membership->membership = Membership::MEMBER;
             $membership->save();
             return redirect()->route('invites.index');
@@ -121,7 +121,7 @@ class InviteController extends Controller
             abort(403);
         }
 
-        if (Auth::user()->id == $membership->user_id) {
+        if (Auth::id() == $membership->user_id) {
             $membership->membership = Membership::DECLINED;
             $membership->save();
             return redirect()->route('invites.index');
