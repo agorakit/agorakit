@@ -35,7 +35,7 @@
 
 
         <div class="d-flex justify-content-end mt-2">
-            <button class="btn btn-primary" type="submit">
+            <button class="btn-solid theme-primary" type="submit">
                 {{ trans('Register') }}
             </button>
 
@@ -47,7 +47,7 @@
     </form>
 
 
-    <div class="alert alert-primary mt-4" role="alert">
+    <div class="alert alert theme-primary mt-4" role="alert">
         <i aria-hidden="true" class="fa fa-info-circle"></i>
         {{ trans('If you already have an account') }}, <a href="{{ url('login') }}"
             up-target=".dialog">{{ trans('You can login here') }}</a>

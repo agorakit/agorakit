@@ -9,21 +9,21 @@
                 @include('partials.sort_dropdown')
 
                 @can('create-file', $group)
-                    <a class="btn btn-primary" href="{{ route('groups.files.create', [$group, 'parent_id' => $parent]) }}" up-layer="new">
+                    <a class="btn-solid theme-primary" href="{{ route('groups.files.create', [$group, 'parent_id' => $parent]) }}" up-layer="new">
                         <i class="fa fa-file me-2"></i>
                         {{ trans('Upload file') }}
                     </a>
                 @endcan
 
                 @can('create-file', $group)
-                    <a class="btn btn-primary" href="{{ route('groups.files.createlink', [$group, 'parent_id' => $parent]) }}" up-layer="new">
+                    <a class="btn-solid theme-primary" href="{{ route('groups.files.createlink', [$group, 'parent_id' => $parent]) }}" up-layer="new">
                         <i class="fa fa-link me-2"></i>
                         {{ trans('Create Link') }}
                     </a>
                 @endcan
 
                 @can('create-folder', $group)
-                    <a class="btn btn-primary" href="{{ route('groups.files.createfolder', [$group, 'parent_id' => $parent]) }}" up-layer="new">
+                    <a class="btn-solid theme-primary" href="{{ route('groups.files.createfolder', [$group, 'parent_id' => $parent]) }}" up-layer="new">
                         <i class="fa fa-folder me-2"></i>
                         {{ trans('Create a folder') }}
                     </a>
@@ -38,13 +38,13 @@
             <h3 class="mt-4 mb-4">
                 <a href="{{ route('groups.files.show', $group) }}" up-history=true up-target=".files">
                     <i class="fa fa-folder-open-o"></i>
-                    <span class="">{{ trans('Root') }}</span>
+                    <span>{{ trans('Root') }}</span>
                 </a>
 
                 @if ($breadcrumb)
                     @foreach ($breadcrumb as $my_parent)
-                        <i class="fa fa-angle-right fill-current text-secondary"></i>
-                        <a class="" href="{{ route('groups.files.show', [$group, $my_parent]) }}" up-history=true up-target=".files">
+                        <i class="fa fa-angle-right fill-current fg-secondary"></i>
+                        <a  href="{{ route('groups.files.show', [$group, $my_parent]) }}" up-history=true up-target=".files">
                             {{ $my_parent->name }}
                         </a>
                     @endforeach

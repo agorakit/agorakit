@@ -10,15 +10,15 @@
 
         @foreach ($memberships as $membership)
             <div class="d-flex justify-content-between @unless ($loop->last) border-bottom @endunless mb-3 pb-2">
-                <div class="mr-4">
+                <div class="me-4">
                     <strong>{{$membership->group->name}}</strong>
                     <div>{{summary($membership->group->body) }}</div>
                 </div>
 
                 <div>
                     <div class="btn-group">
-                        <a  href="{{route('invites.accept', $membership)}}" class="btn btn-primary" up-target=".dialog">@lang('Accept')</a>
-                        <a  href="{{route('invites.deny', $membership)}}" class="btn btn-danger" up-target=".dialog">@lang('Discard')</a>
+                        <a  href="{{route('invites.accept', $membership)}}" class="btn-solid theme-primary" up-target=".dialog">@lang('Accept')</a>
+                        <a  href="{{route('invites.deny', $membership)}}" class="btn-solid theme-danger" up-target=".dialog">@lang('Discard')</a>
                     </div>
                 </div>
             </div>

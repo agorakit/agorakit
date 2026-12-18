@@ -78,7 +78,7 @@
 
 
 <div class="form-group mt-8">
-  {!! Form::submit(trans('Save'), ['class' => 'btn btn-primary']) !!}
+  {!! Form::submit(trans('Save'), ['class' => 'btn-solid theme-primary']) !!}
 </div>
 
 

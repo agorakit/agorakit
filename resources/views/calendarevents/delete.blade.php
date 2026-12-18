@@ -13,10 +13,10 @@
 
         <div class="d-flex justify-content-between">
             <div class="form-group">
-                {!! Form::submit(trans('Delete'), ['class' => 'btn btn-danger']) !!}
+                {!! Form::submit(trans('Delete'), ['class' => 'btn-solid theme-danger']) !!}
             </div>
             <div>
-                <a class="btn btn-link js-back" href="#" up-dismiss>{{ trans('Cancel') }}</a>
+                <a class="btn-link js-back" href="#" up-dismiss>{{ trans('Cancel') }}</a>
             </div>
         </div>
 

@@ -1,15 +1,15 @@
 {{-- this dropdown is shown on discussion show pages and on discussion summary pages --}}
 @auth
-    <div class="ms-2 dropdown">
-        <a aria-expanded="false" aria-haspopup="true" class="btn btn-pills" data-bs-toggle="dropdown" id="dropdownMenuButton"
+    <div class="ms-2">
+        <a aria-expanded="false" aria-haspopup="true" class="btn-pills" data-bs-toggle="menu" id="dropdownMenuButton"
             type="button">
             <i class="fas fa-ellipsis-h"></i>
         </a>
 
-        <div aria-labelledby="dropdownMenuButton" class="dropdown-menu dropdown-menu-end">
+        <div aria-labelledby="dropdownMenuButton" class="menu menu-end">
 
             @can('update', $discussion)
-                <a class="dropdown-item" href="{{ route('groups.discussions.edit', [$discussion->group, $discussion]) }}"
+                <a class="menu-item" href="{{ route('groups.discussions.edit', [$discussion->group, $discussion]) }}"
                     up-layer="root">
                     <i class="fa fa-pencil me-2"></i>
                     {{ trans('Edit') }}
@@ -17,7 +17,7 @@
             @endcan
 
             @can('delete', $discussion)
-                <a class="dropdown-item"
+                <a class="menu-item"
                     href="{{ route('groups.discussions.deleteconfirm', [$discussion->group, $discussion]) }}" up-layer="new">
                     <i class="fa fa-trash me-2"></i>
                     {{ trans('Delete') }}
@@ -25,7 +25,7 @@
             @endcan
 
             @can('pin', $discussion)
-                <a class="dropdown-item" href="{{ route('groups.discussions.pin', [$discussion->group, $discussion]) }}"
+                <a class="menu-item" href="{{ route('groups.discussions.pin', [$discussion->group, $discussion]) }}"
                     up-scroll="false" up-target="#discussion-{{ $discussion->id }}">
                     <i class="fa fa-thumbtack me-2"></i>
                     @if ($discussion->isPinned())
@@ -37,7 +37,7 @@
             @endcan
 
             @can('archive', $discussion)
-                <a class="dropdown-item" href="{{ route('groups.discussions.archive', [$discussion->group, $discussion]) }}"
+                <a class="menu-item" href="{{ route('groups.discussions.archive', [$discussion->group, $discussion]) }}"
                     up-scroll="false" up-target="#discussion-{{ $discussion->id }}">
                     <i class="fa fa-archive me-2"></i>
                     @if ($discussion->isArchived())
@@ -49,7 +49,7 @@
             @endcan
 
             @auth
-                <a class="dropdown-item" href="{{ route('groups.discussions.history', [$discussion->group, $discussion]) }}"
+                <a class="menu-item" href="{{ route('groups.discussions.history', [$discussion->group, $discussion]) }}"
                     up-layer="root"><i class="fa fa-history me-2"></i>
                     {{ trans('Show history') }}</a>
             @endauth

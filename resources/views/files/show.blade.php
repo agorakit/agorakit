@@ -8,13 +8,13 @@
             <h3>
                 <i class="fa fa-folder-open-o"></i>
                 <a up-target=".files" href="{{ route('groups.files.show', $group) }}">
-                    <span class="">{{ trans('Root') }}</span>
+                    <span>{{ trans('Root') }}</span>
                 </a>
 
                 @if (isset($breadcrumb))
                     @foreach ($breadcrumb as $my_parent)
                         <i class="fa fa-angle-right"></i>
-                        <a up-target=".files" class=""
+                        <a up-target=".files"
                             href="{{ route('groups.files.show', ['group' => $group, 'parent_id' => $my_parent->id]) }}">
                             {{ $my_parent->name }}
                         </a>
@@ -83,12 +83,12 @@
 
             <div>
                 @if ($file->isLink())
-                    <a class="btn btn-primary" href="{{ route('groups.files.download', [$group, $file]) }}"
+                    <a class="btn-solid theme-primary" href="{{ route('groups.files.download', [$group, $file]) }}"
                         target="_blank">
                         {{ trans('Visit') }}
                     </a>
                 @else
-                    <a class="btn btn-primary" href="{{ route('groups.files.download', [$group, $file]) }}"
+                    <a class="btn-solid theme-primary" href="{{ route('groups.files.download', [$group, $file]) }}"
                         target="_blank">
                         <i class="fa fa-download me-2"></i>
                         {{ trans('Download') }}
@@ -96,14 +96,14 @@
                 @endif
 
                 @can('update', $file)
-                    <a class="btn btn-secondary" href="{{ route('groups.files.edit', [$group, $file]) }}">
+                    <a class="btn-solid theme-secondary" href="{{ route('groups.files.edit', [$group, $file]) }}">
                         <i class="fa fa-pencil me-2"></i>
                         {{ trans('Edit') }}
                     </a>
                 @endcan
 
                 @can('delete', $file)
-                    <a class="btn btn-danger" href="{{ route('groups.files.deleteconfirm', [$group, $file]) }}">
+                    <a class="btn-solid theme-danger" href="{{ route('groups.files.deleteconfirm', [$group, $file]) }}">
                         <i class="fa fa-trash me-2"></i>
                         {{ trans('Delete') }}
                     </a>

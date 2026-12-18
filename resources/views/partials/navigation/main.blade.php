@@ -32,10 +32,10 @@
                      <a up-target="body" class="menu-item" href="{{ route('groups.create') }}">
                         {{ trans('Create a new group') }}
                     </a>
-             
+
             </div>
           </li>
-    
+
           <li class="nav-item">
             <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
               {{ trans('Overview')}}
@@ -75,8 +75,8 @@
                     {{trans('Help')}}
                 </a>
             </li>
-        
-            
+
+
  <!-- locales -->
             @if(\Config::has('app.locales'))
                 <li class="nav-item">

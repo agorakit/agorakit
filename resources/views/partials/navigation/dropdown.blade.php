@@ -1,4 +1,4 @@
-<nav class="nav d-flex flex-wrap-reverse align-items-center align-self-center mb-4 fs-1">
+<nav class="nav d-flex flex-wrap-reverse align-items-center align-self-center mb-4 fs-4xl">
 
     <div class="d-flex">
         <div class="nav-item me-3 flex-shrink-0">
@@ -22,10 +22,10 @@
         </div>
     </div>
 
-    <div class="nav-item ms-auto d-flex fs-3 align-self-center align-items-center mb-3">
+    <div class="nav-item ms-auto d-flex fs-2xl align-self-center align-items-center mb-3">
         @auth
             <!-- Search -->
-            <li class="nav-item d-lg-none d-xl-inline">
+            <li class="nav-item lg:d-none xl:d-inline">
                 <form action="{{ url('search') }}" class="d-flex" method="get" role="search">
                     <input aria-label="Search" class="form-control me-2 bg-light text-dark" name="query"
                         placeholder="{{ trans('Search') }}" type="search" value="{{ request()->get('query') }}" />
@@ -34,42 +34,42 @@
 
             <!-- Admin -->
             @if (Auth::user()->isAdmin())
-                <div class="nav-item dropdown">
-                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
-                        <i class="fas fa-server d-inline d-sm-none"></i> <span
-                            class="d-sm-inline d-none">{{ trans('Server administration') }}</span>
+                <div class="nav-item">
+                    <a aria-expanded="false" class="nav-link" data-bs-toggle="menu" href="#" role="button">
+                        <i class="fas fa-server d-inline sm:d-none"></i> <span
+                            class="sm:d-inline d-none">{{ trans('Server administration') }}</span>
                     </a>
 
-                    <div class="dropdown-menu dropdown-menu-end" role="menu">
+                    <div class="menu menu-end" role="menu">
 
-                        <a class="dropdown-item" href="{{ url('/admin/settings') }}">
+                        <a class="menu-item" href="{{ url('/admin/settings') }}">
                             <i class="fa fa-cog me-2"></i> {{ trans('Settings') }}
                         </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/user') }}">
+                        <a class="menu-item" href="{{ url('/admin/user') }}">
                             <i class="fa fa-users me-2"></i> {{ trans('Users') }}
                         </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/groupadmins') }}">
+                        <a class="menu-item" href="{{ url('/admin/groupadmins') }}">
                             <i class="fa fa-users me-2"></i> {{ trans('Group admins') }}
                         </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/undo') }}">
+                        <a class="menu-item" href="{{ url('/admin/undo') }}">
                             <i class="fa fa-trash me-2"></i> {{ trans('Recover deleted content') }}
                         </a>
 
-                        <a class="dropdown-item" href="{{ route('admin.insights') }}" up-follow="false">
+                        <a class="menu-item" href="{{ route('admin.insights') }}" up-follow="false">
                             <i class="fa fa-line-chart me-2"></i> {{ trans('Insights') }}
                         </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/logs') }}" up-follow="false">
+                        <a class="menu-item" href="{{ url('/admin/logs') }}" up-follow="false">
                             <i class="fa fa-keyboard-o me-2"></i> {{ trans('Logs') }}
                         </a>
                     </div>
                 </div>
             @endif
 
-            <div class="">
+            <div>
                 @include('partials.navigation.profile')
             </div>
         @endauth

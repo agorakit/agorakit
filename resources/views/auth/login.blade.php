@@ -28,22 +28,22 @@
             </div>
         </div>
 
-        <div class="form-check mb-3">
-            <input checked class="form-check-input" id="remember_me" name="remember" type="checkbox" value="1">
-            <label class="form-check-label" for="remember_me">
+        <div class="form-field mb-3">
+            <input checked class="check" id="remember_me" name="remember" type="checkbox" value="1">
+            <label for="remember_me">
                 {{ trans('Remember me') }}
             </label>
         </div>
 
         <div class="flex justify-content-between align-items-center my-4">
 
-            <button class="btn btn-primary" type="submit">{{ trans('Login') }}</button>
+            <button class="btn-solid theme-primary" type="submit">{{ trans('Login') }}</button>
             <a class="ms-4" href="{{ route('password.request') }}">{{ trans('Password reset') }}</a>
         </div>
 
     </form>
 
-    <div class="alert alert-primary" role="alert">
+    <div class="alert alert theme-primary" role="alert">
         <i aria-hidden="true" class="fa fa-info-circle"></i>
         <a href="{{ route('register') }}">@lang('Click here to register a new account')</a>
     </div>

@@ -2,14 +2,14 @@
 
      <div class="js-loader">
          <div class="d-flex gap-2 align-items-center">
-             <i class="far fa-save mr-2"></i>
+             <i class="far fa-save me-2"></i>
              {{ trans('Loading') }}
          </div>
      </div>
 
      <div class="js-network-error">
          <div class="d-flex gap-2 align-items-center">
-             <i class="fa fa-plug mr-2"></i>
+             <i class="fa fa-plug me-2"></i>
              {{ trans('Network error') }}
          </div>
      </div>
@@ -64,7 +64,7 @@
      @endif
 
      @if (Session::has('agorakit_errors'))
-         <div class="alert alert-danger">
+         <div class="alert alert theme-danger">
              @foreach (session('agorakit_errors') as $message)
                  <div>{{ $message }}</div>
                  <?php session()->pull('agorakit_errors'); ?>

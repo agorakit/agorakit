@@ -3,14 +3,14 @@
 @section('content')
     <div class="d-flex gap-2 flex-wrap mb-2">
         @can('invite', $group)
-            <a class="btn btn-primary" href="{{ route('groups.invite.form', $group) }}">
+            <a class="btn-solid theme-primary" href="{{ route('groups.invite.form', $group) }}">
                 {{ trans('Invite people by email') }}
             </a>
         @endcan
 
         @can('manage-membership', $group)
             <div>
-                <a class="btn btn-secondary" href="{{ route('groups.membership.create', $group) }}">
+                <a class="btn-solid theme-secondary" href="{{ route('groups.membership.create', $group) }}">
                     {{ trans('Directly add users') }}
                 </a>
             </div>
@@ -59,7 +59,7 @@
                         <td data-order="{{ $membership->membership }}">
 
                             @if ($membership->membership == \App\Membership::ADMIN)
-                                <span class="tag text-bg-warning " title="@lang('This member is admin of the group and manages it')">
+                                <span class="tag text-bg-warning" title="@lang('This member is admin of the group and manages it')">
                                     {{ trans('administrator') }}
                                 </span>
                             @endif
@@ -80,7 +80,7 @@
                             @endif
 
                             @if ($membership->membership == \App\Membership::DECLINED)
-                                <span class="tag text-bg-dark " title="@lang('This member declined the invitagion the group')">
+                                <span class="tag text-bg-dark" title="@lang('This member declined the invitagion the group')">
                                     {{ trans('declined') }}
                                 </span>
                             @endif

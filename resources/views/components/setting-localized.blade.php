@@ -4,7 +4,7 @@
 <ul class="nav nav-tabs" role="tablist">
     @foreach(\Config::get('app.locales') as $locale)
     <li class="nav-item" role="presentation">
-        <button class="nav-link  @if ($loop->first) active @endif" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#{{$name}}-{{$locale}}" role="tab" aria-controls="home">
+        <button class="nav-link @if ($loop->first) active @endif" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#{{$name}}-{{$locale}}" role="tab" aria-controls="home">
             {{strtoupper($locale)}}
         </button>
     </li>

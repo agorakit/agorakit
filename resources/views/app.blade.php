@@ -18,7 +18,7 @@
 
 
          @include('partials.navigation.main')
-        <div class="container mt-md-4 p-md-4 p-2">
+        <div class="container md:mt-4 md:p-4 p-2">
              @if (Context::isGroup())
         @include('partials.tabs.groups')
     @endif

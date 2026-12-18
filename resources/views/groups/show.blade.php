@@ -3,7 +3,7 @@
 @section('content')
     <div class="row mb-4">
 
-        <div class="col-12 col-md-6 mb-2 order-md-2">
+        <div class="col-12 md:col-6 mb-2 md:order-2">
             @if ($group->hasCover())
                 <img alt="" class="rounded" src="{{ route('groups.cover', [$group, 'large']) }}" />
             @else
@@ -11,7 +11,7 @@
             @endif
         </div>
 
-        <div class="col-12 col-md-6">
+        <div class="col-12 md:col-6">
 
             <div>
                 {!! filter($group->body) !!}

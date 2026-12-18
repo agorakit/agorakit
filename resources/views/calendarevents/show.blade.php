@@ -18,13 +18,13 @@
 
 
         @if ($calendarevent->hasCover())
-            <div class="col-12 col-sm-5 col-md-4 mb-2 order-sm-2">
+            <div class="col-12 sm:col-5 md:col-4 mb-2 sm:order-2">
                 <img alt="event cover" class="rounded" src="{{ route('calendarevents.cover', [$calendarevent, 'large']) }}" />
             </div>
         @endif
 
 
-        <div class="col-12 col-sm-7 col-md-8">
+        <div class="col-12 sm:col-7 md:col-8">
             <div class="meta mb-3">
                 {{ trans('Started by') }}
                 <span class="user">

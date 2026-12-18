@@ -9,7 +9,7 @@
       <div class="input-group mb-3">
         <input type="text" class="form-control" placeholder="New tag" name="tag" required>
         <div class="input-group-append">
-          <input type="submit" class="btn btn-secondary" value="{{trans('Create')}}">
+          <input type="submit" class="btn-solid theme-secondary" value="{{trans('Create')}}">
         </div>
       </div>
       {!! Form::close() !!}
@@ -20,18 +20,18 @@
       {!! Form::model($discussion, array('action' => ['DiscussionTagController@update', $discussion->group, $discussion], 'up-target' => '.tags', 'up-layer' => 'page')) !!}
 
       @foreach ($all_tags as $tag)
-        <div class="form-check mb-1">
-          <input class="form-check-input" type="checkbox" name="tags[]" value="{{$tag->normalized}}" id="{{$tag->normalized}}"
+        <div class="form-field mb-1">
+          <input class="check" type="checkbox" name="tags[]" value="{{$tag->normalized}}" id="{{$tag->normalized}}"
           @if ($discussion_tags->contains($tag)) checked="checked"
           @endif>
-          <label class="form-check-label badge" for="{{$tag->normalized}}" style="background-color : {{$tag->color}}; color: white; font-size: 1rem">
+          <label class=" badge" for="{{$tag->normalized}}" style="background-color : {{$tag->color}}; color: white; font-size: 1rem">
             {{$tag->name}}
           </label>
         </div>
       @endforeach
       <div class="mt-3">
         <div>
-          {!! Form::submit(trans('Save'), ['class' => 'btn btn-primary']) !!}
+          {!! Form::submit(trans('Save'), ['class' => 'btn-solid theme-primary']) !!}
         </div>
       </div>
 

@@ -14,7 +14,7 @@
 <link href="{{ asset('/fonts/fontawesome/css/v4-shims.min.css') }}" rel="stylesheet">
 
 {{-- Nunito webfont --}}
-{{-- 
+{{--
 <link href="{{ asset('/fonts/nunito/stylesheet.css') }}" rel="stylesheet">
  --}}
 
@@ -36,7 +36,7 @@
 {{-- unpoly compilers --}}
 <script src="{{ asset('js/compilers.js?v=' . filemtime(public_path('js/compilers.js'))) }}" defer></script>
 
-{{-- 
+{{--
 <link href="{{ asset('/css/custom.css?v=' . filemtime(public_path('css/custom.css'))) }}" rel="stylesheet">
  --}}
 
