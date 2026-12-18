@@ -15,6 +15,59 @@ use App\UserReadDiscussion;
 use Auth;
 use Carbon\Carbon;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $name
+ * @property string $body
+ * @property int $group_id
+ * @property int $user_id
+ * @property int $total_comments
+ * @property int $status
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Comment> $comments
+ * @property-read int|null $comments_count
+ * @property-read array $tag_array
+ * @property-read array $tag_array_normalized
+ * @property-read string $tag_list
+ * @property-read string $tag_list_normalized
+ * @property-read \App\Group|null $group
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Reaction> $reactions
+ * @property-read int|null $reactions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Venturecraft\Revisionable\Revision> $revisionHistory
+ * @property-read int|null $revision_history_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read User|null $user
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, UserReadDiscussion> $userReadDiscussion
+ * @property-read int|null $user_read_discussion_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion isNotTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion isTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion search($search, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion searchRestricted($search, $restriction, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereBody($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereTotalComments($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion withAllTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion withAnyTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion withoutAllTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion withoutAnyTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Discussion withoutTrashed()
+ * @mixin \Eloquent
+ */
 class Discussion extends Model
 {
     use RevisionableTrait;

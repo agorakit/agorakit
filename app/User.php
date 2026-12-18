@@ -18,6 +18,90 @@ use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Membership;
 
+/**
+ * @property int $id
+ * @property mixed $name
+ * @property string $email
+ * @property string $password
+ * @property int $verified
+ * @property string|null $token
+ * @property string|null $remember_token
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string|null $body
+ * @property array<array-key, mixed>|null $preferences
+ * @property int $admin
+ * @property mixed|null $location
+ * @property float|null $latitude
+ * @property float|null $longitude
+ * @property mixed $username
+ * @property bool $is_banned
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\CalendarEvent> $calendarevents
+ * @property-read int|null $calendarevents_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Comment> $comments
+ * @property-read int|null $comments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Discussion> $discussions
+ * @property-read int|null $discussions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Discussion> $discussionsSubscribed
+ * @property-read int|null $discussions_subscribed_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\File> $files
+ * @property-read int|null $files_count
+ * @property-read array $tag_array
+ * @property-read array $tag_array_normalized
+ * @property-read string $tag_list
+ * @property-read string $tag_list_normalized
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Group> $groups
+ * @property-read int|null $groups_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Membership> $invites
+ * @property-read int|null $invites_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Membership> $memberships
+ * @property-read int|null $memberships_count
+ * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
+ * @property-read int|null $notifications_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Venturecraft\Revisionable\Revision> $revisionHistory
+ * @property-read int|null $revision_history_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Tag> $tags
+ * @property-read int|null $tags_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User active()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User admins()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User findSimilarSlugs(string $attribute, array $config, string $slug)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User isNotTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User isTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User search($search, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User searchRestricted($search, $restriction, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User verified()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereAdmin($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereBody($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereEmail($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereIsBanned($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLatitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLocation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereLongitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePassword($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User wherePreferences($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereRememberToken($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereToken($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereUsername($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User whereVerified($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withAllTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withAnyTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withUniqueSlugConstraints(\Illuminate\Database\Eloquent\Model $model, string $attribute, array $config, string $slug)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutAllTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutAnyTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|User withoutTrashed()
+ * @mixin \Eloquent
+ */
 class User extends Authenticatable
 {
     use Notifiable;

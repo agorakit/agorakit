@@ -19,6 +19,75 @@ use Nicolaslopezj\Searchable\SearchableTrait;
 use Venturecraft\Revisionable\RevisionableTrait;
 use Watson\Validating\ValidatingTrait;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $group_id
+ * @property int $user_id
+ * @property mixed $name
+ * @property string $body
+ * @property \Illuminate\Support\Carbon $start
+ * @property \Illuminate\Support\Carbon $stop
+ * @property mixed $location
+ * @property float $latitude
+ * @property float $longitude
+ * @property int $visibility
+ * @property string $cover
+ * @property \Illuminate\Support\Carbon|null $registration_closes_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $attending
+ * @property-read int|null $attending_count
+ * @property-read array $tag_array
+ * @property-read array $tag_array_normalized
+ * @property-read string $tag_list
+ * @property-read string $tag_list_normalized
+ * @property-read Group|null $group
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $maybeAttending
+ * @property-read int|null $maybe_attending_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $notAttending
+ * @property-read int|null $not_attending_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $participation
+ * @property-read int|null $participation_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Venturecraft\Revisionable\Revision> $revisionHistory
+ * @property-read int|null $revision_history_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent isNotTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent isTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent private()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent public()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent search($search, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent searchRestricted($search, $restriction, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereBody($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereCover($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereLatitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereLocation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereLongitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereRegistrationClosesAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereStart($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereStop($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent whereVisibility($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent withAllTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent withAnyTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent withoutAllTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent withoutAnyTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|CalendarEvent withoutTrashed()
+ * @mixin \Eloquent
+ */
 class CalendarEvent extends Model
 {
     use ValidatingTrait;

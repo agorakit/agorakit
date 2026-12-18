@@ -6,6 +6,29 @@ use Auth;
 use Illuminate\Database\Eloquent\Model;
 use Watson\Validating\ValidatingTrait;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property string $reactable_type
+ * @property int $reactable_id
+ * @property string|null $type
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read Model|\Eloquent $model
+ * @property-read Model|\Eloquent $reactable
+ * @property-read \App\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereReactableId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereReactableType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Reaction whereUserId($value)
+ * @mixin \Eloquent
+ */
 class Reaction extends Model
 {
     use ValidatingTrait;

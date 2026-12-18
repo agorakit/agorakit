@@ -8,6 +8,32 @@ use Watson\Validating\ValidatingTrait;
 
 /**
  * Wether a user participates or not to a specific event
+ *
+ * @property int $id
+ * @property int $user_id
+ * @property int $calendar_event_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int $notification
+ * @property int $status
+ * @property-read \App\CalendarEvent|null $calendarevent
+ * @property-read \App\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereCalendarEventId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereNotification($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Participation withoutTrashed()
+ * @mixin \Eloquent
  */
 class Participation extends Model
 {

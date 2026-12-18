@@ -5,6 +5,30 @@ namespace App;
 use Illuminate\Database\Eloquent\Model;
 use Watson\Validating\ValidatingTrait;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property string $email
+ * @property int $user_id
+ * @property int $group_id
+ * @property string $token
+ * @property string|null $claimed_at
+ * @property-read \App\Group|null $group
+ * @property-read \App\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereClaimedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereEmail($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereToken($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Invite whereUserId($value)
+ * @mixin \Eloquent
+ */
 class Invite extends Model
 {
     use ValidatingTrait;
