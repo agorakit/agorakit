@@ -16,9 +16,11 @@
             @include('partials.errors')
         </div>
 
+
+         @include('partials.navigation.main')
         <div class="container mt-md-4 p-md-4 p-2">
             @unless (request()->get('embed'))
-                @include('partials.navigation.main')
+                @include('partials.navigation.dropdown')
             @endunless
             <main up-main="overlay">
                 @yield('content')

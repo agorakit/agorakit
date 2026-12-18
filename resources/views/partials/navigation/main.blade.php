@@ -1,109 +1,336 @@
-<nav class="nav d-flex flex-wrap-reverse align-items-center align-self-center mb-4 fs-1">
-
-    <div class="d-flex">
-        <div class="nav-item me-3 flex-shrink-0">
-            <a href="{{ route('index') }}">
-                <img alt="" height="40" src="{{ route('icon', 40) }}" width="40" />
-            </a>
-        </div>
-
-        <div class="nav-item mt-1">
-            @auth
-                @if (Context::isGroup() || Context::isOverview())
-                    @include('partials.navigation.context')
-                @endif
-
-                @if (Context::isUser())
-                    {{ $user->name }} <em>({{ '@' . $user->username }})</em>
-                @endif
-            @else
-                {{ setting('name') }}
-            @endauth
-        </div>
-    </div>
-
-    <div class="nav-item ms-auto d-flex fs-3 align-self-center align-items-center mb-3">
-        @auth
-            <!-- Search -->
-            <li class="nav-item d-lg-none d-xl-inline">
-                <form action="{{ url('search') }}" class="d-flex" method="get" role="search">
-                    <input aria-label="Search" class="form-control me-2 bg-light text-dark" name="query"
-                        placeholder="{{ trans('Search') }}" type="search" value="{{ request()->get('query') }}" />
-                </form>
-            </li>
-
-            <!-- Admin -->
-            @if (Auth::user()->isAdmin())
-                <div class="nav-item dropdown">
-                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">
-                        <i class="fas fa-server d-inline d-sm-none"></i> <span
-                            class="d-sm-inline d-none">{{ trans('Server administration') }}</span>
+<nav class="navbar md:navbar-expand bg-1">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ route('index') }}">
+         @if (Storage::exists('public/logo/favicon.png'))
+            <img src="{{ asset('storage/logo/favicon.png') }}" width="40" height="40"/>
+        @else
+            <img src="/images/logo-white.svg" width="40" height="40"/>
+        @endif
+        {{setting('name')}}
+    </a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body mb-2 md:mb-0">
+        <ul class="nav navbar-nav me-auto">
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                {{ trans('Your groups') }}
+            </button>
+             <div class="menu">
+                @forelse (Auth::user()->groups()->orderBy('name')->get() as $group)
+                        <a up-target="body" class="menu-item" href="{{ route('groups.show', $group)}}">{{$group->name}}</a>
+                    @empty
+                        <a class="menu-item" href="{{ route('index')}}">{{ trans('Please join a group') }}</a>
+                    @endforelse
+                    <hr class="menu-divider">
+                     <a up-target="body" class="menu-item" href="{{ route('groups.create') }}">
+                        {{ trans('Create a new group') }}
+                    </a>
+             
+            </div>
+          </li>
+    
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              {{ trans('Overview')}}
+            </button>
+            <div class="menu">
+              <a  class="menu-item" href="{{ route('groups.index') }}">
+                        <i class="fa fa-layer-group"></i> {{trans('All groups')}}
                     </a>
 
-                    <div class="dropdown-menu dropdown-menu-end" role="menu">
+                    <a  up-cache="false" class="menu-item" href="{{ route('discussions') }}">
+                        <i class="fa fa-comments-o"></i> {{trans('Discussions')}}
+                    </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/settings') }}">
-                            <i class="fa fa-cog me-2"></i> {{ trans('Settings') }}
-                        </a>
+                    <a class="menu-item" href="{{ route('calendar') }}">
+                        <i class="fa fa-calendar"></i> {{trans('Calendar')}}
+                    </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/user') }}">
-                            <i class="fa fa-users me-2"></i> {{ trans('Users') }}
-                        </a>
+                    <a  class="menu-item" href="{{ route('tags.index') }}">
+                        <i class="fa fa-tag"></i> {{trans('Tags')}}
+                    </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/groupadmins') }}">
-                            <i class="fa fa-users me-2"></i> {{ trans('Group admins') }}
-                        </a>
+                    <a class="menu-item" href="{{ route('map') }}">
+                        <i class="fa fa-map-marker"></i> {{trans('Map')}}
+                    </a>
+                    <a  class="menu-item" href="{{ route('files') }}">
+                        <i class="fa fa-files-o"></i> {{trans('Files')}}
+                    </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/undo') }}">
-                            <i class="fa fa-trash me-2"></i> {{ trans('Recover deleted content') }}
-                        </a>
+                    <a class="menu-item" href="{{ route('users') }}">
+                        <i class="fa fa-users"></i> {{trans('Users')}}
+                    </a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </li>
+        </ul>
+        <form class="hstack gap-2" role="search">
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-solid btn-icon theme-secondary" type="submit">
+            <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+</nav>
 
-                        <a class="dropdown-item" href="{{ route('admin.insights') }}" up-follow="false">
-                            <i class="fa fa-line-chart me-2"></i> {{ trans('Insights') }}
-                        </a>
 
-                        <a class="dropdown-item" href="{{ url('/admin/logs') }}" up-follow="false">
-                            <i class="fa fa-keyboard-o me-2"></i> {{ trans('Logs') }}
-                        </a>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <a up-follow up-cache="false" class="navbar-brand" href="{{ route('index') }}">
+        @if (Storage::exists('public/logo/favicon.png'))
+            <img src="{{{ asset('storage/logo/favicon.png') }}}" width="40" height="40"/>
+        @else
+            <img src="/images/logo-white.svg" width="40" height="40"/>
+        @endif
+        <span class="ml-1 d-lg-none d-xl-inline">{{setting('name')}}</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#agorakit_navbar" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="agorakit_navbar">
+
+        <div class="navbar-nav mr-auto">
+
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-cubes"></i>   {{ trans('messages.your_groups') }}
+                </a>
+                <div class="dropdown-menu">
+
+                    <a up-target="body" class="dropdown-item" class="dropdown-item" href="{{ route('groups.index') }}">
+                        {{trans('messages.my_groups')}}
+                    </a>
+
+                    <div class="dropdown-divider"></div>
+
+
+
+                    @forelse (Auth::user()->groups()->orderBy('name')->get() as $group)
+                        <a up-target="body" class="dropdown-item" href="{{ route('groups.show', $group)}}">{{$group->name}}</a>
+                    @empty
+                        <a class="dropdown-item" href="{{ route('index')}}">{{ trans('membership.not_subscribed_to_group_yet') }}</a>
+                    @endforelse
+
+                    <div class="dropdown-divider"></div>
+
+                    <a up-target="body" class="dropdown-item" href="{{ route('groups.create') }}">
+                        <i class="fa fa-plus-circle"></i> {{ trans('group.create_a_group_button') }}
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Overview -->
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-asterisk"></i>   @lang('Overview')
+                </a>
+                <div class="dropdown-menu">
+
+
+                    <a up-target="body" class="dropdown-item" class="dropdown-item" href="{{ route('groups.index') }}">
+                        <i class="fa fa-layer-group"></i> {{trans('messages.all_groups')}}
+                    </a>
+
+                    <a up-target="body" up-cache="false" class="dropdown-item" href="{{ route('discussions') }}">
+                        <i class="fa fa-comments-o"></i> {{trans('messages.discussions')}}
+                    </a>
+
+                    <a up-target="body" class="dropdown-item" href="{{ route('calendar') }}">
+                        <i class="fa fa-calendar"></i> {{trans('messages.agenda')}}
+                    </a>
+
+                    <a up-target="body" class="dropdown-item" href="{{ route('tags.index') }}">
+                        <i class="fa fa-tag"></i> {{trans('Tags')}}
+                    </a>
+
+                    <a class="dropdown-item" href="{{ action('MapController@index') }}">
+                        <i class="fa fa-map-marker"></i> {{trans('messages.map')}}
+                    </a>
+                    <a up-target="body" class="dropdown-item" href="{{ action('FileController@index') }}">
+                        <i class="fa fa-files-o"></i> {{trans('messages.files')}}
+                    </a>
+
+                    <a up-target="body" class="dropdown-item" href="{{ action('UserController@index') }}">
+                        <i class="fa fa-users"></i> {{trans('messages.users_list')}}
+                    </a>
+
+                </div>
+            </div>
+
+
+
+
+
+            <div class="nav-item">
+
+            </div>
+
+            <div class="nav-item">
+
+            </div>
+
+
+
+
+
+            <div class="nav-item dropdown">
+
+                <div class="dropdown-menu">
+
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a class="nav-link" href="{{ action('PageController@help') }}">
+                    <i class="fa fa-info-circle"></i>
+                    {{trans('messages.help')}}
+                </a>
+            </div>
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <div class="navbar-nav ml-auto">
+
+
+            <!-- search-->
+            <form up-target="body" class="form-inline my-2 my-lg-0" role="search" action="{{url('search')}}" method="get">
+                <div class="input-group">
+                    <input class="form-control form-control-sm" type="text" name="query"  placeholder="{{trans('messages.search')}}..." aria-label="Search">
+
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-secondary btn-sm my-2 my-sm-0" type="submit"><span class="fa fa-search"></span></button>
+                    </div>
+                </div>
+            </form>
+
+
+
+            <!-- Notifications -->
+            @if (isset($notifications))
+                <div class="dropdown nav-item">
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-bell"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        @foreach($notifications as $notification)
+
+                            <a class="dropdown-item">
+                                @if ($notification->type == 'App\Notifications\GroupCreated')
+                                    @include('notifications.group_created')
+                                @endif
+
+                                @if ($notification->type == 'App\Notifications\MentionedUser')
+                                    @include('notifications.mentioned_user')
+                                @endif
+                            </a>
+                        @endforeach
                     </div>
                 </div>
             @endif
 
-            <div class="">
-                @include('partials.navigation.profile')
-            </div>
-        @endauth
 
-        @guest
-            <li class="nav-item">
-                <a class="nav-link" href="{{ url('login') }}" up-layer="new">
-                    {{ trans('Login') }}
-                </a>
-            </li>
-
-            @can('create', App\User::class)
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url('register') }}" up-layer="new">
-                        {{ trans('Register') }}
+            <!-- locales -->
+            @if(\Config::has('app.locales'))
+                <div class="dropdown nav-item">
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa fa-language"></i> {{ strtoupper(app()->getLocale()) }}
                     </a>
-                </li>
-            @endcan
-        @endguest
+                    <div class="dropdown-menu dropdown-menu-right">
+                        @foreach(\Config::get('app.locales') as $locale)
+                            @if($locale !== app()->getLocale())
+                                <a up-target="body" class="dropdown-item" href="{{Request::url()}}?force_locale={{$locale}}">
+                                    {{ strtoupper($locale) }}
+                                </a>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+            @endif
 
-        <div>
-            @include('partials.navigation.locales')
+
+
+
+            <!-- User profile -->
+            <div class="dropdown nav-item">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+                    <span class="avatar"><img src="{{route('users.cover', [Auth::user(), 'small'])}}" class="rounded-circle" style="width:24px; height:24px"/></span> {{ Auth::user()->name }} <span class="caret"></span>
+                </a>
+
+                <div class="dropdown-menu dropdown-menu-right" role="menu">
+                    <a up-target="body" class="dropdown-item" href="{{route('users.show', Auth::user())}}"><i class="fa fa-btn fa-user"></i> {{ trans('messages.profile') }}</a>
+                    <a up-target="body" class="dropdown-item" href="{{route('users.edit', Auth::user())}}"><i class="fa fa-btn fa-edit"></i> {{ trans('messages.edit_my_profile') }}</a>
+
+                    <a class="dropdown-item" href="{{ url('/logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();">
+                        <i class="fa fa-btn fa-sign-out"></i> {{ trans('messages.logout') }}
+                    </a>
+
+                    <form id="logout-form" action="{{ url('/logout') }}" method="POST" style="display: none;">
+                        @csrf
+                        @honeypot
+                    </form>
+
+
+                    <!-- Admin -->
+                    @if (Auth::user()->isAdmin())
+                        <div class="dropdown-divider"></div>
+                        <h6 class="dropdown-header">Admin</h6>
+
+                        <a up-target="body" class="dropdown-item" href="{{ url('/admin/settings') }}">
+                            <i class="fa fa-cog"></i> Settings
+                        </a>
+
+                        <a class="dropdown-item" href="{{ url('/admin/user') }}">
+                            <i class="fa fa-users"></i> Users
+                        </a>
+
+                        <a class="dropdown-item" href="{{ url('/admin/groupadmins') }}">
+                            <i class="fa fa-users"></i> Group admins
+                        </a>
+
+                        <a class="dropdown-item" href="{{ url('/admin/undo') }}">
+                            <i class="fa fa-trash"></i> Recover content
+                        </a>
+
+                        <a class="dropdown-item" href="{{ action('Admin\InsightsController@index') }}">
+                            <i class="fa fa-line-chart"></i> {{ trans('messages.insights') }}
+                        </a>
+
+                        <a class="dropdown-item" href="{{ url('/admin/logs') }}">
+                            <i class="fa fa-keyboard-o"></i> Logs
+                        </a>
+                    @endif
+
+                </div>
+
+            </div>
+
+
         </div>
-    </div>
-</nav>
 
-<div>
-    @if (Context::isGroup())
-        @include('partials.tabs.groups')
-    @endif
-    @if (Context::isOverview())
-        @include('partials.tabs.overview')
-    @endif
-    @if (Context::isUser())
-        @include('partials.tabs.users')
-    @endif
-</div>
+    </div>
+
+
+</nav>
