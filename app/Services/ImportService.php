@@ -237,11 +237,13 @@ class ImportService
             $found_user = User::where('username', $mb->user->username)->where('email', $mb->user->email)->first();
             if ($found_user) {
                 $mb->user_id = $found_user->id;
+                $found_users[] = $found_user->id;
             } else {
                 $user_n = $this->newUser($mb->user);
                 if ($user_n->isValid()) {
                     $user_n->save();
                     $mb->user_id = $user_n->id;
+                    $added_users[] = $user_n->id;
                 } else {
                     dump("Error importing user");
                     dump($user_n); //->username);
@@ -428,11 +430,11 @@ class ImportService
         if ($group_n) {
             foreach ($found_users as $id) {
                 if ($id <> Auth::id()) {
-                    $res = User::find($id)->notify(new AddedToGroup($group_n, false));
+                    User::findOrFail($id)->notify(new AddedToGroup($group_n, false));
                 }
             }
             foreach ($added_users as $id) {
-                $user = User::find($id);
+                $user = User::findOrFail($id);
                 //$this->set_temporary_password($user); // @todo (?) Method does not exist.
                 $user->notify(new AddedToGroup($group_n, true));
             }
