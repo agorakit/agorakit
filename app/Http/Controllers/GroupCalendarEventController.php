@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\CalendarEvent;
 use App\Group;
+use App\User;
 use App\Services\CalendarEventService;
 use Auth;
 use Carbon\Carbon;
@@ -20,7 +21,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return Response
      */
     public function index(Request $request, Group $group)
     {
@@ -105,7 +105,12 @@ class GroupCalendarEventController extends Controller
     public function getListedLocations(Group $group)
     {
         $listed_locations = [];
-        foreach (Auth::user()->groups as $user_group) {
+        $user = Auth::user();
+        if (!($user instanceof User)) {
+            abort(401);
+        }
+
+        foreach ($user->groups as $user_group) {
             foreach ($user_group->getNamedLocations() as $key => $location) {
                 if (!array_key_exists($key, $listed_locations)) {
                     if ($location->city) {
@@ -123,7 +128,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return Response
      */
     public function create(Request $request, Group $group)
     {
@@ -179,7 +183,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @return Response
      */
     public function store(Request $request, Group $group)
     {
@@ -313,9 +316,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param int $id
-     *
-     * @return Response
      */
     public function show(Group $group, CalendarEvent $calendarevent)
     {
@@ -332,9 +332,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param int $id
-     *
-     * @return Response
      */
     public function edit(Request $request, Group $group, CalendarEvent $calendarevent)
     {
@@ -362,9 +359,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param int $id
-     *
-     * @return Response
      */
     public function update(Request $request, Group $group, CalendarEvent $calendarevent)
     {
@@ -462,8 +456,6 @@ class GroupCalendarEventController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param int $id
-     *
      * @return \Illuminate\Http\Response
      */
     public function destroyConfirm(Request $request, Group $group, CalendarEvent $calendarevent)
@@ -482,8 +474,6 @@ class GroupCalendarEventController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param int $id
      *
      * @return \Illuminate\Http\Response
      */

@@ -91,12 +91,7 @@ class GroupFileController extends Controller
             ->where('item_type', File::FOLDER)
             ->orderBy('status', 'desc')
             ->orderBy('name', 'asc')
-            ->when($parent, function ($query) use ($parent) {
-                return $query->where('parent_id', $parent->id);
-            })
-            ->when(!$parent, function ($query) {
-                return $query->whereNull('parent_id');
-            })
+            ->where('parent_id', $parent->id)
             ->get();
 
         $files = $group->files()
@@ -107,12 +102,7 @@ class GroupFileController extends Controller
             ->when($tag, function ($query) use ($tag) {
                 return $query->withAnyTags($tag);
             })
-            ->when($parent, function ($query) use ($parent) {
-                return $query->where('parent_id', $parent->id);
-            })
-            ->when(!$parent, function ($query) {
-                return $query->whereNull('parent_id');
-            })
+            ->where('parent_id', $parent->id)
             ->paginate(20);
 
 
@@ -159,12 +149,7 @@ class GroupFileController extends Controller
             ->where('item_type', File::FOLDER)
             ->orderBy('status', 'desc')
             ->orderBy('name', 'asc')
-            ->when($parent, function ($query) use ($parent) {
-                return $query->where('parent_id', $parent->id);
-            })
-            ->when(!$parent, function ($query) {
-                return $query->whereNull('parent_id');
-            })
+            ->whereNull('parent_id')
             ->get();
 
         $files = $group->files()
@@ -175,12 +160,7 @@ class GroupFileController extends Controller
             ->when($tag, function ($query) use ($tag) {
                 return $query->withAnyTags($tag);
             })
-            ->when($parent, function ($query) use ($parent) {
-                return $query->where('parent_id', $parent->id);
-            })
-            ->when(!$parent, function ($query) {
-                return $query->whereNull('parent_id');
-            })
+            ->whereNull('parent_id')
             ->paginate(20);
 
 
@@ -466,8 +446,6 @@ class GroupFileController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param int $id
-     *
      * @return Response
      */
     public function edit(Group $group, File $file)
@@ -487,8 +465,6 @@ class GroupFileController extends Controller
 
     /**
      * Update the specified resource in storage.
-     *
-     * @param int $id
      *
      * @return Response
      */
@@ -544,8 +520,6 @@ class GroupFileController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param int $id
      *
      * @return \Illuminate\Http\Response
      */

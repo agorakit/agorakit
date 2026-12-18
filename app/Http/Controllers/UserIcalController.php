@@ -45,7 +45,7 @@ class UserIcalController extends Controller
             // Create an Icalendar event
             $calendarevent = Event::create()
                 ->name($calendarevent->name)
-                ->description(summary($calendarevent->body), 1000)
+                ->description(summary($calendarevent->body, 1000))
                 ->uniqueIdentifier($calendarevent->group->name . '-' . $calendarevent->id)
                 ->createdAt($calendarevent->created_at)
                 ->startsAt($calendarevent->start)

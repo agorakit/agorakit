@@ -65,8 +65,6 @@ class CommentController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param int $id
-     *
      * @return \Illuminate\Http\Response
      */
     public function edit(Request $request, Group $group, Discussion $discussion, Comment $comment)
@@ -84,8 +82,6 @@ class CommentController extends Controller
      * Update the specified resource in storage.
      *
      * @param \Illuminate\Http\Request $request
-     * @param int                      $id
-     *
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, Group $group, Discussion $discussion, Comment $comment)
@@ -125,8 +121,6 @@ class CommentController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param int $id
-     *
      * @return \Illuminate\Http\Response
      */
     public function destroyConfirm(Request $request, Group $group, Discussion $discussion, Comment $comment)
@@ -142,8 +136,6 @@ class CommentController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param int $id
      *
      * @return \Illuminate\Http\Response
      */
