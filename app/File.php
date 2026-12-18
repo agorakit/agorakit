@@ -14,6 +14,64 @@ use Carbon\Carbon;
 use Venturecraft\Revisionable\RevisionableTrait;
 use Watson\Validating\ValidatingTrait;
 
+/**
+ * @property int $id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $path
+ * @property string $name
+ * @property string $original_filename
+ * @property string $original_extension
+ * @property string $mime
+ * @property int $filesize
+ * @property int $user_id
+ * @property int $group_id
+ * @property int $item_type
+ * @property int|null $parent_id
+ * @property int $status
+ * @property-read array $tag_array
+ * @property-read array $tag_array_normalized
+ * @property-read string $tag_list
+ * @property-read string $tag_list_normalized
+ * @property-read \App\Group|null $group
+ * @property-read File|null $parent
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Venturecraft\Revisionable\Revision> $revisionHistory
+ * @property-read int|null $revision_history_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read \App\User|null $user
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File isNotTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File isTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File search($search, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File searchRestricted($search, $restriction, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereFilesize($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereGroupId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereItemType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereMime($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereOriginalExtension($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereOriginalFilename($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereParentId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File wherePath($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File withAllTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File withAnyTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File withoutAllTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File withoutAnyTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|File withoutTrashed()
+ * @mixin \Eloquent
+ */
 class File extends Model
 {
     use ValidatingTrait;

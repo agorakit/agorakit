@@ -21,6 +21,92 @@ use App\CalendarEvent;
 use App\Invite;
 
 
+/**
+ * @property int $id
+ * @property mixed $name
+ * @property string $body
+ * @property string|null $cover
+ * @property int $user_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $color
+ * @property int $group_type
+ * @property mixed $location
+ * @property float $latitude
+ * @property float $longitude
+ * @property array<array-key, mixed> $settings
+ * @property string $slug
+ * @property int $status
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\User> $admins
+ * @property-read int|null $admins_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, CalendarEvent> $calendarevents
+ * @property-read int|null $calendarevents_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Membership> $candidates
+ * @property-read int|null $candidates_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Discussion> $discussions
+ * @property-read int|null $discussions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, File> $files
+ * @property-read int|null $files_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, File> $folders
+ * @property-read int|null $folders_count
+ * @property-read array $tag_array
+ * @property-read array $tag_array_normalized
+ * @property-read string $tag_list
+ * @property-read string $tag_list_normalized
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Invite> $invites
+ * @property-read int|null $invites_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\User> $membership
+ * @property-read int|null $membership_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Membership> $memberships
+ * @property-read int|null $memberships_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Venturecraft\Revisionable\Revision> $revisionHistory
+ * @property-read int|null $revision_history_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Tag> $tags
+ * @property-read int|null $tags_count
+ * @property-read \App\User|null $user
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\User> $users
+ * @property-read int|null $users_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group active()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group closed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group findSimilarSlugs(string $attribute, array $config, string $slug)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group isNotTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group isTagged()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group notSecret()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group open()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group public()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group search($search, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group searchRestricted($search, $restriction, $threshold = null, $entireText = false, $entireTextOnly = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group secret()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereBody($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereColor($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereCover($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereGroupType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereLatitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereLocation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereLongitude($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereSettings($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereSlug($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group whereUserId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withAllTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withAnyTags($tags)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withUniqueSlugConstraints(\Illuminate\Database\Eloquent\Model $model, string $attribute, array $config, string $slug)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withoutAllTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withoutAnyTags($tags, bool $includeUntagged = false)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Group withoutTrashed()
+ * @mixin \Eloquent
+ */
 class Group extends Model
 {
     use ValidatingTrait;
