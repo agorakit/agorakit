@@ -3,12 +3,12 @@
 @section('content')
     @guest
         <div class="d-flex gap-2 flex-wrap justify-content-end mb-4">
-            <a class="btn btn-primary" href="{{ url('login') }}" up-layer="new">
+            <a class="btn-solid theme-primary" href="{{ url('login') }}" up-layer="new">
                 {{ trans('Login') }}
             </a>
 
             @can('create', App\User::class)
-                <a class="btn btn-primary" href="{{ url('register') }}" up-layer="new">
+                <a class="btn-solid theme-primary" href="{{ url('register') }}" up-layer="new">
                     {{ trans('Register') }}
                 </a>
             @endcan
@@ -33,7 +33,7 @@
 
     @if ($groups)
         <div class="groups">
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 xl:row-cols-4 g-4">
                 @foreach ($groups as $group)
                     @include('groups.group')
                 @endforeach

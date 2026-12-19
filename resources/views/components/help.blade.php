@@ -1,6 +1,6 @@
 @props(['title'])
 
-<div class="">
+<div>
     @if ($title)
     <h3>{{$title}}</h3>
     @endif

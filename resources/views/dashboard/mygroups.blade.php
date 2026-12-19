@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <div class="d-md-flex justify-content-between mb-3">
+    <div class="md:d-flex justify-content-between mb-3">
 
         <h1><a  href="{{ route('index') }}"><i class="fa fa-home"></i></a> <i class="fa fa-angle-right"></i>
             {{ trans('My groups') }}</h1>
@@ -15,7 +15,7 @@
                     placeholder="{{ trans('Filter') }}..." aria-label="Search">
 
                 <div class="input-group-append">
-                    <button class="btn btn-secondary" type="submit"><span class="fa fa-search"></span></button>
+                    <button class="btn-solid theme-secondary" type="submit"><span class="fa fa-search"></span></button>
                 </div>
             </div>
         </form>
@@ -32,7 +32,7 @@
             @endforeach
         </div>
     @else
-        <div class="alert alert-info" role="alert">
+        <div class="alert alert theme-info" role="alert">
             {{ trans('There is nothing here...yet!') }}
         </div>
     @endif

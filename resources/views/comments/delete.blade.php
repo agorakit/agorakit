@@ -9,7 +9,7 @@
 
 
   <div class="mt-5 d-flex justify-content-between align-items-center">
-    {!! Form::submit(trans('Delete'), ['class' => 'btn btn-danger']) !!}
+    {!! Form::submit(trans('Delete'), ['class' => 'btn-solid theme-danger']) !!}
   </div>
 
   {!! Form::close() !!}

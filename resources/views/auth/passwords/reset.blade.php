@@ -46,7 +46,7 @@
 
                     <div class="form-group mt-4">
 
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn-solid theme-primary">
                             {{ trans('Reset Password') }}
                         </button>
 

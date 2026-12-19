@@ -4,11 +4,11 @@
 
     {!! Form::open(['action' => 'Admin\SettingsController@update', 'files' => true]) !!}
 
-    <div class="">
+    <div>
         <h1>{{trans('Settings')}}</h1>
 
         <div class="mb-3">
-            {!! Form::submit(trans('Save'), ['class' => 'btn btn-primary']) !!}
+            {!! Form::submit(trans('Save'), ['class' => 'btn-solid theme-primary']) !!}
         </div>
 
     </div>
@@ -224,7 +224,7 @@
         </div>
 
         <div class="mt-3">
-            {!! Form::submit(trans('Save'), ['class' => 'btn btn-primary']) !!}
+            {!! Form::submit(trans('Save'), ['class' => 'btn-solid theme-primary']) !!}
         </div>
 
         {!! Form::close() !!}

@@ -18,7 +18,7 @@
 
     <div class="mt-5 d-flex justify-content-between align-items-center">
 
-        {!! Form::submit(trans('Join'), ['class' => 'btn btn-primary px-3']) !!}
+        {!! Form::submit(trans('Join'), ['class' => 'btn-solid theme-primary px-3']) !!}
         <a class="js-back" href="{{ url('/') }}" up-dismiss>{{ trans('Cancel') }}</a>
 
     </div>

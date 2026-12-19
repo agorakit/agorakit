@@ -1,17 +1,17 @@
-<div class="d-flex justify-content-between align-items-start mb-md-4 pb-md-4 mb-3 pb-3 border-bottom" up-expand>
+<div class="d-flex justify-content-between align-items-start md:mb-4 md:pb-4 mb-3 pb-3 border-bottom" up-expand>
 
     <div class="me-3">
         @if ($file->isLink())
-            <a class="" href="{{ route('groups.files.show', [$file->group, $file]) }}">
+            <a  href="{{ route('groups.files.show', [$file->group, $file]) }}">
                 <img alt="{{ $file->name }}" class="avatar" src="{{ route('groups.files.thumbnail', [$file->group, $file]) }}" />
             </a>
         @elseif ($file->isFolder())
-            <a class="" href="{{ route('groups.files.show', [$file->group, $file]) }}"
+            <a  href="{{ route('groups.files.show', [$file->group, $file]) }}"
                 up-target=".files" up-history=true>
                 <img alt="{{ $file->name }}" class="avatar" src="{{ route('groups.files.thumbnail', [$file->group, $file]) }}" />
             </a>
         @else
-            <a class="mr-4 flex-shrink-0" href="{{ route('groups.files.show', [$file->group, $file]) }}"
+            <a class="me-4 flex-shrink-0" href="{{ route('groups.files.show', [$file->group, $file]) }}"
                 up-target=".files">
                 <img alt="{{ $file->name }}" class="avatar" src="{{ route('groups.files.thumbnail', [$file->group, $file]) }}" />
             </a>
@@ -21,7 +21,7 @@
     <div class="w-100 flex-grow">
         <div class="fw-bold">
             @if ($file->isLink())
-                <a class="" href="{{ $file->path }}" target="_blank">
+                <a  href="{{ $file->path }}" target="_blank">
                     {{ $file->name }}
                 </a>
             @elseif ($file->isFolder())
@@ -36,10 +36,10 @@
 
         </div>
 
-        <div class="text-secondary d-flex flex-wrap gap-2">
+        <div class="fg-secondary d-flex flex-wrap gap-2">
 
             @if ($file->isArchived())
-                <div class="">
+                <div>
                     <i class="fa fa-archive"></i>
                     {{ trans('Archived') }}
                 </div>
@@ -82,7 +82,7 @@
         @endif
 
         @if ($file->getSelectedTags()->count() > 0)
-            <div class="text-secondary mt-2">
+            <div class="fg-secondary mt-2">
                 @foreach ($file->getSelectedTags() as $tag)
                     @include('tags.tag')
                 @endforeach

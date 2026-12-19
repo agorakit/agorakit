@@ -22,14 +22,14 @@
 
             @auth
                 @if (Auth::user()->isAdminOf($group))
-                    <div class="mb-2 me-2 position-absolute bottom-0 end-0  badge bg-pink-lt">{{ trans('administrator') }}
+                    <div class="mb-2 me-2 position-absolute bottom-0 end-0 badge bg-pink-lt">{{ trans('administrator') }}
                     </div>
                 @elseif(Auth::user()->isMemberOf($group))
-                    <div class="mb-2 me-2 position-absolute bottom-0 end-0  badge bg-azure-lt">{{ trans('member') }}
+                    <div class="mb-2 me-2 position-absolute bottom-0 end-0 badge bg-azure-lt">{{ trans('member') }}
                     </div>
                 @endif
                 @if (Auth::user()->isCandidateOf($group))
-                    <div class="mb-2 me-2 position-absolute bottom-0 end-0  badge bg-lime-lt">
+                    <div class="mb-2 me-2 position-absolute bottom-0 end-0 badge bg-lime-lt">
                         {{ trans('candidate') }}
                     </div>
                 @endif

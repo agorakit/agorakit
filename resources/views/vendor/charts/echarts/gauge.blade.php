@@ -43,7 +43,7 @@
         series: [{
             name: "{!! $model->title !!}",
             type: 'gauge',
-            
+
             min: {{ ($model->values && count($model->values) > 1) ? $model->values[1] : '0' }},
             max: {{ ($model->values && count($model->values) > 2) ? $model->values[2] : '100' }},
             data: [

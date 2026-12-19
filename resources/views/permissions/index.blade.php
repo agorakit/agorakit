@@ -25,7 +25,7 @@
 
     {!! Form::model($group, array('action' => ['GroupPermissionController@update', $group])) !!}
 
-    <div class="form-check mb-3">
+    <div class="form-field mb-3">
         {!!Form::checkbox('custom_permissions', 'yes', $custom_permissions, ['id' => 'custom_permissions'])!!}
         Enable custom permissions for this group
     </div>
@@ -49,12 +49,12 @@
                     </td>
 
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('member-create-discussion', 'yes', $member->contains('create-discussion'))!!}
                         </div>
                     </td>
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('admin-create-discussion', 'yes', $admin->contains('create-discussion'), ['disabled'])!!}
                         </div>
                     </td>
@@ -66,12 +66,12 @@
                     </td>
 
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('member-create-file', 'yes', $member->contains('create-file'))!!}
                         </div>
                     </td>
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('admin-create-file', 'yes', $admin->contains('create-file'), ['disabled'])!!}
                         </div>
                     </td>
@@ -84,12 +84,12 @@
                     </td>
 
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('member-create-calendarevent', 'yes', $member->contains('create-calendarevent'))!!}
                         </div>
                     </td>
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('admin-create-calendarevent', 'yes', $admin->contains('create-calendarevent'), ['disabled'])!!}
                         </div>
                     </td>
@@ -101,12 +101,12 @@
                     </td>
 
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('member-invite', 'yes', $member->contains('invite'))!!}
                         </div>
                     </td>
                     <td>
-                        <div class="form-check">
+                        <div class="form-field">
                             {!!Form::checkbox('admin-invite', 'yes', $admin->contains('invite'), ['disabled'])!!}
                         </div>
                     </td>
@@ -119,7 +119,7 @@
     </div>
 
     <div class="form-group">
-        {!! Form::submit(trans('Save'), ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit(trans('Save'), ['class' => 'btn-solid theme-primary']) !!}
     </div>
 
 

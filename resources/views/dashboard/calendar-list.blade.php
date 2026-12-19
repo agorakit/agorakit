@@ -1,11 +1,11 @@
 @extends('app')
 
 @section('content')
-    <div class="d-md-flex gap-2 align-items-center justify-content-between mb-2">
+    <div class="md:d-flex gap-2 align-items-center justify-content-between mb-2">
         <div class="mb-2">
             @include('partials.preferences-calendar')
         </div>
-        <a class="btn btn-primary" href="{{ route('calendarevents.create') }}">
+        <a class="btn-solid theme-primary" href="{{ route('calendarevents.create') }}">
             {{ trans('Add an event') }}
         </a>
     </div>

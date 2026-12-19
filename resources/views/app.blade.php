@@ -16,11 +16,45 @@
             @include('partials.errors')
         </div>
 
-        <div class="container mt-md-4 p-md-4 p-2">
-            @unless (request()->get('embed'))
-                @include('partials.navigation.main')
-            @endunless
-            <main up-main="overlay">
+
+        @include('partials.navigation.main')
+
+
+        <div class="container md:mt-4 md:p-4 p-2">
+
+            <h1 class="mb-8">
+                @if (Context::isGroup())
+                    {{ $group->name }}
+                    <small class="fs-xl fg-secondary">
+                        @if ($group->isOpen())
+                            <i class="fa fa-lock-open" title="{{ trans('Public group') }}"></i>
+                        @elseif ($group->isClosed())
+                            <i class="fa fa-lock" title="{{ trans('Closed group') }}"></i>
+                        @else
+                            <i class="fa fa-eye-slash" title="{{ trans('Secret group') }}"></i>
+                        @endif
+                    </small>
+                @endif
+
+                @if (Context::isOverview())
+                    {{ trans('Overview') }}
+                @endif
+            </h1>
+
+
+
+            @if (Context::isGroup())
+                @include('partials.tabs.groups')
+            @endif
+            @if (Context::isOverview())
+                @include('partials.tabs.overview')
+            @endif
+            @if (Context::isUser())
+                @include('partials.tabs.users')
+            @endif
+
+
+            <main up-main="overlay" class="mt-8">
                 @yield('content')
             </main>
         </div>

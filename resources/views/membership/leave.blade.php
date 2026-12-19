@@ -15,8 +15,8 @@
   {!! Form::open(array('action' => ['GroupMembershipController@destroy', $group])) !!}
 
   <div class="d-flex justify-content-end">
-    <a class="btn btn-link mr-4" href="{{route('groups.show', $group)}}">{{ trans('Cancel') }}</a>
-    {!! Form::submit(trans('Leave this group'), ['class' => 'btn btn-primary']) !!}
+    <a class="btn-link me-4" href="{{route('groups.show', $group)}}">{{ trans('Cancel') }}</a>
+    {!! Form::submit(trans('Leave this group'), ['class' => 'btn-solid theme-primary']) !!}
   </div>
 
 

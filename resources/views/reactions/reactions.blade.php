@@ -17,14 +17,14 @@
         @endforeach
 
         @can('react', $model)
-            <div class="dropdown">
-                <a class="" id="dropdownMenuButton" data-bs-toggle="dropdown" type="button"
+            <div>
+                <a  id="dropdownMenuButton" data-bs-toggle="menu" type="button"
                     aria-haspopup="true" aria-expanded="false">
                     <img alt="" class="reaction opacity-50" src="{{ asset('/images/reactions/reaction.svg') }}" title="Add a reaction" />
 
                 </a>
 
-                <div class="dropdown-menu dropdown-menu-left p-2" aria-labelledby="dropdownMenuButton">
+                <div class="menu menu-left p-2" aria-labelledby="dropdownMenuButton">
 
                     <div class="d-flex flex-wrap gap-3">
                         @foreach (setting()->getArray('reactions') as $reaction)

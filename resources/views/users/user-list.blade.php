@@ -2,13 +2,13 @@
     <div class="me-3">
         @include ('users.avatar', ['user => $user'])
     </div>
-    <div class="">
+    <div>
 
         <div class="fw-bold">
             <a href="{{ route('users.show', [$user]) }}"> {{ $user->name }} </a>
         </div>
 
-        <div class="">{{ summary($user->body) }}</div>
+        <div>{{ summary($user->body) }}</div>
 
         <div class="text-meta">
             {{ trans('Last activity') }} : {{ $user->updated_at->diffForHumans() }}

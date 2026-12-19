@@ -9,7 +9,7 @@
 
     <div class="mt-5 d-flex justify-content-between align-items-center">
         {!! Form::open(['route' => ['groups.calendarevents.unattend', $group, $calendarevent], 'up-target' => '.main']) !!}
-        {!! Form::submit(trans('Unattend'), ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit(trans('Unattend'), ['class' => 'btn-solid theme-primary']) !!}
         {!! Form::close() !!}
     </div>
 @endsection

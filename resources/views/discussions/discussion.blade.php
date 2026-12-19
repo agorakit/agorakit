@@ -3,7 +3,7 @@
     <div class="flex-grow-1">
         <div class="d-flex align-items-center">
             @if ($discussion->user)
-                <div class="me-md-3 me-2">
+                <div class="md:me-3 me-2">
                     @include('users.avatar', ['user' => $discussion->user])
                 </div>
             @endif
@@ -21,7 +21,7 @@
 
                 <div class="text-meta mb-1 summary">
                     @if ($discussion->user)
-                        <span class="d-none d-md-inline">
+                        <span class="d-none md:d-inline">
                             {{ $discussion->user->name }}
                         </span>
                     @endif

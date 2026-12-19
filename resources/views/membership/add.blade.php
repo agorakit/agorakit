@@ -15,7 +15,7 @@
     </div>
 
     <div class="form-group">
-        {!! Form::submit(trans('Add user(s)'), ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit(trans('Add user(s)'), ['class' => 'btn-solid theme-primary']) !!}
         <a href="{{ url('/') }}" >{{ trans('Cancel') }}</a>
     </div>
 

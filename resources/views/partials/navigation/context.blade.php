@@ -1,8 +1,8 @@
-<div class="dropdown nav-item">
-    <div aria-expanded="false" class="dropdown-toggle" data-bs-toggle="dropdown" type="button">
+<div class="nav-item">
+    <div aria-expanded="false"  data-bs-toggle="menu" type="button">
         @if (Context::isGroup())
             {{ $group->name }}
-            <small class="fs-4 text-secondary">
+            <small class="fs-xl fg-secondary">
                 @if ($group->isOpen())
                     <i class="fa fa-lock-open" title="{{ trans('Public group') }}"></i>
                 @elseif ($group->isClosed())
@@ -20,24 +20,24 @@
     </div>
 
     @auth
-        <ul class="dropdown-menu">
+        <ul class="menu">
 
             @if (Auth::user()->groups()->count() > 0)
                 <li>
-                    <h6 class="dropdown-header">{{ trans('My groups') }}</h6>
+                    <h6 class="menu-header">{{ trans('My groups') }}</h6>
                 </li>
 
                 @foreach (Auth::user()->groups as $group)
-                    <a class="dropdown-item @if (Context::is($group)) active @endif"
+                    <a class="menu-item @if (Context::is($group)) active @endif"
                         href="{{ route('groups.show', $group) }}">{{ $group->name }}</a>
                 @endforeach
 
                 <li>
-                    <hr class="dropdown-divider">
+                    <hr class="menu-divider">
                 </li>
             @endif
 
-            <a class="dropdown-item @if (Context::isOverview()) active @endif" href="{{ route('index') }}">
+            <a class="menu-item @if (Context::isOverview()) active @endif" href="{{ route('index') }}">
                 {{ trans('Overview') }}
             </a>
 

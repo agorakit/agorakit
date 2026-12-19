@@ -3,16 +3,16 @@
 @section('content')
     @auth
         <div class="row">
-            <div class="col-12 col-md-6 mb-2 order-md-2">
+            <div class="col-12 md:col-6 mb-2 md:order-2">
                 @include ('users.cover', ['user => $user'])
             </div>
 
-            <div class="col-12 col-md-6">
+            <div class="col-12 md:col-6">
                 <h2 class="mb-1">
                     {{ $user->name }}
                 </h2>
 
-                <div class="text-secondary my-1">
+                <div class="fg-secondary my-1">
                     {{ '@' . $user->username }}
                 </div>
 

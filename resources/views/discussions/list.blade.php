@@ -1,4 +1,4 @@
-<div class="">
+<div>
     @auth
 
         @if (Context::isOverview())
@@ -8,7 +8,7 @@
         <div class="d-flex justify-content-between mb-2">
             @if (Context::isGroup())
                 @can('create-discussion', $group)
-                    <a class="btn btn-primary me-2" href="{{ route('groups.discussions.create', $group) }}">
+                    <a class="btn-solid theme-primary me-2" href="{{ route('groups.discussions.create', $group) }}">
                         {{ trans('Start a new discussion') }}
                     </a>
                 @endcan
@@ -21,7 +21,7 @@
             @endif
 
             @if (Context::isOverview())
-                <a class="btn btn-primary me-2" href="{{ route('discussions.create') }}">
+                <a class="btn-solid theme-primary me-2" href="{{ route('discussions.create') }}">
                     {{ trans('Start a new discussion') }}
                 </a>
 
@@ -43,7 +43,7 @@
         @endforelse
     </div>
 
-    <div class="mt-16 text-secondary">
-        <a class="btn btn-secondary" href="{{ route('discussions.feed') }}"><i class="fas fa-rss"></i> RSS</a>
+    <div class="mt-16 fg-secondary">
+        <a class="btn-solid theme-secondary" href="{{ route('discussions.feed') }}"><i class="fas fa-rss"></i> RSS</a>
     </div>
 </div>

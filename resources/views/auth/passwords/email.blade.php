@@ -5,7 +5,7 @@
         <h1>{{ trans('Reset Password') }}</h1>
 
         @if (session('status'))
-            <div class="alert alert-success" role="alert">
+            <div class="alert alert theme-success" role="alert">
                 {{ session('status') }}
             </div>
         @endif
@@ -29,7 +29,7 @@
 
                 <div class="form-group mt-4">
 
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn-solid theme-primary">
                         {{ trans('Send Password Reset Link') }}
                     </button>
 

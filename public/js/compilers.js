@@ -375,12 +375,12 @@ up.compiler('.data-table', async function (element) {
 			{
 				extend: 'excel',
 				text: 'Export excel',
-				className: 'btn btn-primary bg-secondary'
+				className: 'btn-solid theme-primary bg-secondary'
 			},
 			{
 				extend: 'csv',
 				text: 'Export csv',
-				className: 'btn btn-primary bg-secondary'
+				className: 'btn-solid theme-primary bg-secondary'
 			}
 		]
 	});

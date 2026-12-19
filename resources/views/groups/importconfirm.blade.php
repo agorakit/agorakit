@@ -25,7 +25,7 @@
     </div>@endforeach
 
     <div class="form-group">
-        {!! Form::submit(trans('Create the group'), ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit(trans('Create the group'), ['class' => 'btn-solid theme-primary']) !!}
         <a class="js-back" href="#" up-dismiss>{{ trans('Cancel') }}</a>
     </div>
 
