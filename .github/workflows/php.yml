@@ -49,6 +49,9 @@ jobs:
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.ci', '.env');"
 
+    - name: remove .env.testing 
+      run : php -r "unlink('.env.testing');"
+
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
 
