@@ -3,7 +3,7 @@
 <php>
     <env name="APP_ENV" value="testing" />
 </php>
-<ruleset name= "Agorakit PHPCS Rules">
+<ruleset name="Agorakit PHPCS Rules">
     <file>tests</file>
     <file>app</file>
 
