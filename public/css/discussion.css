@@ -1,0 +1,17 @@
+.discussion-list
+{
+    display: flex;
+    border-bottom: 1px solid var(--light-gray);
+    padding-block: 1rem;
+}
+
+
+.discussion-list > .avatar
+{
+    margin-right: 1rem;
+}
+
+.discussion-list .meta
+{
+    font-size: 0.7rem;
+}

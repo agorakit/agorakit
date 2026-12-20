@@ -1,0 +1,23 @@
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;;
+}
+
+.tag {
+    font-size: 0.7rem;
+    text-decoration: none;
+    margin-right: 0.5rem;
+    padding-inline: 0.5rem;
+    padding-block: 0.1rem;
+    background-color: #ccc;
+    border-radius: 5px;
+    color: rgb(68, 68, 68);
+}
+
+.tag .circle {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 5px;
+}
