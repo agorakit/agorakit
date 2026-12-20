@@ -1,0 +1,6 @@
+:root,
+:host {
+    --spacing: 2rem;
+    --primary: rgb(43, 86, 119);
+    --white: white;
+}

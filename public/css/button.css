@@ -1,0 +1,11 @@
+.btn, button
+{
+    margin-right: 0.5rem;
+    padding-block: 0.5rem;
+    padding-inline: 1rem;
+    text-decoration: none;
+    background: var(--primary);
+    color: var(--white);
+    display: inline-block;
+    border-radius: 5px;
+}
