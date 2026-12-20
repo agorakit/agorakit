@@ -1,0 +1,92 @@
+/**
+ * Integrations
+ *
+ * Styles for Unpoly, FullCalendar, messages, and Tom Select.
+ * Includes only the Tabler 1.1.1 / Bootstrap 5 rules used by this application,
+ * alongside project-specific styles for the same purpose. See README.md.
+ */
+
+/* || Integrations */
+
+up-modal-box {
+    padding: 32px;
+    border-radius: var(--ak-radius-card);
+}
+
+.up-active:is(
+    a,
+    [up-follow],
+    input[type="submit"],
+    button[type="submit"],
+    button:not([type])
+) {
+    outline: 2px solid rgb(113, 113, 146);
+}
+
+.up-loading {
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.fc .fc-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sticky-messages {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.bottom-messages {
+    position: fixed;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    z-index: 50000;
+}
+
+.js-loader {
+    display: none;
+    padding: 10px 20px;
+    border-start-start-radius: 5px;
+    background-color: #4f9f00;
+    color: #cdff9b;
+}
+
+.js-network-error {
+    display: none;
+    padding: 10px;
+    background-color: #dd1701;
+    color: #e9a58c;
+}
+
+.messages .alert {
+    border-radius: 0;
+    background-color: #0054a6;
+    color: white;
+}
+
+.ts-control {
+    border: 0;
+}
+
+.ts-wrapper {
+    padding: 0;
+}
+
+.ts-wrapper.multi .ts-control > div {
+    padding: 4px 12px;
+    border-radius: 5px;
+}
+
+.ts-wrapper.multi .ts-control > div.active {
+    background-color: var(--tblr-primary);
+    color: white;
+}

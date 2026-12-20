@@ -23,13 +23,18 @@
 <link href="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly-bootstrap5.min.css" rel="stylesheet">
 
 {{-- tabler.io --}}
-<link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.1.1/dist/css/tabler.min.css" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.1.1/dist/js/tabler.min.js"></script>
 
 {{-- unpoly compilers --}}
 <script src="{{ asset('js/compilers.js?v=' . filemtime(public_path('js/compilers.js'))) }}" defer></script>
 
-<link href="{{ asset('/css/custom.css?v=' . filemtime(public_path('css/custom.css'))) }}" rel="stylesheet">
+{{-- application styles --}}
+<link href="{{ asset('/css/base.css?v=' . filemtime(public_path('css/base.css'))) }}" rel="stylesheet">
+<link href="{{ asset('/css/layout.css?v=' . filemtime(public_path('css/layout.css'))) }}" rel="stylesheet">
+<link href="{{ asset('/css/components.css?v=' . filemtime(public_path('css/components.css'))) }}" rel="stylesheet">
+<link href="{{ asset('/css/forms.css?v=' . filemtime(public_path('css/forms.css'))) }}" rel="stylesheet">
+<link href="{{ asset('/css/utilities.css?v=' . filemtime(public_path('css/utilities.css'))) }}" rel="stylesheet">
+<link href="{{ asset('/css/integrations.css?v=' . filemtime(public_path('css/integrations.css'))) }}" rel="stylesheet">
 
 {{-- additional css --}}
 @yield('css')
