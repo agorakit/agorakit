@@ -50,13 +50,13 @@
             <i class="fas fa-thumbtack" title="{{ trans('Pinned') }}"></i>
         </div>
     @endif
-    <div>
+    
         @if ($discussion->unReadCount() > 0)
-            <span class="badge badge-pill">
+            <div class="unread">
                 {{ $discussion->unReadCount() }}
-            </span>
+            </div>
         @endif
-    </div>
+    
     @include('discussions.dropdown')
 
 </div>

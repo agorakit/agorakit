@@ -5,4 +5,5 @@
     --white: white;
     --gray: rgb(128, 126, 121);
     --light-gray: rgb(194, 194, 189);
+    --small-text: 0.8rem;
 }

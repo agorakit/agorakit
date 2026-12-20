@@ -1,17 +1,37 @@
-.discussion-list
-{
+.discussion-list {
     display: flex;
     border-bottom: 1px solid var(--light-gray);
     padding-block: 1rem;
 }
 
 
-.discussion-list > .avatar
-{
+.discussion-list>.avatar {
     margin-right: 1rem;
 }
 
-.discussion-list .meta
-{
-    font-size: 0.7rem;
+.discussion-list .meta {
+    font-size: var(--small-text);
+}
+
+.discussion-list>.unread {
+    font-size: var(--small-text);
+    background-color: var(--light-gray);
+    display: inline-flex;
+    line-height: 1.25rem;
+
+    min-width: 1.2rem;
+    height: 1.5rem;
+    padding: 0 16px;
+
+    white-space: nowrap;
+    border-radius: 50px;
+
+    padding-inline: 0.5em;
+    padding-block: 0.1em;
+
+    text-align: center;
+    align-items: center;
+
+    justify-content: center;
+    margin-inline-end: 1rem;
 }
