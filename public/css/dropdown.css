@@ -1,0 +1,125 @@
+details:has(> summary[aria-haspopup="menu"]) {
+    position: relative;
+}
+
+
+details {
+    display: block;
+}
+
+
+details:has(> summary[aria-haspopup="menu"])>summary[aria-haspopup="menu"]:not([role]) {
+    align-items: center;
+    display: flex;
+}
+
+
+details:has(> summary[aria-haspopup="menu"])[open]>summary {
+    margin-bottom: 0;
+}
+
+details[open]>summary {
+    margin-bottom: 1rem;
+}
+
+details>summary {
+    line-height: var(--details-summary-line-height, 1rem);
+    cursor: pointer;
+    transition: color var(--transition);
+    color: var(--_details-summary-color);
+    list-style-type: none;
+}
+
+/* Menu when it is open */
+details:has(> summary[aria-haspopup="menu"])[open]>summary+ul[role="menu"] {
+    opacity: 1;
+    transform: scaleY(1);
+    /*border: 1px solid red;*/
+}
+
+/* Menu when it is closed */
+details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"]) {
+    z-index: 10;
+    width: 100%;
+    min-width: fit-content;
+    margin: 0;
+    margin-top: 0px;
+    border-radius: var(--rounded);
+    background-color: var(--white);
+
+    color: var(--black);
+    white-space: nowrap;
+    opacity: 0;
+    flex-direction: column;
+    padding: 0;
+    display: flex;
+    position: absolute;
+    inset-inline-start: 0;
+}
+
+
+details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"])>li {
+    padding-inline: 0.5rem;
+    padding-block: 0.2rem;
+    list-style: none;
+}
+
+details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"])>li:hover {
+    padding-inline: 0.5rem;
+    padding-block: 0.2rem;
+    background-color: var(--lighter-gray);
+}
+
+
+/*
+
+details {
+    position: relative;
+    display: inline-block;
+}
+
+details summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    background: #1a73e8;
+    color: white;
+    border-radius: 6px;
+    user-select: none;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary {
+    background: #1558b0;
+}
+
+.menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 160px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    padding: 6px 0;
+    z-index: 10;
+}
+
+.menu a {
+    display: block;
+    padding: 8px 14px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    background: #f0f4ff;
+    color: #1a73e8;
+}
+
+*/
