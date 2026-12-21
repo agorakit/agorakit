@@ -396,9 +396,11 @@ class UserController extends Controller
             foreach ($message as $txt) {
                 flash($txt);
             }
-
-            Auth::logout();
-
+            
+            // if the user deletion was initiated by the currently logged in user, log the user out.
+            if (Auth::user() === $user) {
+                Auth::logout();
+            }
             return redirect()->route('index');
         }
     }
