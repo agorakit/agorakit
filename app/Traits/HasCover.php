@@ -36,19 +36,23 @@ trait HasCover
      */
     public function getCoverPath()
     {
-        if ($this instanceof Group) {
-            $path =  'groups/' . $this->id . '/';
-        } elseif ($this instanceof User) {
-            $path =  'users/' . $this->id  . '/';
-        } elseif ($this instanceof File) {
-            $path =  'groups/' . $this->group->id . '/files/' . $this->id . '/';
-        } elseif ($this instanceof CalendarEvent) {
-            $path =  'groups/' . $this->group->id . '/calendarevents/' . $this->id . '/';
-        } else {
-            $path = false;
+        try {
+            if ($this instanceof Group) {
+                $path =  'groups/' . $this->id . '/';
+            } elseif ($this instanceof User) {
+                $path =  'users/' . $this->id  . '/';
+            } elseif ($this instanceof File) {
+                $path =  'groups/' . $this->group->id . '/files/' . $this->id . '/';
+            } elseif ($this instanceof CalendarEvent) {
+                $path =  'groups/' . $this->group->id . '/calendarevents/' . $this->id . '/';
+            } else {
+                $path = false;
+            }
+            return $path;
+        } catch (Exception $e) {
+            report($e);
+            return false;
         }
-
-        return $path;
     }
 
     /**
@@ -127,12 +131,19 @@ trait HasCover
      */
     public function deleteCover()
     {
-        if ($this->getType() <> "file") {
-            Storage::delete($this->getCoverPath() . 'cover.jpg');
+        try {
+            if ($this->getType() <> "file") {
+                Storage::delete($this->getCoverPath() . 'cover.jpg');
+            }
+
+            Storage::delete($this->getCoverPath() . 'small.jpg');
+            Storage::delete($this->getCoverPath() . 'medium.jpg');
+            Storage::delete($this->getCoverPath() . 'large.jpg');
+        } catch (Exception $e) {
+            report($e);
+            return false;
         }
 
-        Storage::delete($this->getCoverPath() . 'small.jpg');
-        Storage::delete($this->getCoverPath() . 'medium.jpg');
-        Storage::delete($this->getCoverPath() . 'large.jpg');
+        return true;
     }
 }
