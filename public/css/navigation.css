@@ -11,7 +11,7 @@ nav.primary {
 
 nav :any-link {
     text-decoration: none;
-    color: var(--black)
+    color: var(--dark-gray)
 }
 
 nav>.logo {
@@ -33,7 +33,7 @@ nav.secondary {
 }
 
 nav.secondary>* {
-    background-color: var(--gray);
+    background-color: var(--lighter-gray);
     border-radius: var(--rounded);
     border-end-end-radius: 0;
     border-end-start-radius: 0;

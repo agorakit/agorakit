@@ -6,10 +6,12 @@
 
 
     --white: white;
+    --dark-gray: rgb(80, 79, 76);
     --gray: rgb(128, 126, 121);
     --light-gray: rgb(194, 194, 189);
+    --lighter-gray: rgb(231, 231, 229);
 
     --spacing: 2rem;
     --small-text: 0.8rem;
-    --rounded: 5px;
+    --rounded: 8px;
 }

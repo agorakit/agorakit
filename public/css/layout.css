@@ -11,4 +11,5 @@ body {
 main {
     background-color: var(--white);
     padding: var(--spacing);
+    border-radius: 0 var(--rounded) var(--rounded) var(--rounded);
 }
