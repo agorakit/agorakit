@@ -20,6 +20,20 @@
             @unless (request()->get('embed'))
                 @include('partials.navigation.main')
 
+                <h1>
+                    @auth
+                        @if (Context::isGroup() || Context::isOverview())
+                            @include('partials.navigation.context')
+                        @endif
+
+                        @if (Context::isUser())
+                            {{ $user->name }} <em>({{ '@' . $user->username }})</em>
+                        @endif
+                    @else
+                        {{ setting('name') }}
+                    @endauth
+                </h1>
+
                 <div>
                     @if (Context::isGroup())
                         @include('partials.tabs.groups')

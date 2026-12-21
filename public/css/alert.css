@@ -1,0 +1,14 @@
+.alert {
+    /*border: 1px solid var(--primary);*/
+    color: var(--primary);
+    display: inline-block;
+    padding-inline: 1rem;
+    padding-block: 1rem;
+    margin-block: 1rem;
+    border-radius: var(--rounded);
+    background-color: var(--primary-light);
+}
+
+.alert :any-link {
+    color: var(--primary);
+}

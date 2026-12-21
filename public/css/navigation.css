@@ -1,10 +1,17 @@
-nav,
-.nav {
+nav {
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
     display: flex;
     list-style: none;
+}
+
+nav.primary {
+    justify-content: space-between;
+}
+
+nav :any-link {
+    text-decoration: none;
+    color: var(--black)
 }
 
 nav>.logo {
@@ -13,6 +20,28 @@ nav>.logo {
 
 }
 
-nav .active {
+nav.primary .active {
     border-bottom: 3px solid black;
+}
+
+nav.primary {
+    margin-bottom: 1rem
+}
+
+nav.secondary {
+    gap: 0.5rem;
+}
+
+nav.secondary>* {
+    background-color: var(--gray);
+    border-radius: var(--rounded);
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+    display: inline-block;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+}
+
+nav.secondary .active {
+    background-color: var(--white)
 }

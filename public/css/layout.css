@@ -3,3 +3,12 @@
     margin-inline: auto;
     padding: var(--spacing);
 }
+
+body {
+    background-color: var(--light-gray);
+}
+
+main {
+    background-color: var(--white);
+    padding: var(--spacing);
+}
