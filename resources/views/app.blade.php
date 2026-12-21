@@ -19,6 +19,19 @@
         <div class="container mt-md-4 p-md-4 p-2">
             @unless (request()->get('embed'))
                 @include('partials.navigation.main')
+
+                <div>
+                    @if (Context::isGroup())
+                        @include('partials.tabs.groups')
+                    @endif
+                    @if (Context::isOverview())
+                        @include('partials.tabs.overview')
+                    @endif
+                    @if (Context::isUser())
+                        @include('partials.tabs.users')
+                    @endif
+                </div>
+
             @endunless
             <main up-main="overlay">
                 @yield('content')
