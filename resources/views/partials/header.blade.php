@@ -13,13 +13,10 @@
 <link href="{{ asset('/fonts/fontawesome/css/all.min.css') }}" rel="stylesheet">
 <link href="{{ asset('/fonts/fontawesome/css/v4-shims.min.css') }}" rel="stylesheet">
 
-
-
 {{-- unpoly --}}
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly-migrate.min.js" defer></script>
-
-
+<link href="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly.min.css" rel="stylesheet">
 
 {{-- tabler.io --}}
 
@@ -28,7 +25,7 @@
 {{-- unpoly compilers --}}
 <script src="{{ asset('js/compilers.js?v=' . filemtime(public_path('js/compilers.js'))) }}" defer></script>
 
-<link href="{{ asset('/css/style.css')}}" rel="stylesheet">
+<link href="{{ asset('/css/style.css') }}" rel="stylesheet">
 
 {{-- additional css --}}
 @yield('css')
