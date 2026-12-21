@@ -1,4 +1,5 @@
-<ul class="nav nav-underline mb-5 mt-2 gap-5">
+<nav class="secondary">
+
     <li class="nav-item">
         <a class="nav-link @if (isset($tab) && $tab == 'homepage') active @endif" href="{{ route('presentation') }}">
             <i class="fas fa-info-circle"></i> <span class="ms-2 d-none d-lg-inline">{{ trans('Presentation') }}</span>
@@ -43,4 +44,4 @@
         </li>
     @endauth
 
-</ul>
+</nav>

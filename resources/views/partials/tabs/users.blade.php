@@ -1,4 +1,4 @@
-<ul class="nav nav-underline mb-5 nav-centered">
+<nav class="secondary">
 
     <li class="nav-item">
         <a class="nav-link @if (isset($tab) && $tab == 'profile') active @endif" href="{{ route('users.show', $user) }}">
@@ -22,4 +22,4 @@
         </li>
     @endcan
 
-</ul>
+</nav>
