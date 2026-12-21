@@ -7,10 +7,10 @@
             <div class="mb-2">
                 <div class="btn-group" role="group">
 
-                    <a class="btn @if ($type == 'list') btn-outline-primary @else btn-primary @endif"
+                    <a class="@if ($type == 'list') btn-outline theme-primary @else btn-solid theme-primary @endif"
                         href="?type=grid"><i class="fa fa-calendar me-2"></i>
                         {{ trans('Grid') }}</a>
-                    <a class="btn @if ($type == 'grid') btn-outline-primary @else btn-primary @endif"
+                    <a class="@if ($type == 'grid') btn-outline theme-primary @else btn-solid theme-primary @endif"
                         href="?type=list"><i class="fa fa-list me-2"></i>
                         {{ trans('List') }}</a>
                 </div>
@@ -24,7 +24,7 @@
     @if ($type == 'grid')
         @can('create-calendarevent', $group)
             <div class="mb-4">
-                <a class="btn btn-primary" href="{{ route('groups.calendarevents.create', $group) }}">
+                <a class="btn-solid theme-primary" href="{{ route('groups.calendarevents.create', $group) }}">
                     {{ trans('Add an event') }}
                 </a>
             </div>

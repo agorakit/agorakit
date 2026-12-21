@@ -10,7 +10,7 @@
         </svg>
     </div>
     <p class="empty-title">{{ trans('There is nothing here...yet!') }}</p>
-    <p class="empty-subtitle text-muted">
-        
+    <p class="empty-subtitle fg-secondary">
+
     </p>
 </div>

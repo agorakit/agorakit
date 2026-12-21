@@ -14,7 +14,7 @@
     </div>
 
     <div class="d-flex justify-content-between">
-        <input class="btn btn-primary" type="submit" value="{{ trans('Create') }}" />
+        <input class="btn-solid theme-primary" type="submit" value="{{ trans('Create') }}" />
         <a class="js-back" href="#" up-dismiss>{{ trans('Cancel') }}</a>
     </div>
 

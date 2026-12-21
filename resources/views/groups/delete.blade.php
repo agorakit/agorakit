@@ -9,8 +9,8 @@
         {!! Form::model($group, ['method' => 'DELETE', 'action' => ['GroupController@destroy', $group]]) !!}
 
     <div class="form-group">
-        <a class="btn btn-secondary" href="{{ route('groups.show', $group) }}">{{ trans('Cancel') }}</a>
-        {!! Form::submit(trans('Click here to confirm'), ['class' => 'btn btn-danger']) !!}
+        <a class="btn-solid theme-secondary" href="{{ route('groups.show', $group) }}">{{ trans('Cancel') }}</a>
+        {!! Form::submit(trans('Click here to confirm'), ['class' => 'btn-solid theme-danger']) !!}
     </div>
 
     {!! Form::close() !!}

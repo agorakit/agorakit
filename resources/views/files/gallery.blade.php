@@ -4,7 +4,7 @@
     <h2>{{ trans('Files in this group') }}
 
         @can('create-file', $group)
-            <a class="btn btn-primary btn-xs" href="{{ route('groups.files.create', $group) }}">
+            <a class="btn-solid theme-primary btn-xs" href="{{ route('groups.files.create', $group) }}">
                 <i class="fa fa-plus"></i>
                 {{ trans('Upload file') }}
             </a>
@@ -13,8 +13,8 @@
     </h2>
 
     <p>
-        <a class="btn btn-primary btn-xs" href="{{ route('groups.files.show', $group) }}">
-            <i class="fa fa-list "></i>
+        <a class="btn-solid theme-primary btn-xs" href="{{ route('groups.files.show', $group) }}">
+            <i class="fa fa-list"></i>
             {{ trans('Show file list') }}</a>
     </p>
 

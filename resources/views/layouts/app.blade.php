@@ -15,29 +15,34 @@
 </head>
 <body>
 <div id="app">
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <nav class="navbar lg:navbar-expand bg-light">
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">
                 {{ config('app.name', 'Laravel') }}
             </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            <button class="navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarSupportedContent"
                     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+            <dialog class="drawer drawer-end" id="navbarSupportedContent" aria-label="Navigation">
+                <div class="drawer-header">
+                    <h5 class="drawer-title">Navigation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body">
                 <ul class="navbar-nav">
                     @if (Auth::guest())
                         <li class="nav-item"><a  href="{{ route('login') }}" class="nav-link">Login</a></li>
                         <li class="nav-item"><a  href="{{ route('register') }}" class="nav-link">Register</a></li>
                     @else
-                        <li class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-bs-toggle="dropdown"
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" id="navbarDropdownMenuLink" data-bs-toggle="menu"
                                aria-haspopup="true" aria-expanded="false">
                                 {{ Auth::user()->name }}
                             </a>
-                            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
-                                <a  href="{{ route('logout') }}" class="dropdown-item"
+                            <div class="menu menu-end" aria-labelledby="navbarDropdownMenuLink">
+                                <a  href="{{ route('logout') }}" class="menu-item"
                                    onclick="event.preventDefault();document.getElementById('logout-form').submit();">
                                     Logout
                                 </a>
@@ -50,7 +55,8 @@
                         </li>
                     @endif
                 </ul>
-            </div>
+                </div>
+            </dialog>
 
         </div>
     </nav>

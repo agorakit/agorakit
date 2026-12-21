@@ -9,7 +9,7 @@
 
 
     <div class="card-body d-flex flex-column">
-        <h5 class="card-title d-flex justify-content-between">
+        <h5 class="d-flex justify-content-between">
             <a href="{{ route('groups.calendarevents.show', [$calendarevent->group, $calendarevent]) }}">
                 {{ $calendarevent->name }}
             </a>

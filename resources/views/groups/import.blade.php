@@ -17,7 +17,7 @@
     </div>
 
     <div class="flex justify-content-between align-items-center my-8">
-        <input class="btn btn-primary" type="submit" value="{{ trans('Import') }}" />
+        <input class="btn-solid theme-primary" type="submit" value="{{ trans('Import') }}" />
         <a class="js-back" href="#" up-dismiss>{{ trans('Cancel') }}</a>
     </div>
 

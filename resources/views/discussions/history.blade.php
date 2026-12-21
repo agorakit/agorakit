@@ -9,6 +9,6 @@
 </p>
   @endforeach
 
-<a  href="{{route('groups.discussions.show', [$group, $discussion])}}#unread" class="btn btn-primary">{{trans('Back to')}} "{{$discussion->name}}"</a>
+<a  href="{{route('groups.discussions.show', [$group, $discussion])}}#unread" class="btn-solid theme-primary">{{trans('Back to')}} "{{$discussion->name}}"</a>
 
 @endsection

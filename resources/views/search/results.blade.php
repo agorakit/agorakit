@@ -50,7 +50,7 @@
 
 
         <div class="form-group">
-            <button class="form-control btn btn-primary" type="submit">{{ trans('Search') }}</button>
+            <button class="form-control btn-solid theme-primary" type="submit">{{ trans('Search') }}</button>
         </div>
 
     </form>

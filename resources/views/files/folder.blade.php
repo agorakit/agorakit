@@ -6,7 +6,7 @@
         <h2>{{trans('Files in this group')}}
 
             @can('create-file', $group)
-                <a class="btn btn-primary btn-xs" href="{{ route('groups.files.create', $group ) }}">
+                <a class="btn-solid theme-primary btn-xs" href="{{ route('groups.files.create', $group ) }}">
                     <i class="fa fa-plus"></i>
                     {{trans('Upload file')}}
                 </a>
@@ -41,12 +41,12 @@
 
                         <td>
                             @can('edit', $file)
-                                <a class="btn btn-primary btn-xs" href="{{ route('groups.files.edit', [$group, $file]) }}"><i class="fa fa-edit"></i>
+                                <a class="btn-solid theme-primary btn-xs" href="{{ route('groups.files.edit', [$group, $file]) }}"><i class="fa fa-edit"></i>
                                     {{trans('Edit')}}</a>
                                 @endcan
 
                                 @can('delete', $file)
-                                    <a class="btn btn-warning btn-xs" href="{{ route('groups.files.deleteconfirm', [$group, $file]) }}"><i class="fa fa-trash"></i>
+                                    <a class="btn-solid theme-warning btn-xs" href="{{ route('groups.files.deleteconfirm', [$group, $file]) }}"><i class="fa fa-trash"></i>
                                         {{trans('Delete')}}</a>
                                     @endcan
 

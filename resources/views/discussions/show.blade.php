@@ -12,11 +12,11 @@
 
             <div class="d-flex">
 
-                <div class="flex-grow-1 ml-4">
+                <div class="flex-grow-1 ms-4">
 
                     <div class="d-flex align-items-center mb-1">
 
-                        <div class="me-md-4 me-2">
+                        <div class="md:me-4 me-2">
                             @include('users.avatar', ['user' => $discussion->user])
                         </div>
                         <h2 class="mb-0 flex-grow-1">
@@ -93,7 +93,7 @@
 
             @can('create-comment', $group)
                 @if ($discussion->isArchived())
-                    <div class="alert alert-info">
+                    <div class="alert alert theme-info">
                         @lang('This discussion is archived, you cannot comment anymore')
                     </div>
                 @else

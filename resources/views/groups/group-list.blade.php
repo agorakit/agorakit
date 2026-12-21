@@ -6,9 +6,9 @@
         <img alt="" class="rounded" src="/images/group.svg" width="150" />
     @endif
 
-    <div class="mx-2 flex-grow ">
+    <div class="mx-2 flex-grow">
 
-        <div class="">
+        <div>
             <a href="{{ route('groups.show', $group) }}">
                 {{ summary($group->name) }}
             </a>
@@ -22,7 +22,7 @@
             </div>
         @endif
 
-        <div class="">
+        <div>
             {{ summary($group->body, 100) }}
         </div>
 

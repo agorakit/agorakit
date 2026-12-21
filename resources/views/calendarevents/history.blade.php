@@ -12,7 +12,7 @@
         </p>
     @endforeach
 
-    <a class="btn btn-primary"
+    <a class="btn-solid theme-primary"
         href="{{ route('groups.calendarevents.show', [$group, $calendarevent]) }}">{{ trans('Back to') }}
         "{{ $calendarevent->name }}"</a>
 @endsection

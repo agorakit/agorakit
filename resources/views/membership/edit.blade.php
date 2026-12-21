@@ -32,7 +32,7 @@
     <div class="mt-5 d-flex justify-content-between align-items-center">
 
         <div class="form-group">
-            {!! Form::submit(trans('Save'), ['class' => 'btn btn-primary']) !!}
+            {!! Form::submit(trans('Save'), ['class' => 'btn-solid theme-primary']) !!}
         </div>
 
         <div>

@@ -1,7 +1,7 @@
- <div class="col-sm-4 col-lg-3">
+ <div class="sm:col-4 lg:col-3">
      <div class="card h-100" up-expand>
          <div class="card-body p-4 text-center">
-             <div class="">
+             <div>
                  <a href="{{ route('users.show', $user) }}">
                      @if (isset($user))
                          <img alt="" class="avatar avatar-xl mb-3 rounded"

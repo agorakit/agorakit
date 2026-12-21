@@ -20,7 +20,7 @@
         @include('discussions.form')
 
         <div class="form-group">
-            {!! Form::submit(trans('Create'), ['class' => 'btn btn-primary']) !!}
+            {!! Form::submit(trans('Create'), ['class' => 'btn-solid theme-primary']) !!}
         </div>
 
         {!! Form::close() !!}
@@ -31,7 +31,7 @@
             @include('discussions.form')
 
             <div class="form-group">
-                <input class="btn btn-primary" name="{{ trans('Create') }}" type="submit" />
+                <input class="btn-solid theme-primary" name="{{ trans('Create') }}" type="submit" />
             </div>
 
         </form>

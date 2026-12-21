@@ -24,7 +24,7 @@
     @endif
 
     <div class="form-group">
-        {!! Form::submit(trans('Create'), ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit(trans('Create'), ['class' => 'btn-solid theme-primary']) !!}
     </div>
 
     @unless ($calendarevent->exists)

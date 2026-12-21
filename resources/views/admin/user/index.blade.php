@@ -55,7 +55,7 @@
                     </td>
 
                     <td>
-                        <a class="btn btn-secondary" href="{{ route('users.edit', $user) }}">{{ trans('Edit') }}</a>
+                        <a class="btn-solid theme-secondary" href="{{ route('users.edit', $user) }}">{{ trans('Edit') }}</a>
                     </td>
 
                 </tr>

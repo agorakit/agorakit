@@ -21,7 +21,7 @@
 </div>
 
 <div class="form-group">
-    {!! Form::submit(trans('Reply'), ['class' => 'btn btn-primary']) !!}
+    {!! Form::submit(trans('Reply'), ['class' => 'btn-solid theme-primary']) !!}
 </div>
 
 {!! Form::close() !!}

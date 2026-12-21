@@ -9,7 +9,7 @@
 
     {{-- @if ($file->hasChildren())
 
-<div class=" alert alert-info primary">This file contains the following items :
+<div class="alert alert theme-info primary">This file contains the following items :
 @foreach ($file->children as $file)
 <div>@include('files.button')</div>
 @endforeach
@@ -28,10 +28,10 @@
 
     <div class="flex justify-content-between mt-5">
         <div class="form-group">
-            {!! Form::submit(trans('Delete'), ['class' => 'btn btn-danger']) !!}
+            {!! Form::submit(trans('Delete'), ['class' => 'btn-solid theme-danger']) !!}
         </div>
         <div>
-            <a class="btn btn-link js-back" up-dismiss up-dismiss>{{ trans('Cancel') }}</a>
+            <a class="btn-link js-back" up-dismiss up-dismiss>{{ trans('Cancel') }}</a>
         </div>
     </div>
 

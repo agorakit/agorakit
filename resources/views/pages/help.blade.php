@@ -4,7 +4,7 @@
     @auth
         @if (Auth::user()->isAdmin())
             <div class="mb-4 d-flex justify-end">
-                <a class="btn btn-primary" href="{{ url('/admin/settings') }}">
+                <a class="btn-solid theme-primary" href="{{ url('/admin/settings') }}">
                     <i class="fa fa-cog me-2"></i>{{ trans('Settings') }}
                 </a>
             </div>

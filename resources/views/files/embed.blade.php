@@ -10,24 +10,24 @@ style="width: 3rem; height: 3rem" class="rounded">
 {{ $file->name }}
 </a>
 </div>
-<div class="text-secondary d-flex flex-wrap gap-2">
+<div class="fg-secondary d-flex flex-wrap gap-2">
 
-<div class="">
+<div>
 <i class="fa fa-user-circle"></i> {{ $file->user->name }}
 </div>
 
-<div class="">
+<div>
 <i class="fa fa-clock-o"></i> {{ $file->updated_at }}
 
 </div>
 
-<div class="">
+<div>
 @if ($file->isFile())
 <i class="fa fa-database"></i> {{ sizeForHumans($file->filesize) }}
 @endif
 </div>
 
-<div class="">
+<div>
 @if ($file->isLink())
 <i class="fas fa-link"></i> {{ $file->path }}
 @endif

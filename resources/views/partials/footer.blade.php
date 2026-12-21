@@ -1,4 +1,4 @@
- <footer class="text-center my-6 text-secondary">
+ <footer class="text-center my-6 fg-secondary">
      {{ trans('Made with') }}
      <a href="https://www.agorakit.org">Agorakit ({{ config('agorakit.version') }})</a>
      - <a href="{{ request()->fullUrlWithQuery(['embed' => 1]) }}">{{ trans('Embed this page') }}</a>

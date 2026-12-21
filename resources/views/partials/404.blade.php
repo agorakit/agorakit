@@ -3,11 +3,11 @@
         <div class="empty">
             <div class="empty-header">404</div>
             <p class="empty-title"> {{ trans('There is nothing here...yet!') }}</p>
-            <p class="empty-subtitle text-secondary">
+            <p class="empty-subtitle fg-secondary">
                 {{ trans('') }}
             </p>
             <div class="empty-action">
-                <a class="btn btn-primary" href="/">
+                <a class="btn-solid theme-primary" href="/">
                     <!-- Download SVG icon from http://tabler-icons.io/i/arrow-left -->
                     <svg class="icon" fill="none" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">

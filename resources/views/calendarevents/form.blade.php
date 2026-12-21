@@ -31,11 +31,13 @@
         <i class="fas fa-info-circle"></i>
         {{ trans('You can make this element public even if your group is private. In this case everyone will be able to see this element without being member.') }}
     </div>
-    <label class="form-check form-switch" for="is-public">
-        <input @if (isset($calendarevent) && $calendarevent->isPublic()) checked=checked @endif class="form-check-input" id="is-public"
-            name="visibility" type="checkbox">
-        <span>{{ trans('Public') }}</span>
-    </label>
+    <div class="form-field">
+        <div class="switch">
+            <input @if (isset($calendarevent) && $calendarevent->isPublic()) checked=checked @endif id="is-public"
+                name="visibility" role="switch" switch type="checkbox">
+        </div>
+        <label for="is-public">{{ trans('Public') }}</label>
+    </div>
 </div>
 
 @include('partials.tags_input')

@@ -1,9 +1,9 @@
-<div class="">
+<div>
     @auth
         @if (isset($group))
             <div class="d-flex justify-content-between mb-2">
                 @can('create-calendarevent', $group)
-                    <a class="btn btn-primary" href="{{ route('groups.calendarevents.create', $group) }}">
+                    <a class="btn-solid theme-primary" href="{{ route('groups.calendarevents.create', $group) }}">
                         {{ trans('Add an event') }}
                     </a>
                 @endcan
@@ -21,7 +21,7 @@
     <div class="mt-4 row row-cards">
 
         @forelse($calendarevents as $calendarevent)
-            <div class="col-sm-6 col-lg-4">
+            <div class="sm:col-6 lg:col-4">
                 @include('calendarevents.calendarevent')
             </div>
         @empty

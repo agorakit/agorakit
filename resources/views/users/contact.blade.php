@@ -14,14 +14,13 @@
         {!! Form::textarea('body', null, ['class' => 'form-control', 'required']) !!}
     </div>
 
-    <div class="form-check">
-        <input checked="checked" class="form-check-input" id="reveal_email" name="reveal_email" type="checkbox">
-        <label class="form-check-label"
-            for="reveal_email">{{ trans('Reveal my email to this user so we can communicate by email') }}</label>
+    <div class="form-field">
+        <input checked="checked" class="check" id="reveal_email" name="reveal_email" type="checkbox">
+        <label for="reveal_email">{{ trans('Reveal my email to this user so we can communicate by email') }}</label>
     </div>
 
     <div class="form-group mt-4">
-        {!! Form::submit(trans('send'), ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit(trans('send'), ['class' => 'btn-solid theme-primary']) !!}
     </div>
 
     {!! Form::close() !!}

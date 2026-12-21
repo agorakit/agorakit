@@ -3,7 +3,7 @@
 @section('content')
     <div class="d-flex flex-wrap gap-2 justify-content-between">
         <div>
-            <a class="btn btn-primary" href="{{ route('discussions.create') }}">
+            <a class="btn-solid theme-primary" href="{{ route('discussions.create') }}">
                 {{ trans('Start a new discussion') }}
             </a>
         </div>
@@ -19,7 +19,7 @@
         {!! $discussions->render() !!}
     </div>
 
-    <div class="mt-16 text-secondary">
-        <a class="btn btn-secondary" href="{{ route('discussions.feed') }}"><i class="fas fa-rss"></i> RSS</a>
+    <div class="mt-16 fg-secondary">
+        <a class="btn-solid theme-secondary" href="{{ route('discussions.feed') }}"><i class="fas fa-rss"></i> RSS</a>
     </div>
 @endsection
