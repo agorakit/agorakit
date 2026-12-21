@@ -1,0 +1,33 @@
+.group-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+}
+
+.group-list .group :any-link {
+    text-decoration: none;
+    color: var(--dark-gray);
+}
+
+
+.group-list .group .cover {
+    border-radius: var(--rounded) var(--rounded) 0 0;
+}
+
+
+.group-list .group {
+    border: 1px solid var(--lighter-gray);
+    border-radius: var(--rounded);
+}
+
+.group-list .group .presentation {
+    padding: 1rem;
+
+}
+
+.group .meta {
+    padding: 1rem;
+    display: flex;
+    font-size: var(--small-text);
+    gap: 1rem;
+}

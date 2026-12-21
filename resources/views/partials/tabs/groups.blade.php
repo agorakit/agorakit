@@ -2,99 +2,80 @@
 
 <nav class="secondary">
 
-    <li class="nav-item">
-        <a class="nav-link @if (isset($tab) && $tab == 'home') active @endif" href="{{ route('groups.show', $group) }}">
-            <i class="fa fa-info-circle me-2"></i>
-            <span class="d-none d-sm-inline">{{ trans('Home') }}</span>
-        </a>
-    </li>
+    <a class="nav-link @if (isset($tab) && $tab == 'home') active @endif" href="{{ route('groups.show', $group) }}">
+        <i class="fa fa-info-circle me-2"></i>
+        <span class="d-none d-sm-inline">{{ trans('Home') }}</span>
+    </a>
 
     @if ($group->getSetting('module_discussion', true) == true)
         @can('viewDiscussions', $group)
-            <li class="nav-item">
-                <a class="nav-link @if (isset($tab) && $tab == 'discussions') active @endif" href="{{ route('groups.discussions.index', $group) }}">
-                    <i class="fa fa-comments me-2"></i>
-                    <span class="d-none d-sm-inline">{{ trans('Discussions') }}</span>
-                </a>
-            </li>
+            <a class="nav-link @if (isset($tab) && $tab == 'discussions') active @endif" href="{{ route('groups.discussions.index', $group) }}">
+                <i class="fa fa-comments me-2"></i>
+                <span class="d-none d-sm-inline">{{ trans('Discussions') }}</span>
+            </a>
         @endcan
     @endif
 
     @if ($group->getSetting('module_calendarevent', true) == true)
         @can('viewCalendarEvents', $group)
-            <li class="nav-item">
-                <a class="nav-link @if (isset($tab) && $tab == 'calendarevents') active @endif" href="{{ route('groups.calendarevents.index', $group) }}">
-                    <i class="fa fa-calendar me-2"></i>
-                    <span class="d-none d-sm-inline">{{ trans('Calendar') }}</span>
-                </a>
-            </li>
+            <a class="nav-link @if (isset($tab) && $tab == 'calendarevents') active @endif" href="{{ route('groups.calendarevents.index', $group) }}">
+                <i class="fa fa-calendar me-2"></i>
+                <span class="d-none d-sm-inline">{{ trans('Calendar') }}</span>
+            </a>
         @endcan
     @endif
 
     @if ($group->getSetting('module_file', true) == true)
         @can('viewFiles', $group)
-            <li class="nav-item">
-                <a class="nav-link @if (isset($tab) && $tab == 'files') active @endif" href="{{ route('groups.files.show', $group) }}">
-                    <i class="fa fa-files-o  me-2"></i>
-                    <span class="d-none d-sm-inline">{{ trans('Files') }}</span>
-                </a>
-            </li>
+            <a class="nav-link @if (isset($tab) && $tab == 'files') active @endif" href="{{ route('groups.files.show', $group) }}">
+                <i class="fa fa-files-o  me-2"></i>
+                <span class="d-none d-sm-inline">{{ trans('Files') }}</span>
+            </a>
         @endcan
     @endif
 
     @if ($group->getSetting('module_member', true) == true)
         @can('viewMembers', $group)
-            <li class="nav-item">
-                <a class="nav-link @if (isset($tab) && $tab == 'users') active @endif" href="{{ route('groups.users.index', $group) }}">
-                    <i class="fa fa-users me-2"></i>
-                    <span class="d-none d-sm-inline">{{ trans('Members') }}</span>
-                </a>
-            </li>
+            <a class="nav-link @if (isset($tab) && $tab == 'users') active @endif" href="{{ route('groups.users.index', $group) }}">
+                <i class="fa fa-users me-2"></i>
+                <span class="d-none d-sm-inline">{{ trans('Members') }}</span>
+            </a>
         @endcan
     @endif
 
     @if ($group->getSetting('module_map', true) == true)
         @can('viewMembers', $group)
-            <li class="nav-item">
-                <a class="nav-link @if (isset($tab) && $tab == 'map') active @endif" href="{{ route('groups.map', $group) }}">
-                    <i class="fa fa-map-marker me-2"></i>
-                    <span class="d-none d-sm-inline">{{ trans('Map') }}</span>
-                </a>
-            </li>
+            <a class="nav-link @if (isset($tab) && $tab == 'map') active @endif" href="{{ route('groups.map', $group) }}">
+                <i class="fa fa-map-marker me-2"></i>
+                <span class="d-none d-sm-inline">{{ trans('Map') }}</span>
+            </a>
         @endcan
     @endif
 
     @if ($group->getSetting('module_custom_name'))
         @if ($group->isMember())
-            <li class="nav-item">
-                <a class="nav-link @if (isset($tab) && $tab == 'custom') active @endif" href="{{ route('groups.modules.show', $group) }}">
-                    <i class="fa {{ $group->getSetting('module_custom_icon') }} sm:hidden"></i class="hidden me-2">
-                    <span class="d-none d-sm-inline">{{ $group->getSetting('module_custom_name') }}</span>
-                </a>
-            </li>
+            <a class="nav-link @if (isset($tab) && $tab == 'custom') active @endif" href="{{ route('groups.modules.show', $group) }}">
+                <i class="fa {{ $group->getSetting('module_custom_icon') }} sm:hidden"></i class="hidden me-2">
+                <span class="d-none d-sm-inline">{{ $group->getSetting('module_custom_name') }}</span>
+            </a>
         @endif
     @endif
 
     @if ($group->isMember())
-        <li class="nav-item">
-            <a class="nav-link @if (isset($tab) && $tab == 'preferences') active @endif" href="{{ route('groups.users.edit', $group) }}">
-                <i class="fa fa-bell-o me-2"></i>
-                <span class="d-none d-sm-inline">{{ trans('Preferences') }}</span>
-            </a>
-        </li>
+        <a class="nav-link @if (isset($tab) && $tab == 'preferences') active @endif" href="{{ route('groups.users.edit', $group) }}">
+            <i class="fa fa-bell-o me-2"></i>
+            <span class="d-none d-sm-inline">{{ trans('Preferences') }}</span>
+        </a>
     @else
-        <li class="nav-item">
-            <a class="nav-link @if (isset($tab) && $tab == 'settings') active @endif" href="{{ route('groups.users.create', $group) }}"
-                up-layer="new">
-                <i class="fa fa-sign-in me-2"></i>
-                <span class="d-none d-sm-inline">{{ trans('Join') }}</span>
-            </a>
-        </li>
+        <a class="nav-link @if (isset($tab) && $tab == 'settings') active @endif" href="{{ route('groups.users.create', $group) }}"
+            up-layer="new">
+            <i class="fa fa-sign-in me-2"></i>
+            <span class="d-none d-sm-inline">{{ trans('Join') }}</span>
+        </a>
     @endif
 
     @can('administer', $group)
         <li class="nav-item dropdown">
-
             <a aria-controls="admin-contents" aria-expanded="false"
                 class=" nav-link dropdown-toggle  @if (isset($tab) && $tab == 'admin') active @endif" data-bs-toggle="dropdown" href="#"
                 id="admin">
@@ -129,7 +110,6 @@
                     <i class="fa fa-trash me-2"></i> @lang('Delete group')
                 </a>
             </div>
-        </li>
-    @endcan
+        @endcan
 
 </nav>
