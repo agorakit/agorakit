@@ -6,3 +6,13 @@ nav,
     display: flex;
     list-style: none;
 }
+
+nav>.logo {
+    display: flex;
+    align-items: center;
+
+}
+
+nav .active {
+    border-bottom: 3px solid black;
+}
