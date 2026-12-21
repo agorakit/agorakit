@@ -42,8 +42,14 @@ trait HasCover
             } elseif ($this instanceof User) {
                 $path =  'users/' . $this->id  . '/';
             } elseif ($this instanceof File) {
+                if (!$this->group) {
+                    return false;
+                }
                 $path =  'groups/' . $this->group->id . '/files/' . $this->id . '/';
             } elseif ($this instanceof CalendarEvent) {
+                if (!$this->group) {
+                    return false;
+                }
                 $path =  'groups/' . $this->group->id . '/calendarevents/' . $this->id . '/';
             } else {
                 $path = false;
@@ -60,7 +66,11 @@ trait HasCover
      */
     public function hasCover()
     {
-        return Storage::exists($this->getCoverPath() . 'cover.jpg');
+        if ($this->getCoverPath()) {
+            return Storage::exists($this->getCoverPath() . 'cover.jpg');
+        } else {
+            return false;
+        }
     }
 
     /**
@@ -68,12 +78,14 @@ trait HasCover
      */
     public function getCover($size = 'medium')
     {
-        if (in_array($size, $this->sizes)) {
-            if (Storage::exists($this->getCoverPath() . $size . '.jpg')) {
-                return response()->file(Storage::path($this->getCoverPath() . $size . '.jpg'));
-            } else {
-                $this->generateThumbnails();
-                return response()->file(Storage::path($this->getCoverPath() . $size . '.jpg'));
+        if ($this->hasCover()) {
+            if (in_array($size, $this->sizes)) {
+                if (Storage::exists($this->getCoverPath() . $size . '.jpg')) {
+                    return response()->file(Storage::path($this->getCoverPath() . $size . '.jpg'));
+                } else {
+                    $this->generateThumbnails();
+                    return response()->file(Storage::path($this->getCoverPath() . $size . '.jpg'));
+                }
             }
         }
         return abort(404);
