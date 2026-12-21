@@ -71,13 +71,13 @@ class GroupCalendarEventController extends Controller
                 ->with('title', $group->name . ' - ' . trans('Calendar'))
                 ->with('calendarevents', $calendarevents)
                 ->with('group', $group)
-                ->with('tab', 'calendarevent');
+                ->with('tab', 'calendarevents');
         }
 
         return view('calendarevents.index')
             ->with('type', 'grid')
             ->with('group', $group)
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     public function indexJson(Request $request, Group $group)
