@@ -1,4 +1,4 @@
-<div class="discussion-list" up-expand>
+<div class="discussion-list">
 
     @if ($discussion->user)
         <div class="avatar">
@@ -19,7 +19,7 @@
                 @endif
             </a>
         </div>
-        
+
         <div class="summary">
             {{ summary($discussion->body, 150) }}
         </div>
@@ -50,13 +50,13 @@
             <i class="fas fa-thumbtack" title="{{ trans('Pinned') }}"></i>
         </div>
     @endif
-    
-        @if ($discussion->unReadCount() > 0)
-            <div class="unread">
-                {{ $discussion->unReadCount() }}
-            </div>
-        @endif
-    
+
+    @if ($discussion->unReadCount() > 0)
+        <div class="unread">
+            {{ $discussion->unReadCount() }}
+        </div>
+    @endif
+
     @include('discussions.dropdown')
 
 </div>

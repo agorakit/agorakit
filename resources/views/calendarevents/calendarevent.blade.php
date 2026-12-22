@@ -1,12 +1,10 @@
-<div class="card card-sm h-100" id="event-{{ $calendarevent->id }}" up-expand>
+<div class="card card-sm h-100" id="event-{{ $calendarevent->id }}">
 
     @if ($calendarevent->hasCover())
-        <img alt="event cover" class="card-img-top"
-            src="{{ route('calendarevents.cover', [$calendarevent, 'medium']) }}" />
+        <img alt="event cover" class="card-img-top" src="{{ route('calendarevents.cover', [$calendarevent, 'medium']) }}" />
     @else
         <img alt="" class="card-img-top" src="/images/group.svg" />
     @endif
-
 
     <div class="card-body d-flex flex-column">
         <h5 class="card-title d-flex justify-content-between">
@@ -23,8 +21,6 @@
                 {{ $calendarevent->stop->isoFormat('ll') }}
             @endif
         </h6>
-
-
 
         <div class="mb-2">
             {{ summary($calendarevent->body) }}
@@ -59,7 +55,6 @@
                 </div>
             @endif
         </div>
-
 
         <div class="mt-auto" id="participate-{{ $calendarevent->id }}">
             @if ($calendarevent->attending->count() > 0)
