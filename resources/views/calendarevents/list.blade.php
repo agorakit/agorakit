@@ -1,4 +1,4 @@
-<div class="">
+<div class="toolbox">
     @auth
         @if (isset($group))
             <div class="d-flex justify-content-between mb-2">
@@ -8,25 +8,25 @@
                     </a>
                 @endcan
 
-                <form action="{{ route('groups.calendarevents.index', $group) }}" method="GET" role="search" up-autosubmit
-                    up-target=".events" up-watch-delay="500">
-                    <input aria-label="Search" class="form-control" name="search" placeholder="{{ trans('Search') }}..."
-                        type="text" value="{{ Request::get('search') }}">
+                <form action="{{ route('groups.calendarevents.index', $group) }}" method="GET" role="search" up-autosubmit up-target=".events"
+                    up-watch-delay="500">
+                    <input aria-label="Search" class="form-control" name="search" placeholder="{{ trans('Search') }}..." type="text"
+                        value="{{ Request::get('search') }}">
                 </form>
 
             </div>
         @endif
     @endauth
+</div>
 
-    <div class="mt-4 row row-cards">
-
-        @forelse($calendarevents as $calendarevent)
-            <div class="col-sm-6 col-lg-4">
-                @include('calendarevents.calendarevent')
-            </div>
-        @empty
-            @include('partials.empty')
-        @endforelse
-    </div>
+<div class="calendarevent-list">
+    @forelse($calendarevents as $calendarevent)
+        <div class="col-sm-6 col-lg-4">
+            @include('calendarevents.calendarevent')
+        </div>
+    @empty
+        @include('partials.empty')
+    @endforelse
+</div>
 
 </div>

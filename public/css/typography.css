@@ -5,9 +5,9 @@ h4,
 h5,
 h6 {
     color: var(--dark-gray);
-    font-weight: 200;
+    font-weight: 300;
 }
 
 body {
-    font-weight: 300;
+    font-weight: 400;
 }

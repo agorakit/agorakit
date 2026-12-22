@@ -172,7 +172,7 @@ class GroupCalendarEventController extends Controller
             ->with('newTagsAllowed', $calendarevent->areNewTagsAllowed())
             ->with('listedLocation', null)
             ->with('listedLocations', $this->getListedLocations($calendarevent->group))
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     /**
@@ -321,7 +321,7 @@ class GroupCalendarEventController extends Controller
             ->with('calendarevent', $calendarevent)
             ->with('model', $calendarevent)
             ->with('group', $group)
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     /**
@@ -348,7 +348,7 @@ class GroupCalendarEventController extends Controller
             ->with('selectedTags', $calendarevent->getSelectedTags())
             ->with('listedLocation', $listed_location)
             ->with('listedLocations', $this->getListedLocations($group))
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 
     /**
@@ -491,6 +491,6 @@ class GroupCalendarEventController extends Controller
         return view('calendarevents.history')
             ->with('group', $group)
             ->with('calendarevent', $calendarevent)
-            ->with('tab', 'calendarevent');
+            ->with('tab', 'calendarevents');
     }
 }
