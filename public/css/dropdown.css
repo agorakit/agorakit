@@ -42,8 +42,7 @@ details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"]) 
     z-index: 10;
     width: 100%;
     min-width: fit-content;
-    margin: 0;
-    margin-top: 0px;
+    margin-top: 0.5rem;
     border-radius: var(--rounded);
     background-color: var(--white);
 
@@ -65,8 +64,6 @@ details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"])>
 }
 
 details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"])>li:hover {
-    padding-inline: 0.5rem;
-    padding-block: 0.2rem;
     background-color: var(--lighter-gray);
 }
 

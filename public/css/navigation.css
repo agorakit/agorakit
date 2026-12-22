@@ -9,7 +9,7 @@ nav.primary {
     justify-content: space-between;
 }
 
-nav :any-link {
+nav :any-link, nav * {
     text-decoration: none;
     color: var(--dark-gray)
 }
