@@ -5,6 +5,7 @@ details:has(> summary[aria-haspopup="menu"]) {
 
 details {
     display: block;
+
 }
 
 
@@ -31,21 +32,22 @@ details>summary {
 }
 
 /* Menu when it is open */
-details:has(> summary[aria-haspopup="menu"])[open]>summary+ul[role="menu"] {
+details:has(> summary[aria-haspopup="menu"])[open]>summary+[role="menu"] {
     opacity: 1;
     transform: scaleY(1);
     /*border: 1px solid red;*/
 }
 
 /* Menu when it is closed */
-details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"]) {
+details:has(> summary[aria-haspopup="menu"])> :where(summary + [role="menu"]) {
+
     z-index: 10;
     width: 100%;
     min-width: fit-content;
     margin-top: 0.5rem;
     border-radius: var(--rounded);
     background-color: var(--white);
-
+    border: 1px solid var(--light-gray);
     color: var(--black);
     white-space: nowrap;
     opacity: 0;
@@ -53,17 +55,24 @@ details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"]) 
     padding: 0;
     display: flex;
     position: absolute;
-    inset-inline-start: 0;
+    box-shadow: var(--shadow);
 }
 
 
-details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"])>li {
+details:has(> summary[aria-haspopup="menu"])> :where(summary + [role="menu"])>* {
     padding-inline: 0.5rem;
     padding-block: 0.2rem;
+    text-decoration: none;
     list-style: none;
+    display: block;
+    color: var(--dark-gray);
 }
 
-details:has(> summary[aria-haspopup="menu"])> :where(summary + ul[role="menu"])>li:hover {
+.menu-right {
+    right: 0;
+}
+
+details:has(> summary[aria-haspopup="menu"])> :where(summary + [role="menu"])>*:hover {
     background-color: var(--lighter-gray);
 }
 
