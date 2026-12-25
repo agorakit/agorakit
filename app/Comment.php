@@ -89,13 +89,15 @@ class Comment extends Model
      */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(\App\User::class)->withTrashed();
+        return $this->belongsTo(\App\User::class)->withTrashed()->withDefault(
+            User::getAnonymousUser()
+        );
     }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\MorphMany<Reaction, $this>
      */
-    public function reactions() : \Illuminate\Database\Eloquent\Relations\MorphMany
+    public function reactions(): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(Reaction::class, 'reactable');
     }
