@@ -13,18 +13,15 @@
 <link href="{{ asset('/fonts/fontawesome/css/all.min.css') }}" rel="stylesheet">
 <link href="{{ asset('/fonts/fontawesome/css/v4-shims.min.css') }}" rel="stylesheet">
 
-{{-- Nunito webfont --}}
-<link href="{{ asset('/fonts/nunito/stylesheet.css') }}" rel="stylesheet">
-
 {{-- unpoly --}}
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly-migrate.min.js" defer></script>
-<link href="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly-bootstrap5.min.css" rel="stylesheet">
 
 {{-- tabler.io --}}
-<link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.1.1/dist/css/tabler.min.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.1.1/dist/js/tabler.min.js"></script>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"
+    integrity="sha384-/ea2u2a05L5X2HeqqL2ko3ZiUjGPXUttHj30rZ+RegStzVOyUTgHIBFs23OAoEZJ" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/js/tabler.min.js"
+    integrity="sha384-HD9AMGO2KW+tR+x5thD4GBig4+YkgIsWyvJ4ee6gVQ1Se6vp47lpPHCsVWEtsfuc" crossorigin="anonymous"></script>
 
 {{-- unpoly compilers --}}
 <script src="{{ asset('js/compilers.js?v=' . filemtime(public_path('js/compilers.js'))) }}" defer></script>
