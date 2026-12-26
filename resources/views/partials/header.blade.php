@@ -14,8 +14,10 @@
 <link href="{{ asset('/fonts/fontawesome/css/v4-shims.min.css') }}" rel="stylesheet">
 
 {{-- unpoly --}}
-<script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly-migrate.min.js" defer></script>
+<link href="https://cdn.jsdelivr.net/npm/unpoly@3.15.0/unpoly.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/unpoly@3.15.0/unpoly.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/unpoly@3.15.0/unpoly-migrate.min.js" defer></script>
+
 
 {{-- tabler.io --}}
 <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"
