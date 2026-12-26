@@ -15,6 +15,7 @@
 
 {{-- unpoly --}}
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly.min.js" defer></script>
+<link href="https://cdn.jsdelivr.net/npm/unpoly@3.15.0/unpoly.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.8.0/unpoly-migrate.min.js" defer></script>
 
 {{-- tabler.io --}}
