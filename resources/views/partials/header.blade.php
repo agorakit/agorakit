@@ -18,6 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.15.0/unpoly.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/unpoly@3.15.0/unpoly-migrate.min.js" defer></script>
 
+
 {{-- tabler.io --}}
 <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"
     integrity="sha384-/ea2u2a05L5X2HeqqL2ko3ZiUjGPXUttHj30rZ+RegStzVOyUTgHIBFs23OAoEZJ" rel="stylesheet" />

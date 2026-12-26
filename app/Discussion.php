@@ -165,7 +165,9 @@ class Discussion extends Model
      */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(\App\User::class)->withTrashed();
+        return $this->belongsTo(\App\User::class)->withTrashed()->withDefault(
+            User::getAnonymousUser()
+        );
     }
 
     /**

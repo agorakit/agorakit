@@ -498,18 +498,23 @@ class User extends Authenticatable
         return route('users.show', [$this]);
     }
 
-    // create and return an anonymous user
-    // TODO refactor this to use a user service layer or something
+    // create and return an anonymous user, cached
     public static function getAnonymousUser()
     {
-        $anonymous = \App\User::firstOrNew(['email' => 'anonymous@agorakit.localhost']);
-        if ($anonymous->exists()) {
+
+        static $anonymous = null;
+        if ($anonymous !== null) {
             return $anonymous;
         }
+
+        $anonymous = \App\User::firstOrNew(['email' => 'anonymous@agorakit.localhost']);
+        if ($anonymous->exists) {
+            return $anonymous;
+        }
+
         $anonymous->name = 'Anonymous';
         $anonymous->body = 'Anonymous is a system user';
         $anonymous->verified = 1;
-
         $anonymous->save();
 
         return $anonymous;
