@@ -9,15 +9,21 @@ use Auth;
 use Illuminate\Http\Request;
 
 /**
- * This controller is curently unused and will at some point allow user to react to comments (+1 -1 ...).
+ * This controller allows users to react to discussions and comments with an emoji
  */
 class ReactionController extends Controller
 {
     /**
      * Adds a reaction to the $model for the current user
+     * The emoji comes from the url, or from the form for any other emoji
      */
-    public function react(Request $request, $model, $id, $reaction)
+    public function react(Request $request, $model, $id, $reaction = null)
     {
+        $reaction = trim($reaction ?? $request->string('reaction'));
+
+        if (!Reaction::isEmoji($reaction)) {
+            return redirect()->back()->withErrors(trans('Please pick a single emoji'));
+        }
 
         if ($model == 'comment') {
             $model = Comment::findOrFail($id);
