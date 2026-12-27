@@ -175,6 +175,7 @@ Route::group(['middleware' => ['web']], function () {
 
     // Reactions on models
     Route::get('reactions/react/{model}/{id}/{reaction}', 'ReactionController@react')->name('reaction.react');
+    Route::post('reactions/react/{model}/{id}', 'ReactionController@react')->name('reaction.store');
     Route::get('reactions/unreact/{model}/{id}', 'ReactionController@unReact')->name('reaction.unreact');
 
     // Notifications
