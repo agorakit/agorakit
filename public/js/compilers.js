@@ -15,11 +15,11 @@ up.link.config.followSelectors.push('a[href]')
 //up.viewport.config.revealTop = true
 
 // bad response time is faster than default. Considered bad after 200 msecs
-up.network.config.badResponseTime = 200
+up.network.config.lateDelay = 200
 
 up.network.config.progressBar = true
-up.fragment.config.runScripts = true
-up.history.config.updateMetaTags = true
+up.script.config.scriptElementPolicy = "auto"
+
 
 // JS script loader, taken from : https://makandracards.com/makandra/52361-unpoly-loading-large-libraries-on-demand
 let jsLoaded = {};
@@ -180,11 +180,11 @@ up.compiler('.wysiwyg', async function (element, data) {
 			['view', ['codeview', 'help']]
 		],
 
-        styleTags: [
-            'p',
-            { title: 'Blockquote', tag: 'blockquote', value: 'blockquote' },
-            'pre', 'h2', 'h3', 'h4'
-        ],
+		styleTags: [
+			'p',
+			{ title: 'Blockquote', tag: 'blockquote', value: 'blockquote' },
+			'pre', 'h2', 'h3', 'h4'
+		],
 
 		// this is the main call back to upload a file (image or anything else with summernote)
 		// multiple files can be uploaded at once
@@ -296,7 +296,7 @@ up.compiler('.js-calendar', async function (element, data) {
 				var start = new Date(info.start.getTime() - (info.start.getTimezoneOffset() * 60000)).toISOString();
 				var stop = new Date(info.end.getTime() - (info.end.getTimezoneOffset() * 60000)).toISOString();
 				url = create_url + '?start=' + start + '&stop=' + stop
-				up.navigate({ url: url, layer: 'new',  size: 'cover' });
+				up.navigate({ url: url, layer: 'new', size: 'cover' });
 			}
 		},
 
