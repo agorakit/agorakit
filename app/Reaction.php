@@ -4,6 +4,7 @@ namespace App;
 
 use Auth;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Watson\Validating\ValidatingTrait;
 
 /**
@@ -42,10 +43,82 @@ class Reaction extends Model
         'type' => 'required',
     ];
 
+    /**
+     * Reactions used to be stored under these names.
+     * They can still be found in old exports and in customized settings.
+     */
+    public const LEGACY_NAMES = [
+        'plusone' => '👍',
+        'minusone' => '👎',
+        'laugh' => '😄',
+        'confused' => '😕',
+        'heart' => '❤️',
+        'hooray' => '🎉',
+        'rocket' => '🚀',
+        'eyes' => '👀',
+    ];
+
+    /**
+     * The emoji proposed first in the UI
+     */
+    public static function suggestions(): array
+    {
+        return array_map(
+            fn ($emoji) => self::LEGACY_NAMES[$emoji] ?? $emoji,
+            setting()->getArray('reactions')
+        );
+    }
+
+    /**
+     * The reactions of a model grouped by emoji, ready to show in the UI
+     *
+     * @return Collection<string, array{count: int, names: string, mine: bool, url: string}>
+     */
+    public static function summary(Discussion|Comment $model): Collection
+    {
+        return $model->reactions->loadMissing('user')->filter->user->groupBy('type')
+            ->map(function ($reactions, $emoji) use ($model) {
+                $mine = Auth::check() && $reactions->contains('user_id', Auth::id());
+                $target = ['model' => $model->modelName, 'id' => $model->id];
+
+                return [
+                    'count' => $reactions->count(),
+                    'names' => $reactions->pluck('user.name')->join(', '),
+                    'mine' => $mine,
+                    // clicking your own reaction removes it, clicking another one joins it
+                    'url' => $mine
+                        ? route('reaction.unreact', $target)
+                        : route('reaction.react', $target + ['reaction' => $emoji]),
+                ];
+            });
+    }
+
+    /**
+     * Whether the text is exactly one emoji: a flag, a keycap, or a pictogram with
+     * its optional skin tone, tags and joined pictograms (👩🏽‍💻 is one emoji)
+     */
+    public static function isEmoji(?string $text): bool
+    {
+        return mb_strlen((string) $text) <= 20 && preg_match(
+            '/^(?:\p{Regional_Indicator}{2}'
+            . '|[0-9#*]\x{FE0F}?\x{20E3}'
+            . '|\p{Extended_Pictographic}[\x{FE0F}\x{1F3FB}-\x{1F3FF}]?(?:[\x{E0020}-\x{E007E}]+\x{E007F})?'
+            . '(?:\x{200D}\p{Extended_Pictographic}[\x{FE0F}\x{1F3FB}-\x{1F3FF}]?)*)$/Du',
+            (string) $text
+        ) === 1;
+    }
+
+    /**
+     * Turns the old names into emoji, for example when an old export is imported
+     */
+    public function setTypeAttribute(?string $type): void
+    {
+        $this->attributes['type'] = self::LEGACY_NAMES[$type] ?? $type;
+    }
 
     /**
      * Adds a reaction to any model
-     * $reaction_type must be one of the allowed reactions in config
+     * $reaction_type must be a single emoji
      */
     public static function reactTo($model, $reaction_type)
     {
@@ -55,11 +128,7 @@ class Reaction extends Model
             'user_id'     => Auth::id(),
         ]);
 
-        if (in_array($reaction_type, setting()->getArray('reactions'))) {
-            $reaction->type = $reaction_type;
-        } else {
-            abort(500, 'invalid reaction type, check config');
-        }
+        $reaction->type = $reaction_type;
 
         return $reaction->save();
     }

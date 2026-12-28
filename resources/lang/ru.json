@@ -1080,5 +1080,8 @@
     "Here are the latest news from": "Вот свежие новости из",
     "Upcoming events": "Ближайшие мероприятия",
     "You cannot remove you as admin since you are the unique admin. Promote someone else as admin first.": "Вы не можете снять с себя права администратора, так как вы единственный администратор. Сначала назначьте администратором кого-то другого.",
-    "If you want to join this group, click here": "Если вы хотите присоединиться к этой группе, нажмите здесь"
+    "If you want to join this group, click here": "Если вы хотите присоединиться к этой группе, нажмите здесь",
+    "Add a reaction": "Добавить реакцию",
+    "Any other emoji": "Любой другой эмодзи",
+    "Please pick a single emoji": "Пожалуйста, выберите один эмодзи"
 }
