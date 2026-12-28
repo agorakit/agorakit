@@ -4,6 +4,7 @@ namespace App;
 
 use Auth;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Watson\Validating\ValidatingTrait;
 
 /**
@@ -66,6 +67,30 @@ class Reaction extends Model
             fn ($emoji) => self::LEGACY_NAMES[$emoji] ?? $emoji,
             setting()->getArray('reactions')
         );
+    }
+
+    /**
+     * The reactions of a model grouped by emoji, ready to show in the UI
+     *
+     * @return Collection<string, array{count: int, names: string, mine: bool, url: string}>
+     */
+    public static function summary(Discussion|Comment $model): Collection
+    {
+        return $model->reactions->loadMissing('user')->filter->user->groupBy('type')
+            ->map(function ($reactions, $emoji) use ($model) {
+                $mine = Auth::check() && $reactions->contains('user_id', Auth::id());
+                $target = ['model' => $model->modelName, 'id' => $model->id];
+
+                return [
+                    'count' => $reactions->count(),
+                    'names' => $reactions->pluck('user.name')->join(', '),
+                    'mine' => $mine,
+                    // clicking your own reaction removes it, clicking another one joins it
+                    'url' => $mine
+                        ? route('reaction.unreact', $target)
+                        : route('reaction.react', $target + ['reaction' => $emoji]),
+                ];
+            });
     }
 
     /**

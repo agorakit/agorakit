@@ -63,7 +63,7 @@ class ReactionTest extends BaseTest
 
         $this->actingAs($this->admin())
             ->visit(route('groups.discussions.show', [$discussion->group, $discussion]))
-            ->seeInElement('.reaction-emoji.active', '2');
+            ->seeInElement("#reactions-discussion-{$discussion->id} .border-primary", '2');
     }
 
     public function testMigrationTurnsNamesIntoEmoji()

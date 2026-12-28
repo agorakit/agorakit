@@ -1,18 +1,19 @@
-@php($fragment = 'reactions-' . $model->modelName . '-' . $model->id)
-
-<div id="{{ $fragment }}">
+<div id="reactions-{{ $model->modelName }}-{{ $model->id }}">
 
     <div class="d-flex flex-wrap align-items-center gap-2">
-        @foreach ($model->reactions->loadMissing('user')->filter->user->groupBy('type') as $emoji => $reactions)
-            @php($names = $reactions->pluck('user.name')->join(', '))
-            @php($mine = Auth::check() && $reactions->contains('user_id', Auth::id()))
-
+        @foreach (App\Reaction::summary($model) as $emoji => $reaction)
             @can('react', $model)
-                <a class="reaction-emoji @if ($mine) active @endif"
-                    href="{{ $mine ? route('reaction.unreact', ['model' => $model->modelName, 'id' => $model->id]) : route('reaction.react', ['model' => $model->modelName, 'id' => $model->id, 'reaction' => $emoji]) }}"
-                    title="{{ $names }}" up-target="#{{ $fragment }}">{{ $emoji }} <span class="text-meta">{{ $reactions->count() }}</span></a>
+                <a class="btn btn-sm btn-pill @if ($reaction['mine']) border-primary @endif" href="{{ $reaction['url'] }}"
+                    title="{{ $reaction['names'] }}"
+                    up-target="#reactions-{{ $model->modelName }}-{{ $model->id }}">
+                    <span class="fs-3">{{ $emoji }}</span>
+                    <span class="text-secondary ms-1">{{ $reaction['count'] }}</span>
+                </a>
             @else
-                <span class="reaction-emoji" title="{{ $names }}">{{ $emoji }} <span class="text-meta">{{ $reactions->count() }}</span></span>
+                <span class="btn btn-sm btn-pill cursor-default" title="{{ $reaction['names'] }}">
+                    <span class="fs-3">{{ $emoji }}</span>
+                    <span class="text-secondary ms-1">{{ $reaction['count'] }}</span>
+                </span>
             @endcan
         @endforeach
 
@@ -23,19 +24,21 @@
                         title="{{ trans('Add a reaction') }}" />
                 </a>
 
-                <div class="dropdown-menu dropdown-menu-left reaction-menu p-2">
+                <div class="dropdown-menu dropdown-menu-left p-2">
 
-                    <div class="reaction-suggestions">
-                        @foreach (App\Reaction::suggestions() as $emoji)
-                            <a class="reaction-emoji"
-                                href="{{ route('reaction.react', ['model' => $model->modelName, 'id' => $model->id, 'reaction' => $emoji]) }}"
-                                up-target="#{{ $fragment }}">{{ $emoji }}</a>
-                        @endforeach
-                    </div>
+                    @foreach (array_chunk(App\Reaction::suggestions(), 8) as $suggestions)
+                        <div class="d-flex gap-1 mb-1">
+                            @foreach ($suggestions as $emoji)
+                                <a class="btn btn-sm btn-icon btn-ghost-secondary fs-2"
+                                    href="{{ route('reaction.react', ['model' => $model->modelName, 'id' => $model->id, 'reaction' => $emoji]) }}"
+                                    up-target="#reactions-{{ $model->modelName }}-{{ $model->id }}">{{ $emoji }}</a>
+                            @endforeach
+                        </div>
+                    @endforeach
 
-                    <form class="d-flex gap-2 mt-2" method="post"
+                    <form class="input-group mt-2" method="post"
                         action="{{ route('reaction.store', ['model' => $model->modelName, 'id' => $model->id]) }}"
-                        up-target="#{{ $fragment }}">
+                        up-target="#reactions-{{ $model->modelName }}-{{ $model->id }}">
                         @csrf
                         <input class="form-control" name="reaction" type="text" maxlength="20" autocomplete="off" required
                             aria-label="{{ trans('Any other emoji') }}" placeholder="{{ trans('Any other emoji') }}" />
