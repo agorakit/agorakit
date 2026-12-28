@@ -110,37 +110,6 @@ p {
     height: 24px;
 }
 
-.reaction-emoji {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 8px;
-    border: 1px solid #ddd;
-    border-radius: 16px;
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
-.reaction-menu {
-    width: 15rem;
-}
-
-.reaction-suggestions {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-}
-
-.reaction-suggestions .reaction-emoji {
-    justify-content: center;
-}
-
-a.reaction-emoji:hover,
-.reaction-emoji.active {
-    border-color: var(--tblr-primary);
-    text-decoration: none;
-}
-
 
 .event-date {
     width: 36px;
