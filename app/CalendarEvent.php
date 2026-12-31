@@ -6,6 +6,7 @@ use App\User;
 use App\Group;
 use App\Traits\HasControlledTags;
 use App\Traits\HasVisibility;
+use App\Enums\ContentVisibility;
 use App\Traits\HasCover;
 use App\Traits\HasLocation;
 use App\Casts\LocationFromJson;
@@ -33,7 +34,7 @@ use Watson\Validating\ValidatingTrait;
  * @property mixed $location
  * @property float $latitude
  * @property float $longitude
- * @property int $visibility
+ * @property ContentVisibility $visibility
  * @property string $cover
  * @property \Illuminate\Support\Carbon|null $registration_closes_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, User> $attending
@@ -119,6 +120,7 @@ class CalendarEvent extends Model
     protected function casts(): array
     {
         return [
+            'visibility' => ContentVisibility::class,
             'name' => PlainText::class,
             'location' => LocationFromJson::class,
             'user_id' => 'integer',
