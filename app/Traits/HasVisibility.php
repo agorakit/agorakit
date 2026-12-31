@@ -2,16 +2,17 @@
 
 namespace App\Traits;
 
+use App\Enums\ContentVisibility;
 use Illuminate\Database\Eloquent\Builder;
 
 trait HasVisibility
 {
-    public function getVisibility()
+    public function getVisibility(): ContentVisibility
     {
-        return $this->{'visibility'};
+        return ContentVisibility::fromInt($this->{'visibility'});
     }
 
-    public function setVisibility(int $visibility)
+    public function setVisibility(ContentVisibility $visibility)
     {
         $this->{'visibility'} = $visibility;
         return $this;

@@ -2,13 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\CalendarEvent;
-use App\Discussion;
-use App\File;
 use App\Group;
-use App\Traits\ContentStatus;
 use Auth;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 /**

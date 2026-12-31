@@ -2,17 +2,18 @@
 
 namespace App\Traits;
 
+use App\Enums\ContentStatus;
 use App\Scopes\HasStatusScope;
 use Illuminate\Database\Eloquent\Builder;
 
 trait HasStatus
 {
-    public function getStatus(): int
+    public function getStatus(): ContentStatus
     {
-        return $this->{'status'};
+        return ContentStatus::fromInt($this->{'status'});
     }
 
-    public function setStatus(int $status)
+    public function setStatus(ContentStatus $status)
     {
         $this->{'status'} = $status;
         return $this;

@@ -9,7 +9,7 @@ use Auth;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Console\Command;
-use Log;
+use App\Enums\MembershipLevel;
 use Mail;
 
 class SendNotifications extends Command
@@ -94,7 +94,7 @@ class SendNotifications extends Command
         where notify < :now or notify is null
         order by rand()
         limit :batch
-        ', ['now' => Carbon::now(), 'membership' => \App\Membership::MEMBER, 'batch' => $this->option('batch')]);
+        ', ['now' => Carbon::now(), 'membership' => MembershipLevel::MEMBER->value, 'batch' => $this->option('batch')]);
 
 
         //dd(DB::getQueryLog());
@@ -110,7 +110,7 @@ class SendNotifications extends Command
         // Establish timestamp for notifications from membership data (when was an email sent for the last time?)
         $membership = \App\Membership::where('user_id', '=', $user->id)
             ->where('group_id', '=', $group->id)
-            ->where('membership', '>=', \App\Membership::MEMBER)
+            ->where('membership', '>=', MembershipLevel::MEMBER)
             ->first();
 
         if ($membership) {
@@ -201,7 +201,7 @@ class SendNotifications extends Command
         $users = \App\User::fromQuery('select * from users where id in
             (select user_id from membership where group_id = :group_id and created_at > :since and membership >= :membership and user_id <> :user_id)
 
-            ', ['user_id' => $user_id, 'group_id' => $group_id, 'since' => $since, 'membership' => \App\Membership::MEMBER]);
+            ', ['user_id' => $user_id, 'group_id' => $group_id, 'since' => $since, 'membership' => MembershipLevel::MEMBER->value]);
 
         return $users;
     }

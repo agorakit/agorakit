@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 use App\User;
 use App\Group;
+use App\Enums\MembershipLevel;
 
 class Convertinvitestomemberships extends Migration
 {
@@ -28,11 +29,9 @@ class Convertinvitestomemberships extends Migration
 
                 if ($user->isMemberOf($group)) {
                     //$this->error('User already member : '.$invite->email);
-                }
-                else
-                {
+                } else {
                     $membership = \App\Membership::firstOrNew(['user_id' => $user->id, 'group_id' => $group->id]);
-                    $membership->membership = \App\Membership::INVITED;
+                    $membership->membership = MembershipLevel::INVITED;
                     $membership->save();
 
                     //$this->line('User added to membership invite : '.$invite->email);
@@ -40,8 +39,6 @@ class Convertinvitestomemberships extends Migration
             }
 
             $invite->delete();
-
-
         }
     }
 

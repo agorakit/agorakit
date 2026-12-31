@@ -5,6 +5,7 @@ namespace Tests;
 use App;
 use App\Group;
 use App\Membership;
+use App\Enums\MembershipLevel;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
 use Tests\BaseTest;
@@ -200,7 +201,7 @@ class UserTest extends BaseTest
 
         $this->actingAs($user)
             ->visit(route('groups.membership.edit', [$group, $membership]))
-            ->select(\App\Membership::MEMBER, 'membership_level')
+            ->select(MembershipLevel::MEMBER, 'membership_level')
             ->press(trans('Save'))
             ->see(trans('Settings updated'));
 

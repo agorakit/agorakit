@@ -8,6 +8,7 @@ use App\Traits\HasCover;
 use App\Traits\HasLocation;
 use App\Casts\PlainText;
 use App\Casts\LocationFromJson;
+use App\Enums\MembershipLevel;
 use Cviebrock\EloquentSluggable\Sluggable;
 use Cviebrock\EloquentTaggable\Taggable;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,7 @@ use Carbon\Carbon;
 use App\File;
 use App\CalendarEvent;
 use App\Invite;
+use Auth;
 
 
 /**
@@ -42,7 +44,7 @@ use App\Invite;
  * @property-read int|null $admins_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, CalendarEvent> $calendarevents
  * @property-read int|null $calendarevents_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Membership> $candidates
+ * @property-read \Illuminate\Database\Eloquent\Collection<int,MembershipLevel> $candidates
  * @property-read int|null $candidates_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Discussion> $discussions
  * @property-read int|null $discussions_count
@@ -215,7 +217,7 @@ class Group extends Model
     public function users(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(\App\User::class, 'membership')
-            ->where('membership', '>=', \App\Membership::MEMBER)
+            ->where('membership', '>=', MembershipLevel::MEMBER)
             ->withTimestamps()
             ->withPivot('membership');
     }
@@ -228,7 +230,7 @@ class Group extends Model
     public function admins(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(\App\User::class, 'membership')
-            ->where('membership', \App\Membership::ADMIN)
+            ->where('membership', MembershipLevel::ADMIN)
             ->withTimestamps()
             ->withPivot('membership');
     }
@@ -241,7 +243,7 @@ class Group extends Model
     public function candidates(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Membership::class)
-            ->where('membership', \App\Membership::CANDIDATE);
+            ->where('membership', MembershipLevel::CANDIDATE);
     }
 
     /**
@@ -330,12 +332,12 @@ class Group extends Model
      */
     public function isMember()
     {
-        if (\Auth::check()) {
+        if (Auth::check()) {
             $membership = $this->memberships()
-                ->where('user_id', \Auth::id())
+                ->where('user_id', Auth::id())
                 ->first();
 
-            return $membership !== null && $membership->membership >= \App\Membership::MEMBER;
+            return $membership !== null && $membership->membership >= MembershipLevel::MEMBER;
         }
 
         return false;

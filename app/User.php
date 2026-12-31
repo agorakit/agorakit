@@ -17,6 +17,7 @@ use Watson\Validating\ValidatingTrait;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Membership;
+use App\Enums\MembershipLevel;
 
 /**
  * @property int $id
@@ -283,7 +284,7 @@ class User extends Authenticatable
     public function isMemberOf(Group $group)
     {
         foreach ($this->memberships as $membership) {
-            if (($membership->group_id == $group->id) && ($membership->membership >= Membership::MEMBER)) {
+            if (($membership->group_id == $group->id) && ($membership->membership >= MembershipLevel::MEMBER)) {
                 return true;
             }
         }
@@ -298,7 +299,7 @@ class User extends Authenticatable
     {
         foreach ($this->memberships as $membership) {
             //dd ($membership);
-            if (($membership->group_id == $group->id) && ($membership->membership == Membership::ADMIN)) {
+            if (($membership->group_id == $group->id) && ($membership->membership === MembershipLevel::ADMIN)) {
                 return true;
             }
         }
@@ -311,7 +312,7 @@ class User extends Authenticatable
     public function isCandidateOf(Group $group)
     {
         foreach ($this->memberships as $membership) {
-            if (($membership->group_id == $group->id) && ($membership->membership == Membership::CANDIDATE)) {
+            if (($membership->group_id == $group->id) && ($membership->membership === MembershipLevel::CANDIDATE)) {
                 return true;
             }
         }
@@ -377,7 +378,7 @@ class User extends Authenticatable
     public function groups(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(\App\Group::class, 'membership')
-            ->where('membership.membership', '>=', Membership::MEMBER)
+            ->where('membership.membership', '>=', MembershipLevel::MEMBER)
             ->orderBy('status', 'desc')
             ->orderBy('name')
             ->withTimestamps();
@@ -449,7 +450,7 @@ class User extends Authenticatable
      */
     public function invites(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(Membership::class)->where('membership.membership', Membership::INVITED);
+        return $this->hasMany(Membership::class)->where('membership.membership', MembershipLevel::INVITED);
     }
 
 
