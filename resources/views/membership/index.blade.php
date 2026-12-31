@@ -41,7 +41,8 @@
                         <td>
                             <a class="d-flex align-items-center" href="{{ route('users.show', $membership->user) }}">
 
-                                <img alt="" class="avatar me-2" src="{{ route('users.cover', [$membership->user, 'small']) }}" />
+                                <img alt="" class="avatar me-2"
+                                    src="{{ route('users.cover', [$membership->user, 'small']) }}" />
                                 <span>{{ $membership->user->name }}</span>
                             </a>
                         </td>
@@ -57,50 +58,9 @@
                         </td>
 
                         <td data-order="{{ $membership->membership }}">
-
-                            @if ($membership->membership == \App\Membership::ADMIN)
-                                <span class="tag text-bg-warning " title="@lang('This member is admin of the group and manages it')">
-                                    {{ trans('administrator') }}
-                                </span>
-                            @endif
-                            @if ($membership->membership == \App\Membership::MEMBER)
-                                <span class="tag text-bg-primary" title="@lang('Regular member of the group')">
-                                    {{ trans('member') }}
-                                </span>
-                            @endif
-                            @if ($membership->membership == \App\Membership::CANDIDATE)
-                                <span class="tag text-bg-secondary" title="@lang('This user asked to be part of the group but has not yet been accepted')">
-                                    {{ trans('candidate') }}
-                                </span>
-                            @endif
-                            @if ($membership->membership == \App\Membership::INVITED)
-                                <span class="tag text-bg-success" title="@lang('This user has been invited to the group but did not accept yet')">
-                                    {{ trans('invited') }}
-                                </span>
-                            @endif
-
-                            @if ($membership->membership == \App\Membership::DECLINED)
-                                <span class="tag text-bg-dark " title="@lang('This member declined the invitagion the group')">
-                                    {{ trans('declined') }}
-                                </span>
-                            @endif
-
-                            @if ($membership->membership == \App\Membership::UNREGISTERED)
-                                <span class="tag text-bg-dark" title="@lang('This member left the group')">
-                                    {{ trans('unregistered') }}
-                                </span>
-                            @endif
-                            @if ($membership->membership == \App\Membership::REMOVED)
-                                <span class="tag text-bg-dark" title="@lang('This member has been removed from the group')">
-                                    {{ trans('removed') }}
-                                </span>
-                            @endif
-                            @if ($membership->membership == \App\Membership::BLACKLISTED)
-                                <span class="tag text-bg-dark" title="@lang('This member has been blacklisted')">
-                                    {{ trans('blacklisted') }}
-                                </span>
-                            @endif
-
+                            <span class="tag" title="{{ $membership->membership->info() }}">
+                                {{ $membership->membership->label() }}
+                            </span>
                         </td>
 
                         @can('manage-membership', $group)
