@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use Auth;
 use DB;
+use App\Enums\MembershipLevel;
 
 /**
  * Here we have various queries that might be used by different parts of the applications.
@@ -23,13 +24,13 @@ class QueryHelper
             $total = DB::select('select sum(total_comments) as count from discussions where discussions.group_id in
             (select id from groups where groups.id in
             (select group_id from membership where user_id = ? and membership.membership >= ?)
-            )', [Auth::id(), \App\Membership::MEMBER]);
+            )', [Auth::id(), MembershipLevel::MEMBER]);
 
             $read = DB::select('select sum(read_comments) as count from user_read_discussion where user_id = ? and discussion_id in
             (select id from discussions where group_id in
             (select group_id from membership where user_id = ? and membership.membership >= ?)
             )
-            ', [Auth::id(), Auth::id(), \App\Membership::MEMBER]);
+            ', [Auth::id(), Auth::id(), MembershipLevel::MEMBER]);
 
             $count = $total[0]->count - $read[0]->count;
             if ($count < 0) {
@@ -61,7 +62,7 @@ class QueryHelper
             order by updated_at desc
             limit 0, 50
 
-            ', [Auth::id(), Auth::id(), \App\Membership::MEMBER]);
+            ', [Auth::id(), Auth::id(), MembershipLevel::MEMBER]);
 
             return $discussions;
         }

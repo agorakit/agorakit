@@ -450,7 +450,7 @@ class User extends Authenticatable
      */
     public function invites(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(Membership::class)->where('membership.membership', Membership::INVITED);
+        return $this->hasMany(Membership::class)->where('membership.membership', MembershipLevel::INVITED);
     }
 
 

@@ -5,6 +5,7 @@ use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 
 use App\Participation;
+use App\Enums\MembershipLevel;
 
 class DatabaseSeeder extends Seeder
 {
@@ -68,7 +69,7 @@ class DatabaseSeeder extends Seeder
             // add members to the group
             for ($j = 1; $j <= $faker->numberBetween(5, 20); $j++) {
                 $membership = \App\Membership::firstOrNew(['user_id' => App\User::orderByRaw('RAND()')->first()->id, 'group_id' => $group->id]);
-                $membership->membership = \App\Membership::MEMBER;
+                $membership->membership = MembershipLevel::MEMBER;
                 $membership->notification_interval = 600;
 
                 // we prented the user has been already notified once, now. The first mail sent will be at the choosen interval from now on.

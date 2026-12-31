@@ -8,6 +8,7 @@ use App\Traits\HasCover;
 use App\Traits\HasLocation;
 use App\Casts\PlainText;
 use App\Casts\LocationFromJson;
+use App\Enums\MembershipLevel;
 use Cviebrock\EloquentSluggable\Sluggable;
 use Cviebrock\EloquentTaggable\Taggable;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,7 @@ use Carbon\Carbon;
 use App\File;
 use App\CalendarEvent;
 use App\Invite;
+use Auth;
 
 
 /**
@@ -42,7 +44,7 @@ use App\Invite;
  * @property-read int|null $admins_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, CalendarEvent> $calendarevents
  * @property-read int|null $calendarevents_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \MembershipLevel> $candidates
+ * @property-read \Illuminate\Database\Eloquent\Collection<int,MembershipLevel> $candidates
  * @property-read int|null $candidates_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Discussion> $discussions
  * @property-read int|null $discussions_count

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Group;
 use App\Invite;
 use App\Membership;
+use App\Enums\MembershipLevel;
 use App\User;
 use Carbon\Carbon;
 use Gate;
@@ -85,17 +86,17 @@ class GroupMembershipController extends Controller
         // never let a join request overwrite an existing membership: removed or blacklisted users stay out,
         // and existing members / admins must not be downgraded to candidate
         $existing = Membership::where(['user_id' => $request->user()->id, 'group_id' => $group->id])->first();
-        if ($existing && in_array($existing->membership, [Membership::REMOVED, Membership::BLACKLISTED])) {
+        if ($existing && in_array($existing->membership, [MembershipLevel::REMOVED, MembershipLevel::BLACKLISTED])) {
             abort(403);
         }
-        if ($existing && $existing->membership >= Membership::MEMBER) {
+        if ($existing && $existing->membership >= MembershipLevel::MEMBER) {
             return redirect()->route('groups.show', [$group->id]);
         }
 
         if ($group->isOpen()) {
             // load or create membership for this group and user combination
             $membership = Membership::firstOrNew(['user_id' => $request->user()->id, 'group_id' => $group->id]);
-            $membership->membership = Membership::MEMBER;
+            $membership->membership = MembershipLevel::MEMBER;
             $membership->notification_interval = intervalToMinutes($request->input('notifications'));
 
             // we prented the user has been already notified once, now. The first mail sent will be at the choosen interval from now on.
@@ -107,7 +108,7 @@ class GroupMembershipController extends Controller
         } else {
             // load or create membership for this group and user combination
             $membership = Membership::firstOrNew(['user_id' => $request->user()->id, 'group_id' => $group->id]);
-            $membership->membership = Membership::CANDIDATE;
+            $membership->membership = MembershipLevel::CANDIDATE;
             $membership->notification_interval = 60 * 24;
 
             // we prented the user has been already notified once, now. The first mail sent will be at the choosen interval from now on.
@@ -210,7 +211,7 @@ class GroupMembershipController extends Controller
             $this->authorize('manage-membership', $group);
 
             // handle the case an admin change his own level and is the only one admin of the group... yes it hapened...
-            if ($membership->isAdmin() && $group->admins->count() == 1 && $request->input('membership_level') < \App\Membership::ADMIN) {
+            if ($membership->isAdmin() && $group->admins->count() == 1 && $request->input('membership_level') < MembershipLevel::ADMIN) {
                 flash(trans('You cannot remove you as admin since you are the unique admin. Promote someone else as admin first.'));
 
                 return redirect()->back();
@@ -232,7 +233,7 @@ class GroupMembershipController extends Controller
     public function howToJoin(Request $request, Group $group)
     {
         $this->authorize('view', $group);
-        
+
         return view('membership.howtojoin')
             ->with('tab', 'preferences')
             ->with('group', $group);

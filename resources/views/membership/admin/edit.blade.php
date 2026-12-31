@@ -31,15 +31,15 @@
             {!! Form::select(
                 'membership_level',
                 [
-                    \App\Membership::ADMIN => trans('administrator'),
-                    \App\Membership::MEMBER => trans('member'),
-                    \App\Membership::INVITED => trans('invited'),
-                    \App\Membership::CANDIDATE => trans('candidate'),
-                    \App\Membership::REMOVED => trans('removed'),
-                    \App\Membership::DECLINED => trans('declined'),
-                    \App\Membership::BLACKLISTED => trans('blacklisted'),
+                    \App\Enums\MembershipLevel::ADMIN->value => trans('administrator'),
+                    \App\Enums\MembershipLevel::MEMBER->value => trans('member'),
+                    \App\Enums\MembershipLevel::INVITED->value => trans('invited'),
+                    \App\Enums\MembershipLevel::CANDIDATE->value => trans('candidate'),
+                    \App\Enums\MembershipLevel::REMOVED->value => trans('removed'),
+                    \App\Enums\MembershipLevel::DECLINED->value => trans('declined'),
+                    \App\Enums\MembershipLevel::BLACKLISTED->value => trans('blacklisted'),
                 ],
-                $membership->membership,
+                $membership->membership->value,
                 ['class' => 'form-control'],
             ) !!}
         </div>

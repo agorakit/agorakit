@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Group;
 use App\User;
 use App\Membership;
+use App\Enums\MembershipLevel;
 use App\Mail\InviteUser;
 use Auth;
 use Carbon\Carbon;
@@ -20,24 +21,24 @@ class InviteController extends Controller
     }
 
     /**
-    * Shows an invitation form for the specific group.
-    *
-    */
+     * Shows an invitation form for the specific group.
+     *
+     */
     public function invite(Request $request, Group $group)
     {
         $this->authorize('invite', $group);
 
         return view('invites.form')
-        ->with('tab', 'users')
-        ->with('group', $group);
+            ->with('tab', 'users')
+            ->with('group', $group);
     }
 
     /**
-    * Send invites to new members by email.
-    * Create user accounts already for those users.
-    * Set membership status to "invited"
-    *
-    */
+     * Send invites to new members by email.
+     * Create user accounts already for those users.
+     * Set membership status to "invited"
+     *
+     */
     public function sendInvites(Request $request, Group $group)
     {
         $this->authorize('invite', $group);
@@ -61,7 +62,7 @@ class InviteController extends Controller
                 $status_message .= trans('User already invited') . ' : ' . $email . '<br/>';
             } else {
                 $membership = \App\Membership::firstOrNew(['user_id' => $user->id, 'group_id' => $group->id]);
-                $membership->membership = \App\Membership::INVITED;
+                $membership->membership = MembershipLevel::INVITED;
                 $membership->save();
 
                 // send invitation email
@@ -82,19 +83,19 @@ class InviteController extends Controller
     }
 
     /**
-    * Show a list of invites for the current user  and allow to accept / discard the invite
-    */
+     * Show a list of invites for the current user  and allow to accept / discard the invite
+     */
     public function index(Request $request)
     {
-        $memberships = Auth::user()->memberships()->where('membership', Membership::INVITED)->get();
+        $memberships = Auth::user()->memberships()->where('membership', MembershipLevel::INVITED)->get();
         return view('membership.invites')
-        ->with('memberships', $memberships);
+            ->with('memberships', $memberships);
     }
 
     public function accept(Request $request, Membership $membership)
     {
         // only a pending invitation can be accepted, never a candidate (self-requested) or removed membership
-        if ($membership->membership != Membership::INVITED) {
+        if ($membership->membership != MembershipLevel::INVITED) {
             abort(403);
         }
 
@@ -103,7 +104,7 @@ class InviteController extends Controller
         }
 
         if (Auth::id() == $membership->user_id) {
-            $membership->membership = Membership::MEMBER;
+            $membership->membership = MembershipLevel::MEMBER;
             $membership->save();
             return redirect()->route('invites.index');
         }
@@ -111,12 +112,12 @@ class InviteController extends Controller
 
     public function deny(Request $request, Membership $membership)
     {
-        if ($membership->membership != Membership::INVITED) {
+        if ($membership->membership != MembershipLevel::INVITED) {
             abort(403);
         }
 
         if (Auth::id() == $membership->user_id) {
-            $membership->membership = Membership::DECLINED;
+            $membership->membership = MembershipLevel::DECLINED;
             $membership->save();
             return redirect()->route('invites.index');
         }
@@ -132,7 +133,7 @@ class InviteController extends Controller
         }
 
         // an old invitation link must not bring back a removed member or upgrade a candidate
-        if ($membership->membership != Membership::INVITED) {
+        if ($membership->membership != MembershipLevel::INVITED) {
             abort(403);
         }
 
@@ -142,7 +143,7 @@ class InviteController extends Controller
         $user->verified = 1;
         $user->save();
 
-        $membership->membership = Membership::MEMBER;
+        $membership->membership = MembershipLevel::MEMBER;
         $membership->save();
 
         flash(trans('Welcome'));
@@ -160,7 +161,7 @@ class InviteController extends Controller
         }
 
         // same for an old refusal link: it must not turn a removed or blacklisted membership into a declined one
-        if ($membership->membership != Membership::INVITED) {
+        if ($membership->membership != MembershipLevel::INVITED) {
             abort(403);
         }
 
@@ -170,7 +171,7 @@ class InviteController extends Controller
         $user->verified = 1;
         $user->save();
 
-        $membership->membership = Membership::DECLINED;
+        $membership->membership = MembershipLevel::DECLINED;
         $membership->save();
 
         flash(trans('Your refusal has been recorded. You won\'t be contacted again about this group.'));

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Group;
 use App\Enums\ContentStatus;
+use App\Enums\MembershipLevel;
 use App\Services\ExportService;
 use App\Services\ImportService;
 use Auth;
@@ -12,6 +13,7 @@ use Gate;
 use Illuminate\Http\Request;
 use Image;
 use Storage;
+
 
 class GroupController extends Controller
 {
@@ -242,7 +244,7 @@ class GroupController extends Controller
         // make the current user an admin of the group
         $membership = \App\Membership::firstOrNew(['user_id' => Auth::id(), 'group_id' => $group->id]);
         $membership->notification_interval = 60 * 24; // default to daily interval
-        $membership->membership = \App\Membership::ADMIN;
+        $membership->membership = MembershipLevel::ADMIN;
         $membership->save();
 
         // notify admins (if they want it)
